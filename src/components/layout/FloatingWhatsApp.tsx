@@ -76,7 +76,7 @@ export default function FloatingWhatsApp() {
           href="https://wa.me/6287789703728"
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="Hubungi Sekretariat PERIKLINDO via WhatsApp"
+          aria-label="Hubungi Call Center & WhatsApp Sekretariat PERIKLINDO (+62 877-8970-3728)"
           aria-describedby={showTip ? tooltipId : undefined}
           className={cn(
             'relative flex items-center justify-center',

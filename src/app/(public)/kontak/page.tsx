@@ -7,11 +7,11 @@ import SecretariatMapCard from '@/components/contact/SecretariatMapCard';
 export const metadata: Metadata = {
   title: 'Kontak Kami',
   description:
-    'Hubungi Sekretariat PERIKLINDO di The City Tower Jakarta. Formulir keanggotaan, audiensi, media, dan sponsorship PEVS, lengkap dengan peta dan jam operasional.',
+    'Hubungi Sekretariat PERIKLINDO di Gedung Pusat Niaga, Lantai 4, Arena JIExpo, Jl. Benyamin Sueb No. 1, Jakarta Pusat 10620. Formulir keanggotaan, audiensi, media, dan sponsorship PEVS, lengkap dengan peta dan jam operasional.',
   keywords: [
     'Kontak PERIKLINDO',
     'Sekretariat PERIKLINDO',
-    'The City Tower Thamrin',
+    'Gedung Pusat Niaga JIExpo Jakarta',
     'Pendaftaran anggota PERIKLINDO',
     'Audiensi kendaraan listrik',
   ],

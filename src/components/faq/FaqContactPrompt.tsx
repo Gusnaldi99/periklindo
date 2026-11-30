@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { motion, useReducedMotion } from 'motion/react';
-import { ArrowRight, Mail, MessageCircle } from 'lucide-react';
+import { ArrowRight, Mail, MessageCircle, Phone } from 'lucide-react';
 
 export default function FaqContactPrompt() {
   const shouldReduceMotion = useReducedMotion();
@@ -44,22 +44,20 @@ export default function FaqContactPrompt() {
                 <ArrowRight className="w-4 h-4" />
               </Link>
               <a
-                href="https://wa.me/6287789703728"
-                target="_blank"
-                rel="noopener noreferrer"
+                href="tel:+6287789703728"
                 className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-teal text-white text-sm font-bold hover:bg-teal-hover min-h-[44px] shadow-md shadow-teal/30"
               >
-                <MessageCircle className="w-4 h-4" />
-                WA Sekretariat +62 877-8970-3728
+                <Phone className="w-4 h-4" />
+                Call Center +62 877-8970-3728
               </a>
               <a
-                href="https://wa.me/6281299787588"
+                href="https://wa.me/6287789703728"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-white/20 text-white text-sm font-bold hover:bg-white/10 min-h-[44px]"
               >
                 <MessageCircle className="w-4 h-4" />
-                WA Pendaftaran +62 812-9978-7588
+                WA Sekretariat +62 877-8970-3728
               </a>
             </div>
           </div>

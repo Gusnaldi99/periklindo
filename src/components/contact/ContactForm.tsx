@@ -116,10 +116,7 @@ export default function ContactForm() {
     }, 650);
   };
 
-  const whatsappTarget =
-    tab === 'keanggotaan'
-      ? contactInfo.phone.registration
-      : contactInfo.phone.secretariat;
+  const whatsappTarget = contactInfo.phone.secretariat;
 
   const whatsappHref = useMemo(() => {
     const intent =
@@ -152,8 +149,8 @@ export default function ContactForm() {
       </p>
       <h2 className="text-2xl font-extrabold text-navy mb-2">Hubungi Sekretariat</h2>
       <p className="text-sm text-slate-500 mb-6">
-        Pilih tab sesuai keperluan. Pesan umum menuju WhatsApp Sekretariat; pengajuan
-        anggota menuju WhatsApp Pendaftaran.
+        Pilih tab sesuai keperluan. Pesan akan diteruskan melalui saluran resmi
+        Sekretariat PERIKLINDO.
       </p>
 
       <div

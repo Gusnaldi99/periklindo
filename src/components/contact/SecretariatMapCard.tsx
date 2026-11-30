@@ -1,12 +1,12 @@
 'use client';
 
 import { motion, useReducedMotion } from 'motion/react';
-import { Clock, Mail, MapPin, MessageCircle } from 'lucide-react';
+import { Clock, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { contactInfo } from '@/data/mock-data';
 
 const MAP_SRC =
-  'https://maps.google.com/maps?q=The%20City%20Tower%2C%20Jl.%20M.H.%20Thamrin%20No.%2081%2C%20Menteng%2C%20Jakarta%20Pusat&z=17&output=embed';
+  'https://maps.google.com/maps?q=Gedung%20Pusat%20Niaga%20JIExpo%20Jl.%20Benyamin%20Sueb%20No.%201%20Jakarta%2010620&z=16&output=embed';
 
 export default function SecretariatMapCard() {
   const shouldReduceMotion = useReducedMotion();
@@ -21,7 +21,7 @@ export default function SecretariatMapCard() {
     >
       <div className="relative aspect-[16/10] bg-navy-light">
         <iframe
-          title="Peta Sekretariat PERIKLINDO, The City Tower Thamrin Jakarta Pusat"
+          title="Peta Sekretariat PERIKLINDO, Gedung Pusat Niaga Lantai 4 Arena JIExpo Jakarta Pusat 10620"
           src={MAP_SRC}
           className="absolute inset-0 w-full h-full border-0 grayscale-[20%] contrast-[1.05]"
           loading="lazy"
@@ -61,45 +61,35 @@ export default function SecretariatMapCard() {
           </li>
         </ul>
 
-        <div className="mt-5 space-y-3">
-          <a
-            href={contactInfo.phone.secretariat.waUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-start gap-3 rounded-xl border border-white/10 bg-navy-light/70 px-4 py-3 hover:border-teal/40 transition-colors"
-          >
-            <MessageCircle className="w-4 h-4 text-teal shrink-0 mt-0.5" />
+        <div className="mt-5">
+          <div className="flex items-start gap-3 rounded-xl border border-white/10 bg-navy-light/70 px-4 py-3">
+            <Phone className="w-4 h-4 text-teal shrink-0 mt-0.5" />
             <span>
               <span className="block text-[11px] font-bold uppercase tracking-wider text-slate-400">
-                WhatsApp Sekretariat & Informasi
+                Call Center &amp; WhatsApp Sekretariat
               </span>
-              <span className="block text-sm font-semibold text-white">
-                {contactInfo.phone.secretariat.number}
-              </span>
-              <span className="block text-xs text-slate-500 mt-0.5">
-                Pertanyaan umum, regulasi, audiensi
-              </span>
-            </span>
-          </a>
-          <a
-            href={contactInfo.phone.registration.waUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-start gap-3 rounded-xl border border-white/10 bg-navy-light/70 px-4 py-3 hover:border-electric/40 transition-colors"
-          >
-            <MessageCircle className="w-4 h-4 text-blue-300 shrink-0 mt-0.5" />
-            <span>
-              <span className="block text-[11px] font-bold uppercase tracking-wider text-slate-400">
-                WhatsApp Pendaftaran Anggota
-              </span>
-              <span className="block text-sm font-semibold text-white">
-                {contactInfo.phone.registration.number}
+              <span className="mt-0.5 flex flex-wrap items-center gap-2">
+                <a
+                  href={contactInfo.phone.secretariat.telUrl ?? contactInfo.phone.secretariat.waUrl}
+                  className="text-sm font-semibold text-white hover:text-teal transition-colors"
+                >
+                  {contactInfo.phone.secretariat.number}
+                </a>
+                <span className="text-slate-600" aria-hidden="true">·</span>
+                <a
+                  href={contactInfo.phone.secretariat.waUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-xs font-semibold text-teal hover:underline"
+                >
+                  WhatsApp
+                </a>
               </span>
               <span className="block text-xs text-slate-500 mt-0.5">
-                Khusus pendaftaran pabrikan & anggota baru
+                Pertanyaan umum, regulasi, audiensi, dan informasi keanggotaan
               </span>
             </span>
-          </a>
+          </div>
         </div>
 
         <a

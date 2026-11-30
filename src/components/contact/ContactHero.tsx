@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { motion, useReducedMotion } from 'motion/react';
-import { Clock, Mail, MapPin, MessageCircle } from 'lucide-react';
+import { Clock, Mail, MapPin, Phone } from 'lucide-react';
 import { contactInfo } from '@/data/mock-data';
 
 export default function ContactHero() {
@@ -71,7 +71,7 @@ export default function ContactHero() {
           <motion.div variants={itemVariants} className="mb-5">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-electric/15 text-blue-300 border border-electric/35">
               <Mail className="w-3.5 h-3.5 text-teal" />
-              <span>Sekretariat Resmi • The City Tower, Thamrin</span>
+              <span>Sekretariat Resmi • Gedung Pusat Niaga, Arena JIExpo</span>
             </div>
           </motion.div>
 
@@ -86,7 +86,8 @@ export default function ContactHero() {
             className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-3xl mb-10"
           >
             Saluran resmi untuk pertanyaan umum, audiensi lembaga, dan pengajuan keanggotaan
-            industri. Gunakan nomor WhatsApp sesuai keperluan agar layanan lebih cepat.
+            industri. Hubungi kami melalui Call Center, WhatsApp, atau email resmi agar
+            layanan lebih cepat.
           </motion.p>
         </motion.div>
 
@@ -100,8 +101,9 @@ export default function ContactHero() {
             <MapPin className="w-4 h-4 text-electric mb-2" />
             <p className="text-sm font-semibold text-white">{contactInfo.address.building}</p>
             <p className="text-xs text-slate-400 mt-1">
-              {contactInfo.address.street}, {contactInfo.address.city}{' '}
-              {contactInfo.address.postalCode}
+              {contactInfo.address.street}, {contactInfo.address.district},{' '}
+              {contactInfo.address.city}
+              {contactInfo.address.postalCode ? ` ${contactInfo.address.postalCode}` : ''}
             </p>
           </div>
           <div className="bg-navy-light/70 border border-slate-800 rounded-xl p-4">
@@ -112,31 +114,38 @@ export default function ContactHero() {
             <p className="text-xs text-slate-400 mt-1">{contactInfo.officeHours.note}</p>
           </div>
           <div className="bg-navy-light/70 border border-slate-800 rounded-xl p-4">
-            <MessageCircle className="w-4 h-4 text-teal mb-2" />
+            <Phone className="w-4 h-4 text-teal mb-2" />
             <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">
-              WA Sekretariat & Informasi
+              Call Center &amp; WhatsApp
             </p>
-            <a
-              href={contactInfo.phone.secretariat.waUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-sm font-semibold text-white hover:text-teal"
-            >
-              {contactInfo.phone.secretariat.number}
-            </a>
+            <div className="flex flex-wrap items-center gap-2">
+              <a
+                href={contactInfo.phone.secretariat.telUrl ?? contactInfo.phone.secretariat.waUrl}
+                className="text-sm font-semibold text-white hover:text-teal"
+              >
+                {contactInfo.phone.secretariat.number}
+              </a>
+              <span className="text-slate-600" aria-hidden="true">·</span>
+              <a
+                href={contactInfo.phone.secretariat.waUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-xs font-semibold text-teal hover:underline"
+              >
+                WhatsApp
+              </a>
+            </div>
           </div>
           <div className="bg-navy-light/70 border border-slate-800 rounded-xl p-4">
-            <MessageCircle className="w-4 h-4 text-blue-300 mb-2" />
+            <Mail className="w-4 h-4 text-blue-300 mb-2" />
             <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">
-              WA Pendaftaran Anggota
+              Email Resmi
             </p>
             <a
-              href={contactInfo.phone.registration.waUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-sm font-semibold text-white hover:text-electric"
+              href={`mailto:${contactInfo.email}`}
+              className="text-sm font-semibold text-white hover:text-electric break-all"
             >
-              {contactInfo.phone.registration.number}
+              {contactInfo.email}
             </a>
           </div>
         </motion.div>

@@ -33,7 +33,7 @@ export interface NewsPost {
 
 export interface SocialMediaPost {
   id: string;
-  platform: 'Instagram' | 'YouTube' | 'LinkedIn';
+  platform: 'Instagram';
   caption: string;
   mediaUrl: string;
   externalUrl: string;
@@ -57,6 +57,7 @@ export interface ContactChannel {
   label: string;
   number: string;
   waUrl: string;
+  telUrl?: string;
 }
 
 export interface ContactInfo {
@@ -71,7 +72,6 @@ export interface ContactInfo {
   email: string;
   phone: {
     secretariat: ContactChannel;
-    registration: ContactChannel;
   };
   officeHours: {
     days: string;
@@ -80,8 +80,6 @@ export interface ContactInfo {
   };
   socialMedia: {
     instagram: string;
-    youtube: string;
-    linkedin: string;
   };
 }
 

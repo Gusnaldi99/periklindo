@@ -32,7 +32,22 @@ export const legalitasClaims = {
     date: null as string | null,
     status: 'Belum dipublikasikan' as const,
   },
-  adArtVerbatimReceived: false,
+  adArtVerbatimReceived: true,
+} as const;
+
+/** Visi & Misi resmi PERIKLINDO berdasarkan AD/ART (redaksi asli tanpa perubahan). */
+export const visionMissionAdArt = {
+  vision:
+    'Menjadikan Indonesia sebagai pusat industri kendaraan listrik yang mandiri, berdaya saing global, dan berkelanjutan pada tahun 2031.',
+  missions: [
+    'Mengawal terciptanya kebijakan dan regulasi yang mendukung pertumbuhan industri kendaraan listrik nasional.',
+    'Memperkuat rantai pasok dan kandungan komponen dalam negeri (TKDN) industri kendaraan listrik.',
+    'Mempercepat pembangunan infrastruktur dan ekosistem pendukung kendaraan listrik yang merata.',
+    'Meningkatkan kapasitas sumber daya manusia dan standar kompetensi nasional di bidang kendaraan listrik.',
+    'Mendorong riset, inovasi, dan hilirisasi teknologi kendaraan listrik karya anak bangsa.',
+    'Memperluas kemitraan investasi dan akses pasar ekspor bagi industri kendaraan listrik nasional.',
+    'Membangun literasi dan kepercayaan publik terhadap kendaraan listrik.',
+  ],
 } as const;
 
 /** Target TKDN — sebutkan hanya sebagai target regulasi, bukan capaian PERIKLINDO. */
@@ -59,10 +74,11 @@ export const partnerLogoPolicy = {
 export const ORG_BIDANG_PENDING_SK_RECONCILIATION = true;
 
 /**
- * TODO(R03): Domain — metadataBase memakai periklindo.or.id; email sekretariat
- * memakai periklindo.com. Jangan ganti sembarangan sampai client konfirmasi.
+ * TODO(R03): Domain website — metadataBase masih memakai periklindo.or.id sampai
+ * domain resmi website dikonfirmasi client. Email resmi sekretariat sudah
+ * dikonfirmasi client: periklindo21@gmail.com.
  */
 export const DOMAIN_PENDING_CONFIRMATION = {
   websiteMetadataBase: 'https://periklindo.or.id',
-  emailDomain: 'periklindo.com',
+  officialEmail: 'periklindo21@gmail.com',
 } as const;
