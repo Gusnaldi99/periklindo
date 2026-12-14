@@ -7,6 +7,7 @@ import LatestNews from '@/components/home/LatestNews';
 import SocialMediaFeed from '@/components/home/SocialMediaFeed';
 import CtaSection from '@/components/home/CtaSection';
 import { memberBrands, newsPosts, socialPosts } from '@/data/mock-data';
+import { getHomepageNewsHighlights } from '@/lib/news';
 
 export const metadata: Metadata = {
   title: 'PERIKLINDO | Perkumpulan Industri Kendaraan Listrik Indonesia',
@@ -41,6 +42,8 @@ export const metadata: Metadata = {
 };
 
 export default function HomePage() {
+  const newsHighlights = getHomepageNewsHighlights(newsPosts, 4);
+
   return (
     <>
       {/* 1. Cinematic Hero — Glass Stats + dual highlight PEVS & PEVC (#kegiatan) */}
@@ -55,8 +58,8 @@ export default function HomePage() {
       {/* 4. Strategic Pillars / Visual Alur Ekosistem EV */}
       <StrategicPillars />
 
-      {/* 5. Magazine-Style Editorial News Digest */}
-      <LatestNews posts={newsPosts} />
+      {/* 5. Empat sorotan berita setara (terbaru + soft-prioritas resmi dalam ~60 hari) */}
+      <LatestNews posts={newsHighlights} />
 
       {/* 6. Real Documentation Social & Field Activities */}
       <SocialMediaFeed posts={socialPosts} />
