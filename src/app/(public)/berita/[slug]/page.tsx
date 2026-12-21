@@ -2,7 +2,12 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import NewsArticleContent from '@/components/news/NewsArticleContent';
 import ReadingProgressBar from '@/components/news/ReadingProgressBar';
-import { getAllNewsSlugs, getNewsBySlug, getRelatedNews } from '@/lib/news';
+import { getRelatedNews } from '@/lib/news';
+import {
+  getAllPublishedNewsSlugs,
+  getNewsArticleBySlug,
+  getPublishedNewsArticles,
+} from '@/lib/news-service';
 
 interface NewsDetailPageProps {
   params: Promise<{ slug: string }>;
@@ -10,15 +15,16 @@ interface NewsDetailPageProps {
 
 export const instant = false;
 
-export function generateStaticParams() {
-  return getAllNewsSlugs().map((slug) => ({ slug }));
+export async function generateStaticParams() {
+  const slugs = await getAllPublishedNewsSlugs();
+  return slugs.map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({
   params,
 }: NewsDetailPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const post = getNewsBySlug(slug);
+  const post = await getNewsArticleBySlug(slug);
 
   if (!post) {
     return {
@@ -50,13 +56,14 @@ export async function generateMetadata({
 
 export default async function NewsDetailPage({ params }: NewsDetailPageProps) {
   const { slug } = await params;
-  const post = getNewsBySlug(slug);
+  const post = await getNewsArticleBySlug(slug);
 
   if (!post) {
     notFound();
   }
 
-  const related = getRelatedNews(post.slug);
+  const publishedPosts = await getPublishedNewsArticles();
+  const related = getRelatedNews(publishedPosts, post.slug);
 
   return (
     <>

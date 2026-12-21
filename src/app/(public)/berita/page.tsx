@@ -1,7 +1,12 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import NewsHero from '@/components/news/NewsHero';
 import NewsFilterBar from '@/components/news/NewsFilterBar';
-import { newsPosts } from '@/data/mock-data';
+import {
+  getFeaturedNewsPost,
+  getSupportingNewsPosts,
+} from '@/lib/news';
+import { getPublishedNewsArticles } from '@/lib/news-service';
 
 export const metadata: Metadata = {
   title: 'Berita & Publikasi',
@@ -32,17 +37,41 @@ export const metadata: Metadata = {
   },
 };
 
-export default function BeritaPage() {
-  const featured = newsPosts.find((post) => post.isFeatured) ?? newsPosts[0];
-  const supporting = newsPosts
-    .filter((post) => post.id !== featured?.id)
-    .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))
-    .slice(0, 4);
+export default async function BeritaPage() {
+  const posts = await getPublishedNewsArticles();
+  const featured = getFeaturedNewsPost(posts);
+
+  if (!featured) {
+    return (
+      <section className="bg-navy text-white min-h-[60vh] flex items-center border-b border-navy-light">
+        <div className="container-main py-16 md:py-20 max-w-2xl">
+          <p className="text-xs font-bold uppercase tracking-[0.18em] text-teal mb-3">
+            Berita & Publikasi
+          </p>
+          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight mb-4">
+            Belum ada artikel yang dipublikasikan
+          </h1>
+          <p className="text-base text-slate-300 leading-relaxed mb-8">
+            Arsip berita resmi PERIKLINDO akan tampil di halaman ini setelah ada
+            artikel yang dipublikasikan.
+          </p>
+          <Link
+            href="/"
+            className="inline-flex items-center justify-center px-5 py-3 rounded-xl bg-electric text-white text-sm font-bold hover:bg-electric-hover min-h-[44px]"
+          >
+            Kembali ke Beranda
+          </Link>
+        </div>
+      </section>
+    );
+  }
+
+  const supporting = getSupportingNewsPosts(posts, featured.id, 4);
 
   return (
     <>
       <NewsHero featured={featured} supporting={supporting} />
-      <NewsFilterBar posts={newsPosts} featuredId={featured?.id} />
+      <NewsFilterBar posts={posts} featuredId={featured.id} />
     </>
   );
 }

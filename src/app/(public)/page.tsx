@@ -6,8 +6,9 @@ import StrategicPillars from '@/components/home/StrategicPillars';
 import LatestNews from '@/components/home/LatestNews';
 import SocialMediaFeed from '@/components/home/SocialMediaFeed';
 import CtaSection from '@/components/home/CtaSection';
-import { memberBrands, newsPosts, socialPosts } from '@/data/mock-data';
+import { memberBrands, socialPosts } from '@/data/mock-data';
 import { getHomepageNewsHighlights } from '@/lib/news';
+import { getPublishedNewsArticles } from '@/lib/news-service';
 
 export const metadata: Metadata = {
   title: 'PERIKLINDO | Perkumpulan Industri Kendaraan Listrik Indonesia',
@@ -41,7 +42,8 @@ export const metadata: Metadata = {
   },
 };
 
-export default function HomePage() {
+export default async function HomePage() {
+  const newsPosts = await getPublishedNewsArticles();
   const newsHighlights = getHomepageNewsHighlights(newsPosts, 4);
 
   return (

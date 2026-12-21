@@ -29,6 +29,9 @@ export interface NewsPost {
   mediaType?: 'article' | 'video';
   externalUrl?: string;
   sourceName?: string;
+  /** Mock tanpa field ini dianggap published. */
+  isPublished?: boolean;
+  updatedAt?: string;
 }
 
 export interface SocialMediaPost {

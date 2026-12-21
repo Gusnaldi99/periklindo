@@ -1,5 +1,21 @@
-import { newsPosts } from '@/data/mock-data';
-import type { NewsPost } from '@/types';
+import type { NewsCategory, NewsPost } from '@/types';
+
+export const NEWS_CATEGORIES: NewsCategory[] = [
+  'Kegiatan PERIKLINDO',
+  'Industri EV',
+  'Kebijakan & Regulasi',
+  'Kerja Sama',
+  'Siaran Pers Resmi',
+];
+
+export function isNewsCategory(value: unknown): value is NewsCategory {
+  return typeof value === 'string' && NEWS_CATEGORIES.includes(value as NewsCategory);
+}
+
+/** Mock tanpa `isPublished` dianggap published. Draft eksplisit disembunyikan dari publik. */
+export function isNewsPublished(post: Pick<NewsPost, 'isPublished'>): boolean {
+  return post.isPublished !== false;
+}
 
 /** Konten resmi asosiasi (bukan liputan media eksternal). */
 export function isOfficialPeriklindoNews(post: NewsPost): boolean {
@@ -12,7 +28,7 @@ export function isOfficialPeriklindoNews(post: NewsPost): boolean {
  * lalu isi sisa dengan berita terbaru lain agar grid tidak basi.
  */
 export function getHomepageNewsHighlights(
-  posts: NewsPost[] = newsPosts,
+  posts: NewsPost[],
   limit = 4,
   recentWindowDays = 60
 ): NewsPost[] {
@@ -46,13 +62,17 @@ export function getHomepageNewsHighlights(
   return selected.sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
 }
 
-export function getNewsBySlug(slug: string): NewsPost | undefined {
-  return newsPosts.find((post) => post.slug === slug);
+export function getNewsBySlug(posts: NewsPost[], slug: string): NewsPost | undefined {
+  return posts.find((post) => post.slug === slug);
 }
 
-export function getRelatedNews(slug: string, limit = 3): NewsPost[] {
-  const current = getNewsBySlug(slug);
-  const pool = newsPosts.filter((post) => post.slug !== slug);
+export function getRelatedNews(
+  posts: NewsPost[],
+  slug: string,
+  limit = 3
+): NewsPost[] {
+  const current = getNewsBySlug(posts, slug);
+  const pool = posts.filter((post) => post.slug !== slug);
 
   if (!current) return pool.slice(0, limit);
 
@@ -67,6 +87,21 @@ export function getRelatedNews(slug: string, limit = 3): NewsPost[] {
     .slice(0, limit);
 }
 
-export function getAllNewsSlugs() {
-  return newsPosts.map((post) => post.slug);
+export function getAllNewsSlugs(posts: NewsPost[]) {
+  return posts.map((post) => post.slug);
+}
+
+export function getFeaturedNewsPost(posts: NewsPost[]): NewsPost | undefined {
+  return posts.find((post) => post.isFeatured) ?? posts[0];
+}
+
+export function getSupportingNewsPosts(
+  posts: NewsPost[],
+  featuredId?: string,
+  limit = 4
+): NewsPost[] {
+  return posts
+    .filter((post) => post.id !== featuredId)
+    .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))
+    .slice(0, limit);
 }
