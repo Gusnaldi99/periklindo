@@ -396,17 +396,7 @@ export const socialPosts: SocialMediaPost[] = [
     caption:
       'Dokumentasi hari pertama PEVS 2026 di JIExpo Kemayoran. Antusiasme pengunjung dan pelaku industri otomotif luar biasa!',
     mediaUrl: '/assets/news/pevs-2026-game-changer.jpg',
-    externalUrl: 'https://instagram.com/periklindo',
-    postedAt: '2026-10-10',
-    isActive: true,
-  },
-  {
-    id: 'sp-2',
-    platform: 'YouTube',
-    caption:
-      'Keynote speech Ketua Umum PERIKLINDO Jend (Purn) Dr. Moeldoko, S.I.P pada pembukaan PEVS.',
-    mediaUrl: '/assets/news/pevs-2026-pidato-moeldoko.jpg',
-    externalUrl: 'https://youtube.com/@periklindo',
+    externalUrl: 'https://www.instagram.com/periklindo',
     postedAt: '2026-10-10',
     isActive: true,
   },
@@ -416,18 +406,8 @@ export const socialPosts: SocialMediaPost[] = [
     caption:
       'Test drive dan sosialisasi kendaraan listrik roda dua serta roda empat di arena outdoor PEVS.',
     mediaUrl: '/assets/news/pevs-2026-wawancara-moeldoko.jpg',
-    externalUrl: 'https://instagram.com/periklindo',
+    externalUrl: 'https://www.instagram.com/periklindo',
     postedAt: '2026-10-11',
-    isActive: true,
-  },
-  {
-    id: 'sp-4',
-    platform: 'LinkedIn',
-    caption:
-      'Diskusi panel percepatan ekosistem KBLBB nasional bersama Kementerian Perindustrian dan produsen anggota PERIKLINDO.',
-    mediaUrl: '/assets/news/pevs-2026-mab-moeldoko.jpg',
-    externalUrl: 'https://linkedin.com/company/periklindo',
-    postedAt: '2026-10-12',
     isActive: true,
   },
 ];
@@ -657,7 +637,7 @@ export const faqItems: FaqItem[] = [
     id: 'faq-4',
     question: 'Bagaimana prosedur dan alur pendaftaran anggota baru?',
     answer:
-      'Calon anggota mengisi formulir Pengajuan Keanggotaan di halaman Kontak, melampirkan dokumen legalitas (NIB/IUI), lalu menunggu verifikasi sekretariat. Berkas juga dapat dikirim ke sekretariat@periklindo.com atau WhatsApp Pendaftaran Anggota +62 812-9978-7588 pada hari kerja pukul 08.00–17.00 WIB.',
+      'Calon anggota mengisi formulir Pengajuan Keanggotaan di halaman Kontak, melampirkan dokumen legalitas (NIB/IUI), lalu menunggu verifikasi sekretariat. Berkas juga dapat dikirim ke periklindo21@gmail.com atau WhatsApp Sekretariat +62 877-8970-3728 pada hari kerja pukul 08.00–17.00 WIB.',
     category: 'Prosedur Anggota',
     order: 4,
   },
@@ -690,33 +670,29 @@ export const faqItems: FaqItem[] = [
     question:
       'Bagaimana cara instansi/lembaga mengajukan permohonan audiensi atau kerja sama?',
     answer:
-      'Instansi, pemda, perguruan tinggi, atau mitra industri dapat mengajukan permohonan melalui formulir Pertanyaan/Audiensi Umum di halaman Kontak, email sekretariat@periklindo.com, atau WhatsApp Sekretariat & Informasi +62 877-8970-3728. Alamat sekretariat: The City Tower Lt. 12-1N, Jl. M.H. Thamrin No. 81, Jakarta Pusat.',
+      'Instansi, pemda, perguruan tinggi, atau mitra industri dapat mengajukan permohonan melalui formulir Pertanyaan/Audiensi Umum di halaman Kontak, email periklindo21@gmail.com, atau Call Center & WhatsApp Sekretariat +62 877-8970-3728. Alamat sekretariat: Gedung Pusat Niaga, Lantai 4, Arena Jakarta International Expo (JIExpo), Jl. Benyamin Sueb No. 1, Pademangan Timur, Kecamatan Pademangan, Jakarta Pusat 10620, DKI Jakarta, Indonesia.',
     category: 'Layanan Sekretariat',
     order: 8,
   },
 ];
 
-// Data Kontak Resmi Sekretariat & Pendaftaran Anggota PERIKLINDO
+// Data Kontak Resmi Sekretariat PERIKLINDO
 export const contactInfo: ContactInfo = {
   address: {
-    building: 'The City Tower Lt. 12-1N',
-    street: 'Jl. M.H. Thamrin No. 81',
-    district: 'Dukuh Atas, Menteng',
+    building: 'Gedung Pusat Niaga, Lantai 4',
+    street: 'Arena Jakarta International Expo (JIExpo), Jl. Benyamin Sueb No. 1',
+    district: 'Pademangan Timur, Kecamatan Pademangan',
     city: 'Jakarta Pusat',
-    postalCode: '10310',
-    full: 'The City Tower Lt. 12-1N, Jl. M.H. Thamrin No. 81, Dukuh Atas, Menteng, Jakarta Pusat 10310',
+    postalCode: '10620',
+    full: 'Gedung Pusat Niaga, Lantai 4, Arena Jakarta International Expo (JIExpo), Jl. Benyamin Sueb No. 1, Pademangan Timur, Kecamatan Pademangan, Jakarta Pusat 10620, DKI Jakarta, Indonesia',
   },
-  email: 'sekretariat@periklindo.com',
+  email: 'periklindo21@gmail.com',
   phone: {
     secretariat: {
-      label: 'WhatsApp Sekretariat & Informasi',
+      label: 'Call Center & WhatsApp Sekretariat',
       number: '+62 877-8970-3728',
       waUrl: 'https://wa.me/6287789703728',
-    },
-    registration: {
-      label: 'WhatsApp Pendaftaran Anggota',
-      number: '+62 812-9978-7588',
-      waUrl: 'https://wa.me/6281299787588',
+      telUrl: 'tel:+6287789703728',
     },
   },
   officeHours: {
@@ -725,9 +701,7 @@ export const contactInfo: ContactInfo = {
     note: 'Sabtu – Minggu & Hari Libur Nasional tutup',
   },
   socialMedia: {
-    instagram: 'https://instagram.com/periklindo',
-    youtube: 'https://youtube.com/@periklindo',
-    linkedin: 'https://linkedin.com/company/periklindo',
+    instagram: 'https://www.instagram.com/periklindo',
   },
 };
 

@@ -220,13 +220,13 @@ export default function LegalAndContactSection() {
                       Alamat Kantor:
                     </p>
                     <p className="text-sm font-semibold text-white leading-relaxed">
-                      The City Tower Lt. 12-1N
+                      Gedung Pusat Niaga, Lantai 4
                     </p>
                     <p className="text-sm text-slate-300">
-                      Jl. M.H. Thamrin No. 81
+                      Arena Jakarta International Expo (JIExpo), Jl. Benyamin Sueb No. 1
                     </p>
                     <p className="text-xs text-slate-400 mt-0.5">
-                      Dukuh Atas, Menteng, Jakarta Pusat 10310
+                      Pademangan Timur, Kecamatan Pademangan, Jakarta Pusat 10620, DKI Jakarta, Indonesia
                     </p>
                   </div>
                 </div>
@@ -263,10 +263,10 @@ export default function LegalAndContactSection() {
                       Email Resmi:
                     </p>
                     <a
-                      href="mailto:sekretariat@periklindo.com"
+                      href="mailto:periklindo21@gmail.com"
                       className="text-sm font-semibold text-electric hover:underline underline-offset-2"
                     >
-                      sekretariat@periklindo.com
+                      periklindo21@gmail.com
                     </a>
                   </div>
                 </div>
@@ -278,29 +278,16 @@ export default function LegalAndContactSection() {
                   <Phone className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
                   <div className="flex-1">
                     <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">
-                      Kontak WhatsApp:
+                      Call Center &amp; WhatsApp:
                     </p>
                     <div className="space-y-1.5 text-sm">
                       <div className="flex items-center justify-between gap-2 flex-wrap">
-                        <span className="text-slate-400 text-xs">Sekretariat:</span>
+                        <span className="text-slate-400 text-xs">Call Center Sekretariat:</span>
                         <a
-                          href="https://wa.me/6287789703728"
-                          target="_blank"
-                          rel="noopener noreferrer"
+                          href="tel:+6287789703728"
                           className="font-semibold text-white hover:text-teal transition-colors"
                         >
                           +62 877-8970-3728
-                        </a>
-                      </div>
-                      <div className="flex items-center justify-between gap-2 flex-wrap">
-                        <span className="text-slate-400 text-xs">Pendaftaran Anggota:</span>
-                        <a
-                          href="https://wa.me/6281299787588"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="font-semibold text-white hover:text-teal transition-colors"
-                        >
-                          +62 812-9978-7588
                         </a>
                       </div>
                     </div>
@@ -320,7 +307,7 @@ export default function LegalAndContactSection() {
                   WhatsApp Sekretariat
                 </a>
                 <a
-                  href="mailto:sekretariat@periklindo.com"
+                  href="mailto:periklindo21@gmail.com"
                   className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 text-white text-xs font-bold hover:bg-white/20 hover:-translate-y-0.5 active:scale-[0.97] transition-all duration-150 min-h-[44px] border border-white/15"
                 >
                   <Mail className="w-4 h-4" />

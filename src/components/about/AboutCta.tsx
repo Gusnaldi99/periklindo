@@ -90,7 +90,7 @@ export default function AboutCta() {
           <div className="flex flex-wrap items-center justify-center gap-4">
             {/* Primary CTA: WhatsApp Membership with Hover Elevation */}
             <motion.a
-              href="https://wa.me/6281299787588?text=Halo%20Sekretariat%20PERIKLINDO%2C%20kami%20tertarik%20untuk%20mendaftar%20sebagai%20anggota%20resmi%20PERIKLINDO."
+              href="https://wa.me/6287789703728?text=Halo%20Sekretariat%20PERIKLINDO%2C%20kami%20tertarik%20untuk%20mendaftar%20sebagai%20anggota%20resmi%20PERIKLINDO."
               target="_blank"
               rel="noopener noreferrer"
               whileHover={shouldReduceMotion ? {} : { y: -3, scale: 1.02 }}

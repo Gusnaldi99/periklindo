@@ -3,16 +3,11 @@
 import { motion, useReducedMotion } from 'motion/react';
 import { Quote, Scale, Sparkles } from 'lucide-react';
 import SectionHeader from '@/components/shared/SectionHeader';
+import { visionMissionAdArt } from '@/data/site-claims';
 
 export default function VisionMissionSection() {
   const shouldReduceMotion = useReducedMotion();
-
-  const missions = [
-    'Mewadahi dan memperjuangkan kepentingan industri kendaraan bermotor listrik berbasis baterai di Indonesia sesuai Anggaran Dasar perkumpulan.',
-    'Menjadi mitra pemerintah dalam perumusan dan pelaksanaan kebijakan percepatan program KBLBB, termasuk standardisasi dan kepastian regulasi.',
-    'Mendorong akselerasi pasar kendaraan listrik melalui edukasi publik, pameran PEVS, serta forum konferensi PEVC.',
-    'Memperkuat hilirisasi rantai pasok baterai, komponen, dan infrastruktur pengisian daya dalam negeri menuju kemandirian industri.',
-  ];
+  const { vision, missions } = visionMissionAdArt;
 
   return (
     <section
@@ -29,18 +24,13 @@ export default function VisionMissionSection() {
         >
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md text-xs font-semibold bg-white/10 text-teal mb-3 border border-white/10">
             <Scale className="w-3.5 h-3.5" />
-            Merujuk AD/ART resmi perkumpulan
+            Berdasarkan AD/ART resmi perkumpulan
           </div>
           <SectionHeader
             title="Visi & Misi PERIKLINDO"
-            subtitle="Rumusan di bawah merujuk Anggaran Dasar / Anggaran Rumah Tangga (AD/ART) perkumpulan berbadan hukum yang disahkan melalui SK Kemenkumham RI—bukan rumusan spekulatif baru."
+            subtitle="Teks visi dan misi resmi berdasarkan Anggaran Dasar / Anggaran Rumah Tangga (AD/ART) PERIKLINDO menggunakan redaksi asli tanpa perubahan."
             className="[&_h2]:text-white [&_p]:text-slate-300"
           />
-          <p className="mt-3 text-xs text-slate-400 leading-relaxed max-w-2xl">
-            Redaksi final mengikuti AD/ART resmi sekretariat. Salinan verbatim dokumen
-            belum dipublikasikan di laman ini; teks di bawah adalah rumusan kerja yang
-            merujuk AD/ART, bukan parafrase baru untuk keperluan pemasaran.
-          </p>
         </motion.div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
@@ -61,12 +51,10 @@ export default function VisionMissionSection() {
               </div>
               <Quote className="w-8 h-8 text-electric/50 mb-4" aria-hidden="true" />
               <blockquote className="text-xl sm:text-2xl font-extrabold leading-snug text-white font-[family-name:var(--font-heading)]">
-                Memajukan industri Kendaraan Bermotor Listrik Berbasis Baterai (KBLBB) dan
-                memasyarakatkan kendaraan listrik di seluruh penjuru Indonesia.
+                {vision}
               </blockquote>
               <p className="mt-5 text-sm text-slate-300 leading-relaxed">
-                Visi resmi perkumpulan sebagaimana tertuang dalam AD/ART yang disahkan
-                bersama akta notaris dan SK Kemenkumham RI.
+                Visi resmi perkumpulan berdasarkan AD/ART PERIKLINDO.
               </p>
             </div>
           </motion.div>
@@ -85,7 +73,7 @@ export default function VisionMissionSection() {
                   Misi (AD/ART)
                 </span>
               </div>
-              <ol className="space-y-4">
+              <ol className="space-y-3.5">
                 {missions.map((mission, index) => (
                   <li key={mission} className="flex items-start gap-3">
                     <span className="shrink-0 w-7 h-7 rounded-lg bg-white/10 border border-white/15 text-xs font-bold text-white flex items-center justify-center font-mono">
@@ -98,9 +86,8 @@ export default function VisionMissionSection() {
                 ))}
               </ol>
               <p className="mt-6 text-xs text-slate-400 leading-relaxed border-t border-white/10 pt-4">
-                Redaksi final mengikuti AD/ART resmi sekretariat. Pembaruan verbatim akan
-                diselaraskan di laman ini setelah dokumen diterima — tanpa mengubah makna
-                kelembagaan.
+                Tujuh butir misi resmi perkumpulan berdasarkan redaksi asli AD/ART
+                PERIKLINDO.
               </p>
             </div>
           </motion.div>
