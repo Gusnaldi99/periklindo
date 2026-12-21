@@ -15,7 +15,7 @@ export default function AdminShell({ email, children }: AdminShellProps) {
             <p className="font-heading text-sm font-extrabold tracking-wide">
               PERIKLINDO Admin
             </p>
-            <p className="truncate text-xs text-slate-300">CMS Berita</p>
+            <p className="truncate text-xs text-slate-300">CMS konten</p>
           </div>
           <nav className="flex flex-wrap items-center gap-2 sm:gap-3">
             <Link
@@ -23,6 +23,12 @@ export default function AdminShell({ email, children }: AdminShellProps) {
               className="inline-flex min-h-[44px] items-center rounded-md px-3 text-sm font-semibold text-white/90 hover:bg-white/10"
             >
               Berita
+            </Link>
+            <Link
+              href="/admin/anggota"
+              className="inline-flex min-h-[44px] items-center rounded-md px-3 text-sm font-semibold text-white/90 hover:bg-white/10"
+            >
+              Anggota
             </Link>
             <Link
               href="/"

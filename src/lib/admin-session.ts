@@ -18,7 +18,10 @@ export {
 
 export async function readAdminSession(): Promise<AdminSession | null> {
   const jar = await cookies();
-  return unsealAdminSession(jar.get(ADMIN_SESSION_COOKIE)?.value);
+  const token = jar.get(ADMIN_SESSION_COOKIE)?.value;
+  if (!token) return null;
+  // Date.now() hanya setelah cookies() / di dalam 'use cache: private' (lihat getAdminSession).
+  return unsealAdminSession(token, Date.now());
 }
 
 export async function writeAdminSessionCookie(

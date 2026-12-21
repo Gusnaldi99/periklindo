@@ -1,10 +1,11 @@
-import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowLeft, CalendarDays, Clock, ExternalLink, Quote, User } from 'lucide-react';
+import { ArrowLeft, CalendarDays, Clock, ExternalLink, Quote } from 'lucide-react';
 import { estimateReadMinutes, formatDateId } from '@/lib/content';
+import { extractYouTubeId, isSafeHttpUrl } from '@/lib/youtube';
 import type { NewsPost } from '@/types';
 import NewsCard from '@/components/shared/NewsCard';
-import NewsShareButtons from '@/components/news/NewsShareButtons';
+import SafeMediaImage from '@/components/shared/SafeMediaImage';
+import YouTubeEmbed from '@/components/news/YouTubeEmbed';
 
 interface NewsArticleContentProps {
   post: NewsPost;
@@ -37,8 +38,75 @@ function renderContent(content: string) {
   });
 }
 
+/** Soft fallback untuk dokumen lama yang masih mediaType video — tanpa rebuild fitur. */
+function ArticleMedia({ post }: { post: NewsPost }) {
+  const isVideo = post.mediaType === 'video';
+  const youtubeId = isVideo ? extractYouTubeId(post.externalUrl) : null;
+
+  if (youtubeId) {
+    return (
+      <YouTubeEmbed
+        videoId={youtubeId}
+        title={post.title}
+        thumbnailUrl={post.thumbnailUrl}
+      />
+    );
+  }
+
+  if (isVideo) {
+    const hasExternal = isSafeHttpUrl(post.externalUrl);
+
+    return (
+      <div className="mb-2">
+        <div className="relative mx-auto aspect-video max-w-3xl overflow-hidden rounded-2xl border border-slate-200 bg-slate-100">
+          <SafeMediaImage
+            src={post.thumbnailUrl}
+            alt={post.title}
+            fill
+            priority
+            sizes="(max-width: 768px) 100vw, 768px"
+            className="object-contain object-center"
+          />
+        </div>
+        {hasExternal ? (
+          <p className="mt-3 text-sm text-slate-500">
+            Video tidak dapat diputar di halaman ini.{' '}
+            <a
+              href={post.externalUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-electric hover:text-electric-hover"
+            >
+              Buka tautan eksternal
+            </a>
+          </p>
+        ) : null}
+      </div>
+    );
+  }
+
+  return (
+    <div className="relative mx-auto aspect-video max-w-3xl overflow-hidden rounded-2xl border border-slate-200 bg-slate-100">
+      <SafeMediaImage
+        src={post.thumbnailUrl}
+        alt={post.title}
+        fill
+        priority
+        sizes="(max-width: 768px) 100vw, 768px"
+        className="object-contain object-center"
+      />
+    </div>
+  );
+}
+
 export default function NewsArticleContent({ post, related }: NewsArticleContentProps) {
   const readMinutes = estimateReadMinutes(post);
+  const isVideo = post.mediaType === 'video';
+  const youtubeId = isVideo ? extractYouTubeId(post.externalUrl) : null;
+  const showExternalLink =
+    Boolean(post.externalUrl) &&
+    isSafeHttpUrl(post.externalUrl) &&
+    !(isVideo && !youtubeId);
 
   return (
     <article id="artikel-utama" className="bg-white">
@@ -73,9 +141,6 @@ export default function NewsArticleContent({ post, related }: NewsArticleContent
             </ol>
           </nav>
 
-          <span className="inline-flex items-center text-[10px] font-extrabold uppercase tracking-wider bg-electric text-white px-2.5 py-1 rounded-md mb-4">
-            {post.category}
-          </span>
           <h1 className="max-w-4xl text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-[1.18] text-white mb-6">
             {post.title}
           </h1>
@@ -84,10 +149,6 @@ export default function NewsArticleContent({ post, related }: NewsArticleContent
           </p>
           <div className="flex flex-wrap items-center gap-4 text-xs sm:text-sm text-slate-400">
             <span className="inline-flex items-center gap-1.5">
-              <User className="w-4 h-4 text-teal" />
-              {post.author}
-            </span>
-            <span className="inline-flex items-center gap-1.5">
               <CalendarDays className="w-4 h-4 text-electric" />
               {formatDateId(post.publishedAt)}
             </span>
@@ -95,53 +156,31 @@ export default function NewsArticleContent({ post, related }: NewsArticleContent
               <Clock className="w-4 h-4" />
               {readMinutes} menit baca
             </span>
-            {post.sourceName ? (
-              <span className="inline-flex items-center gap-1.5 text-slate-300">
-                Sumber: <strong className="font-semibold text-white">{post.sourceName}</strong>
-              </span>
-            ) : null}
           </div>
         </div>
       </header>
 
       <div className="container-main py-10 md:py-14">
-        <div className="relative aspect-[16/9] rounded-2xl overflow-hidden border border-slate-200 bg-slate-100 mb-8">
-          <Image
-            src={post.thumbnailUrl}
-            alt={post.title}
-            fill
-            priority
-            sizes="(max-width: 1200px) 100vw, 1120px"
-            className="object-cover"
-          />
-        </div>
-
-        <div className="max-w-3xl mx-auto mb-10">
-          <NewsShareButtons title={post.title} slug={post.slug} excerpt={post.excerpt} />
+        <div className="mb-8">
+          <ArticleMedia post={post} />
         </div>
 
         <div className="max-w-3xl mx-auto">
           {renderContent(post.content)}
 
-          {post.externalUrl ? (
+          {showExternalLink && post.externalUrl ? (
             <a
               href={post.externalUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 mt-2 mb-10 text-sm font-bold text-electric hover:text-electric-hover"
             >
-              Baca liputan asli di {post.sourceName ?? 'sumber resmi'}
+              {isVideo ? 'Tonton di tautan eksternal' : 'Baca liputan terkait'}
               <ExternalLink className="w-4 h-4" />
             </a>
           ) : (
-            <p className="text-sm text-slate-500 mb-10">
-              Sumber resmi: {post.sourceName ?? 'Sekretariat PERIKLINDO'}
-            </p>
+            <div className="mb-10" />
           )}
-
-          <div className="mb-10 pt-6 border-t border-slate-100">
-            <NewsShareButtons title={post.title} slug={post.slug} excerpt={post.excerpt} />
-          </div>
 
           <Link
             href="/berita"

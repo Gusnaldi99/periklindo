@@ -11,7 +11,7 @@ import { getPublishedNewsArticles } from '@/lib/news-service';
 export const metadata: Metadata = {
   title: 'Berita & Publikasi',
   description:
-    'Berita resmi PERIKLINDO: kegiatan asosiasi, industri EV, kebijakan & regulasi, kerja sama, dan siaran pers.',
+    'Berita dan publikasi resmi PERIKLINDO: kegiatan asosiasi dan perkembangan industri kendaraan listrik.',
   keywords: [
     'Berita PERIKLINDO',
     'PEVS 2026',
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Berita & Publikasi | PERIKLINDO',
     description:
-      'Layout editorial majalah: berita utama, grid pendukung, dan filter kategori resmi PERIKLINDO.',
+      'Berita utama dan arsip publikasi resmi PERIKLINDO.',
     type: 'website',
     locale: 'id_ID',
     url: '/berita',

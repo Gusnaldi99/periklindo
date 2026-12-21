@@ -5,12 +5,12 @@ import Link from 'next/link';
 import { LayoutGroup, motion, AnimatePresence } from 'motion/react';
 import { Building2, Sparkles, ArrowRight, ShieldCheck } from 'lucide-react';
 import type { MemberBrand } from '@/types';
-import { memberBrands as defaultMembers } from '@/data/mock-data';
 import MemberLogoCard from '@/components/shared/MemberLogoCard';
 import ScrollReveal from '@/components/shared/ScrollReveal';
 
 interface MemberShowcaseProps {
-  members?: MemberBrand[];
+  /** Diisi dari `getActiveMembers()` di Server Component (page). */
+  members: MemberBrand[];
 }
 
 const categories = [
@@ -23,7 +23,7 @@ const categories = [
 
 type Category = (typeof categories)[number];
 
-export default function MemberShowcase({ members = defaultMembers }: MemberShowcaseProps) {
+export default function MemberShowcase({ members }: MemberShowcaseProps) {
   const [selectedCategory, setSelectedCategory] = useState<Category>('Semua');
 
   const categoryCounts = useMemo(() => {
@@ -105,29 +105,35 @@ export default function MemberShowcase({ members = defaultMembers }: MemberShowc
               aria-hidden="true"
             />
 
-            <div className="flex w-max select-none">
-              <div className="flex shrink-0 items-center gap-3 sm:gap-5 pr-3 sm:pr-5 animate-marquee-track group-hover:[animation-play-state:paused]">
-                {members.map((member) => (
-                  <MemberLogoCard
-                    key={`m1-${member.id}`}
-                    member={member}
-                    compact
-                  />
-                ))}
+            {members.length > 0 ? (
+              <div className="flex w-max select-none">
+                <div className="flex shrink-0 items-center gap-3 sm:gap-5 pr-3 sm:pr-5 animate-marquee-track group-hover:[animation-play-state:paused]">
+                  {members.map((member) => (
+                    <MemberLogoCard
+                      key={`m1-${member.id}`}
+                      member={member}
+                      compact
+                    />
+                  ))}
+                </div>
+                <div
+                  className="flex shrink-0 items-center gap-3 sm:gap-5 pr-3 sm:pr-5 animate-marquee-track group-hover:[animation-play-state:paused]"
+                  aria-hidden="true"
+                >
+                  {members.map((member) => (
+                    <MemberLogoCard
+                      key={`m2-${member.id}`}
+                      member={member}
+                      compact
+                    />
+                  ))}
+                </div>
               </div>
-              <div
-                className="flex shrink-0 items-center gap-3 sm:gap-5 pr-3 sm:pr-5 animate-marquee-track group-hover:[animation-play-state:paused]"
-                aria-hidden="true"
-              >
-                {members.map((member) => (
-                  <MemberLogoCard
-                    key={`m2-${member.id}`}
-                    member={member}
-                    compact
-                  />
-                ))}
-              </div>
-            </div>
+            ) : (
+              <p className="px-4 py-6 text-center text-sm text-slate-400">
+                Direktori anggota industri akan ditampilkan di sini.
+              </p>
+            )}
           </div>
         </ScrollReveal>
 
@@ -191,17 +197,23 @@ export default function MemberShowcase({ members = defaultMembers }: MemberShowc
             transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
             className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 md:gap-5"
           >
-            {filteredMembers.map((member) => (
-              <motion.div
-                key={member.id}
-                layout
-                initial={{ opacity: 0, scale: 0.96 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.25, ease: 'easeOut' }}
-              >
-                <MemberLogoCard member={member} />
-              </motion.div>
-            ))}
+            {filteredMembers.length > 0 ? (
+              filteredMembers.map((member) => (
+                <motion.div
+                  key={member.id}
+                  layout
+                  initial={{ opacity: 0, scale: 0.96 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ duration: 0.25, ease: 'easeOut' }}
+                >
+                  <MemberLogoCard member={member} />
+                </motion.div>
+              ))
+            ) : (
+              <p className="col-span-full py-8 text-center text-sm text-slate-400">
+                Belum ada anggota untuk filter ini.
+              </p>
+            )}
           </motion.div>
         </AnimatePresence>
 

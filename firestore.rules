@@ -1,0 +1,20 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /news_articles/{articleId} {
+      // Published articles are publicly readable.
+      allow read: if resource.data.isPublished == true;
+
+      // Authenticated admins can read drafts and mutate all articles.
+      allow read, create, update, delete: if request.auth != null;
+    }
+
+    match /member_brands/{memberId} {
+      // Active member brands are publicly readable (inactive filtered by rules + query).
+      allow read: if resource.data.isActive == true;
+
+      // Authenticated admins can read inactive brands and mutate all members.
+      allow read, create, update, delete: if request.auth != null;
+    }
+  }
+}

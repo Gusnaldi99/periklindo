@@ -67,7 +67,14 @@ export function sealAdminSession(session: Omit<AdminSession, 'exp'>): string | n
   return `${body}.${signature}`;
 }
 
-export function unsealAdminSession(token: string | undefined): AdminSession | null {
+/**
+ * @param now - waktu request (ms). Caller request-time harus meneruskan
+ *   `Date.now()` agar cek expiry tidak masuk shell prerender Cache Components.
+ */
+export function unsealAdminSession(
+  token: string | undefined,
+  now: number
+): AdminSession | null {
   if (!token) return null;
   const secret = readSessionSecret();
   if (!secret) return null;
@@ -95,7 +102,7 @@ export function unsealAdminSession(token: string | undefined): AdminSession | nu
       return null;
     }
 
-    if (payload.exp < Date.now()) return null;
+    if (payload.exp < now) return null;
     return payload;
   } catch {
     return null;

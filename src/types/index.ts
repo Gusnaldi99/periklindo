@@ -1,11 +1,20 @@
+export type MemberCategory =
+  | 'Roda 2'
+  | 'Roda 4'
+  | 'Komponen & Baterai'
+  | 'Infrastruktur';
+
 export interface MemberBrand {
   id: string;
   name: string;
   logoUrl: string;
-  category: 'Roda 2' | 'Roda 4' | 'Komponen & Baterai' | 'Infrastruktur';
+  category: MemberCategory;
   websiteUrl?: string;
   isFeatured: boolean;
   order: number;
+  /** Mock tanpa field ini dianggap aktif / tampil di publik. */
+  isActive?: boolean;
+  updatedAt?: string;
 }
 
 export type NewsCategory =

@@ -3,17 +3,51 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useState, useTransition } from 'react';
+import { EyeOff, ImageIcon, Pencil, Send, Trash2 } from 'lucide-react';
 import {
   deleteNewsAction,
   togglePublishAction,
 } from '@/app/admin/berita/actions';
-import { formatDateId } from '@/lib/content';
 import { isNewsPublished } from '@/lib/news';
 import type { NewsPost } from '@/types';
 
 type NewsAdminTableProps = {
   articles: NewsPost[];
 };
+
+function AdminThumb({
+  src,
+  title,
+}: {
+  src: string | undefined;
+  title: string;
+}) {
+  const [broken, setBroken] = useState(false);
+  const showImage = Boolean(src) && !broken;
+
+  return (
+    <div
+      className="relative size-12 shrink-0 overflow-hidden rounded-md bg-slate-200 sm:size-14"
+      aria-hidden={!showImage}
+    >
+      {showImage ? (
+        // eslint-disable-next-line @next/next/no-img-element -- admin: URL R2 / tempel bebas; fallback onError
+        <img
+          src={src}
+          alt={title}
+          width={56}
+          height={56}
+          className="size-full object-cover"
+          onError={() => setBroken(true)}
+        />
+      ) : (
+        <span className="flex size-full items-center justify-center text-slate-400">
+          <ImageIcon className="size-5" aria-hidden />
+        </span>
+      )}
+    </div>
+  );
+}
 
 export default function NewsAdminTable({ articles }: NewsAdminTableProps) {
   const router = useRouter();
@@ -40,27 +74,33 @@ export default function NewsAdminTable({ articles }: NewsAdminTableProps) {
         <table className="min-w-full text-left text-sm">
           <thead className="border-b border-slate-200 bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
             <tr>
+              <th className="px-3 py-3 font-semibold">
+                <span className="sr-only">Gambar</span>
+              </th>
               <th className="px-3 py-3 font-semibold">Judul</th>
-              <th className="px-3 py-3 font-semibold">Kategori</th>
               <th className="px-3 py-3 font-semibold">Status</th>
-              <th className="px-3 py-3 font-semibold">Featured</th>
-              <th className="px-3 py-3 font-semibold">Tanggal</th>
               <th className="px-3 py-3 font-semibold">Aksi</th>
             </tr>
           </thead>
           <tbody>
             {articles.map((article) => {
               const published = isNewsPublished(article);
+              const publishLabel = published ? 'Jadikan draft' : 'Terbitkan';
               return (
                 <tr
                   key={article.id}
-                  className="border-b border-slate-100 align-top last:border-0"
+                  className="border-b border-slate-100 align-middle last:border-0"
                 >
+                  <td className="px-3 py-3">
+                    <AdminThumb
+                      src={article.thumbnailUrl}
+                      title={article.title}
+                    />
+                  </td>
                   <td className="px-3 py-3">
                     <p className="font-semibold text-navy">{article.title}</p>
                     <p className="mt-0.5 text-xs text-slate-500">{article.slug}</p>
                   </td>
-                  <td className="px-3 py-3 text-slate-600">{article.category}</td>
                   <td className="px-3 py-3">
                     <span
                       className={`inline-flex rounded-md px-2 py-1 text-xs font-bold ${
@@ -72,23 +112,21 @@ export default function NewsAdminTable({ articles }: NewsAdminTableProps) {
                       {published ? 'Terbit' : 'Draft'}
                     </span>
                   </td>
-                  <td className="px-3 py-3 text-slate-600">
-                    {article.isFeatured ? 'Ya' : '—'}
-                  </td>
-                  <td className="px-3 py-3 whitespace-nowrap text-slate-600">
-                    {formatDateId(article.publishedAt, 'short')}
-                  </td>
                   <td className="px-3 py-3">
-                    <div className="flex flex-wrap gap-2">
+                    <div className="flex flex-wrap items-center gap-1.5">
                       <Link
                         href={`/admin/berita/${article.id}`}
-                        className="inline-flex min-h-[40px] items-center rounded-md border border-slate-300 px-2.5 text-xs font-semibold text-navy hover:border-electric hover:text-electric"
+                        aria-label={`Edit ${article.title}`}
+                        title="Edit"
+                        className="inline-flex size-10 min-h-[40px] min-w-[40px] items-center justify-center rounded-md border border-slate-300 text-navy hover:border-electric hover:text-electric"
                       >
-                        Edit
+                        <Pencil className="size-4" aria-hidden />
                       </Link>
                       <button
                         type="button"
                         disabled={pending}
+                        aria-label={publishLabel}
+                        title={publishLabel}
                         onClick={() => {
                           setError(null);
                           startTransition(async () => {
@@ -106,13 +144,19 @@ export default function NewsAdminTable({ articles }: NewsAdminTableProps) {
                             router.refresh();
                           });
                         }}
-                        className="inline-flex min-h-[40px] items-center rounded-md border border-slate-300 px-2.5 text-xs font-semibold text-navy hover:border-electric hover:text-electric disabled:opacity-60"
+                        className="inline-flex size-10 min-h-[40px] min-w-[40px] items-center justify-center rounded-md border border-slate-300 text-navy hover:border-electric hover:text-electric disabled:opacity-60"
                       >
-                        {published ? 'Jadikan draft' : 'Terbitkan'}
+                        {published ? (
+                          <EyeOff className="size-4" aria-hidden />
+                        ) : (
+                          <Send className="size-4" aria-hidden />
+                        )}
                       </button>
                       <button
                         type="button"
                         disabled={pending}
+                        aria-label={`Hapus ${article.title}`}
+                        title="Hapus"
                         onClick={() => {
                           const confirmed = window.confirm(
                             `Hapus artikel “${article.title}”? Tindakan ini tidak dapat dibatalkan.`
@@ -131,9 +175,9 @@ export default function NewsAdminTable({ articles }: NewsAdminTableProps) {
                             router.refresh();
                           });
                         }}
-                        className="inline-flex min-h-[40px] items-center rounded-md border border-red-200 px-2.5 text-xs font-semibold text-red-700 hover:bg-red-50 disabled:opacity-60"
+                        className="inline-flex size-10 min-h-[40px] min-w-[40px] items-center justify-center rounded-md border border-red-200 text-red-600 hover:bg-red-50 disabled:opacity-60"
                       >
-                        Hapus
+                        <Trash2 className="size-4" aria-hidden />
                       </button>
                     </div>
                   </td>

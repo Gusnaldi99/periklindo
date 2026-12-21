@@ -8,8 +8,32 @@ export const NEWS_CATEGORIES: NewsCategory[] = [
   'Siaran Pers Resmi',
 ];
 
+/** Default internal setelah C06 — tidak lagi diisi dari form admin. */
+export const DEFAULT_NEWS_CATEGORY: NewsCategory = 'Kegiatan PERIKLINDO';
+export const DEFAULT_NEWS_AUTHOR = 'Sekretariat PERIKLINDO';
+
 export function isNewsCategory(value: unknown): value is NewsCategory {
   return typeof value === 'string' && NEWS_CATEGORIES.includes(value as NewsCategory);
+}
+
+/**
+ * Potong deskripsi jadi excerpt kartu (~160 karakter), tanpa memotong kata kasar.
+ * Prefer paragraf pertama jika ada.
+ */
+export function makeNewsExcerpt(description: string, maxLength = 160): string {
+  const trimmed = description.trim();
+  if (!trimmed) return '';
+
+  const firstParagraph = trimmed.split(/\n\n+/)[0]?.trim() ?? trimmed;
+  const source = firstParagraph.replace(/\s+/g, ' ');
+
+  if (source.length <= maxLength) return source;
+
+  const sliced = source.slice(0, maxLength);
+  const lastSpace = sliced.lastIndexOf(' ');
+  const cut =
+    lastSpace > Math.floor(maxLength * 0.6) ? sliced.slice(0, lastSpace) : sliced;
+  return `${cut.trimEnd()}…`;
 }
 
 /** Mock tanpa `isPublished` dianggap published. Draft eksplisit disembunyikan dari publik. */

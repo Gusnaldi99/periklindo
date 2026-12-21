@@ -6,7 +6,8 @@ import StrategicPillars from '@/components/home/StrategicPillars';
 import LatestNews from '@/components/home/LatestNews';
 import SocialMediaFeed from '@/components/home/SocialMediaFeed';
 import CtaSection from '@/components/home/CtaSection';
-import { memberBrands, socialPosts } from '@/data/mock-data';
+import { socialPosts } from '@/data/mock-data';
+import { getActiveMembers } from '@/lib/member-service';
 import { getHomepageNewsHighlights } from '@/lib/news';
 import { getPublishedNewsArticles } from '@/lib/news-service';
 
@@ -43,7 +44,10 @@ export const metadata: Metadata = {
 };
 
 export default async function HomePage() {
-  const newsPosts = await getPublishedNewsArticles();
+  const [newsPosts, members] = await Promise.all([
+    getPublishedNewsArticles(),
+    getActiveMembers(),
+  ]);
   const newsHighlights = getHomepageNewsHighlights(newsPosts, 4);
 
   return (
@@ -52,7 +56,7 @@ export default async function HomePage() {
       <HeroSection />
 
       {/* 2. Industry Consortium Showcase — Infinite Marquee & Category Filter (#anggota) */}
-      <MemberShowcase members={memberBrands} />
+      <MemberShowcase members={members} />
 
       {/* 3. Institutional Leadership Statement + hierarchy signal */}
       <LeadershipMessage />

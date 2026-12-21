@@ -3,9 +3,8 @@ import NewsAdminTable from '@/components/admin/NewsAdminTable';
 import SetupStatusPanel from '@/components/admin/SetupStatusPanel';
 import { getAdminSetupStatus } from '@/lib/admin-auth';
 import { formatDateId } from '@/lib/content';
-import { NEWS_CATEGORIES, isNewsPublished } from '@/lib/news';
+import { isNewsPublished } from '@/lib/news';
 import { listAdminNewsArticles } from '@/lib/news-service';
-import type { NewsCategory } from '@/types';
 
 export const instant = false;
 
@@ -14,7 +13,7 @@ export const metadata = {
 };
 
 type BeritaAdminPageProps = {
-  searchParams: Promise<{ status?: string; category?: string }>;
+  searchParams: Promise<{ status?: string }>;
 };
 
 export default async function AdminBeritaPage({
@@ -25,10 +24,6 @@ export default async function AdminBeritaPage({
     params.status === 'draft' || params.status === 'published'
       ? params.status
       : 'all';
-  const categoryFilter =
-    params.category && NEWS_CATEGORIES.includes(params.category as NewsCategory)
-      ? (params.category as NewsCategory)
-      : 'all';
 
   const setup = getAdminSetupStatus();
   const list = await listAdminNewsArticles();
@@ -37,9 +32,6 @@ export default async function AdminBeritaPage({
     const published = isNewsPublished(article);
     if (statusFilter === 'published' && !published) return false;
     if (statusFilter === 'draft' && published) return false;
-    if (categoryFilter !== 'all' && article.category !== categoryFilter) {
-      return false;
-    }
     return true;
   });
 
@@ -51,7 +43,7 @@ export default async function AdminBeritaPage({
             Kelola berita
           </h1>
           <p className="mt-1 text-sm text-slate-600">
-            Draft, terbit, dan featured untuk konten publik `/berita`.
+            Kelola judul, deskripsi, dan foto untuk konten publik `/berita`.
           </p>
         </div>
         <Link
@@ -89,27 +81,6 @@ export default async function AdminBeritaPage({
             <option value="all">Semua</option>
             <option value="published">Terbit</option>
             <option value="draft">Draft</option>
-          </select>
-        </div>
-        <div>
-          <label
-            htmlFor="filter-category"
-            className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-500"
-          >
-            Kategori
-          </label>
-          <select
-            id="filter-category"
-            name="category"
-            defaultValue={categoryFilter}
-            className="min-h-[44px] min-w-[12rem] rounded-md border border-slate-300 bg-white px-3 text-sm"
-          >
-            <option value="all">Semua kategori</option>
-            {NEWS_CATEGORIES.map((category) => (
-              <option key={category} value={category}>
-                {category}
-              </option>
-            ))}
           </select>
         </div>
         <button

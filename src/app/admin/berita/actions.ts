@@ -3,17 +3,26 @@
 import { revalidatePath, updateTag } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { requireAdminSession } from '@/lib/admin-auth';
-import { isNewsCategory } from '@/lib/news';
+import {
+  DEFAULT_NEWS_AUTHOR,
+  DEFAULT_NEWS_CATEGORY,
+  makeNewsExcerpt,
+} from '@/lib/news';
 import {
   NEWS_CACHE_TAG,
   createNewsArticle,
   deleteNewsArticle,
+  getAdminNewsArticleById,
   setNewsArticlePublished,
   updateNewsArticle,
   type NewsArticleInput,
 } from '@/lib/news-service';
 import { slugifyTitle } from '@/lib/slug';
-import type { NewsCategory } from '@/types';
+import {
+  THUMBNAIL_HOST_ERROR_MESSAGE,
+  isAcceptableNewsThumbnailUrl,
+} from '@/lib/media-url';
+import type { NewsPost } from '@/types';
 
 export type ActionState = {
   ok: boolean;
@@ -41,86 +50,82 @@ function readBoolean(formData: FormData, key: string): boolean {
   return value === 'on' || value === 'true' || value === '1';
 }
 
-function toIsoPublishedAt(raw: string): string | null {
-  if (!raw) return null;
-  if (/^\d{4}-\d{2}-\d{2}$/.test(raw)) {
-    return `${raw}T00:00:00.000Z`;
-  }
-  const date = new Date(raw);
-  if (Number.isNaN(date.getTime())) return null;
-  return date.toISOString();
+function todayIsoDate(): string {
+  return `${new Date().toISOString().slice(0, 10)}T00:00:00.000Z`;
 }
 
-function parseNewsInput(formData: FormData): {
+/**
+ * C06: form hanya Judul + Deskripsi + Foto (+ Terbitkan).
+ * Field sekunder diisi default / dipertahankan dari dokumen lama.
+ */
+function parseSimplifiedNewsInput(
+  formData: FormData,
+  existing?: NewsPost | null
+): {
   input?: NewsArticleInput;
   fieldErrors?: Record<string, string>;
 } {
   const title = readString(formData, 'title');
-  const slugRaw = readString(formData, 'slug');
-  const slug = slugRaw || slugifyTitle(title);
-  const excerpt = readString(formData, 'excerpt');
-  const content = readString(formData, 'content');
+  const description =
+    readString(formData, 'description') || readString(formData, 'content');
   const thumbnailUrl = readString(formData, 'thumbnailUrl');
-  const category = readString(formData, 'category');
-  const author = readString(formData, 'author');
-  const publishedAtRaw = readString(formData, 'publishedAt');
-  const sourceName = readString(formData, 'sourceName');
-  const externalUrl = readString(formData, 'externalUrl');
-  const mediaTypeRaw = readString(formData, 'mediaType');
-  const isFeatured = readBoolean(formData, 'isFeatured');
   const isPublished = readBoolean(formData, 'isPublished');
 
   const fieldErrors: Record<string, string> = {};
 
   if (!title) fieldErrors.title = 'Judul wajib diisi.';
-  if (!slug) fieldErrors.slug = 'Slug wajib diisi.';
-  if (!excerpt) fieldErrors.excerpt = 'Ringkasan wajib diisi.';
-  if (!content) fieldErrors.content = 'Konten wajib diisi.';
-  if (!thumbnailUrl) fieldErrors.thumbnailUrl = 'URL thumbnail wajib diisi.';
-  if (!isNewsCategory(category)) {
-    fieldErrors.category = 'Kategori tidak valid.';
-  }
-  if (!author) fieldErrors.author = 'Penulis wajib diisi.';
-
-  const publishedAt = toIsoPublishedAt(publishedAtRaw);
-  if (!publishedAt) {
-    fieldErrors.publishedAt = 'Tanggal terbit tidak valid.';
+  if (!description) fieldErrors.description = 'Deskripsi wajib diisi.';
+  if (!thumbnailUrl) {
+    fieldErrors.thumbnailUrl =
+      'Foto wajib diisi (unggah file atau tempel URL).';
+  } else if (!isAcceptableNewsThumbnailUrl(thumbnailUrl)) {
+    fieldErrors.thumbnailUrl = THUMBNAIL_HOST_ERROR_MESSAGE;
   }
 
-  if (externalUrl && !/^https?:\/\//i.test(externalUrl)) {
-    fieldErrors.externalUrl = 'URL eksternal harus diawali http:// atau https://.';
-  }
-
-  if (thumbnailUrl && !/^https?:\/\//i.test(thumbnailUrl)) {
-    fieldErrors.thumbnailUrl = 'URL thumbnail harus diawali http:// atau https://.';
-  }
-
-  let mediaType: 'article' | 'video' | undefined;
-  if (mediaTypeRaw === 'article' || mediaTypeRaw === 'video') {
-    mediaType = mediaTypeRaw;
-  } else if (mediaTypeRaw) {
-    fieldErrors.mediaType = 'Tipe media tidak valid.';
+  const slugBase = slugifyTitle(title);
+  if (!existing && !slugBase) {
+    fieldErrors.title = 'Judul harus menghasilkan slug URL yang valid.';
   }
 
   if (Object.keys(fieldErrors).length > 0) {
     return { fieldErrors };
   }
 
+  const content = description;
+  const excerpt = makeNewsExcerpt(description);
+
+  if (existing) {
+    return {
+      input: {
+        title,
+        slug: existing.slug || slugBase,
+        excerpt,
+        content,
+        thumbnailUrl,
+        category: existing.category || DEFAULT_NEWS_CATEGORY,
+        author: existing.author || DEFAULT_NEWS_AUTHOR,
+        publishedAt: existing.publishedAt || todayIsoDate(),
+        isFeatured: existing.isFeatured === true,
+        isPublished,
+        mediaType: existing.mediaType,
+        externalUrl: existing.externalUrl,
+        sourceName: existing.sourceName,
+      },
+    };
+  }
+
   return {
     input: {
       title,
-      slug,
+      slug: slugBase,
       excerpt,
       content,
       thumbnailUrl,
-      category: category as NewsCategory,
-      author,
-      publishedAt: publishedAt as string,
-      isFeatured,
+      category: DEFAULT_NEWS_CATEGORY,
+      author: DEFAULT_NEWS_AUTHOR,
+      publishedAt: todayIsoDate(),
+      isFeatured: false,
       isPublished,
-      mediaType,
-      externalUrl: externalUrl || undefined,
-      sourceName: sourceName || undefined,
     },
   };
 }
@@ -131,7 +136,7 @@ export async function createNewsAction(
 ): Promise<ActionState> {
   await requireAdminSession();
 
-  const parsed = parseNewsInput(formData);
+  const parsed = parseSimplifiedNewsInput(formData);
   if (!parsed.input) {
     return {
       ok: false,
@@ -160,7 +165,12 @@ export async function updateNewsAction(
     return { ok: false, error: 'ID artikel tidak ditemukan.' };
   }
 
-  const parsed = parseNewsInput(formData);
+  const existing = await getAdminNewsArticleById(id);
+  if (!existing) {
+    return { ok: false, error: 'Artikel tidak ditemukan.' };
+  }
+
+  const parsed = parseSimplifiedNewsInput(formData, existing);
   if (!parsed.input) {
     return {
       ok: false,

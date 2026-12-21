@@ -4,17 +4,24 @@ import Link from 'next/link';
 import { motion, useReducedMotion } from 'motion/react';
 import { ShieldCheck, FileCheck, Layers } from 'lucide-react';
 import AnimatedCounter from '@/components/shared/AnimatedCounter';
-import { memberBrands } from '@/data/mock-data';
 import {
   PENDING_MEMBER_COUNT,
   SHOW_MEMBER_COUNT,
 } from '@/data/site-claims';
 
-export default function AboutHero() {
+interface AboutHeroProps {
+  /** Panjang daftar aktif dari `getActiveMembers()` — hanya dipakai jika SHOW_MEMBER_COUNT. */
+  activeMemberCount?: number;
+}
+
+export default function AboutHero({ activeMemberCount }: AboutHeroProps) {
   const shouldReduceMotion = useReducedMotion();
   // TODO(R03): angka anggota menunggu reconciliation database + konfirmasi client.
+  // SHOW_MEMBER_COUNT tetap false sampai konfirmasi tertulis — jangan dinyalakan di C07.
   const memberCount = SHOW_MEMBER_COUNT
-    ? memberBrands.length || PENDING_MEMBER_COUNT
+    ? (activeMemberCount && activeMemberCount > 0
+        ? activeMemberCount
+        : PENDING_MEMBER_COUNT)
     : null;
 
   const containerVariants = {

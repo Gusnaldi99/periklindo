@@ -1,21 +1,27 @@
 import { cacheLife, cacheTag } from 'next/cache';
+import { connection } from 'next/server';
 import {
   collection,
-  deleteDoc,
-  doc,
-  getDoc,
   getDocs,
   getFirestore,
-  setDoc,
-  updateDoc,
+  query,
+  where,
 } from 'firebase/firestore/lite';
 import { newsPosts } from '@/data/mock-data';
+import type { Firestore } from 'firebase-admin/firestore';
+import {
+  getAdminFirestore,
+  isFirebaseAdminConfigured,
+} from '@/lib/firebase-admin';
 import { getFirebaseApp, isFirebaseConfigured } from '@/lib/firebase';
 import {
+  DEFAULT_NEWS_AUTHOR,
+  DEFAULT_NEWS_CATEGORY,
   getFeaturedNewsPost,
   getNewsBySlug,
   isNewsCategory,
   isNewsPublished,
+  makeNewsExcerpt,
 } from '@/lib/news';
 import type { NewsCategory, NewsPost } from '@/types';
 
@@ -69,7 +75,7 @@ function asDateString(value: unknown): string | undefined {
     'toDate' in value &&
     typeof value.toDate === 'function'
   ) {
-    const date = value.toDate();
+    const date = (value as { toDate: () => Date }).toDate();
     if (date instanceof Date && !Number.isNaN(date.getTime())) {
       return date.toISOString();
     }
@@ -83,7 +89,7 @@ function asAuthorName(value: unknown): string | undefined {
   if (direct) return direct;
 
   if (value && typeof value === 'object' && 'name' in value) {
-    return asNonEmptyString(value.name);
+    return asNonEmptyString((value as { name: unknown }).name);
   }
 
   return undefined;
@@ -92,30 +98,28 @@ function asAuthorName(value: unknown): string | undefined {
 function mapFirestoreArticle(id: string, data: FirestoreRecord): NewsPost | null {
   const slug = asNonEmptyString(data.slug);
   const title = asNonEmptyString(data.title);
-  const excerpt = asNonEmptyString(data.excerpt);
-  const content = asNonEmptyString(data.content);
+  const content =
+    asNonEmptyString(data.content) ?? asNonEmptyString(data.description);
+  const excerpt =
+    asNonEmptyString(data.excerpt) ??
+    (content ? makeNewsExcerpt(content) : undefined);
   const thumbnailUrl =
     asNonEmptyString(data.thumbnailUrl) ?? asNonEmptyString(data.coverImageUrl);
-  const category = data.category;
-  const publishedAt = asDateString(data.publishedAt);
-  const author = asAuthorName(data.author);
+  const category = isNewsCategory(data.category)
+    ? data.category
+    : DEFAULT_NEWS_CATEGORY;
+  const publishedAt =
+    asDateString(data.publishedAt) ?? asDateString(data.updatedAt);
+  const author = asAuthorName(data.author) ?? DEFAULT_NEWS_AUTHOR;
 
-  if (
-    !slug ||
-    !title ||
-    !excerpt ||
-    !content ||
-    !thumbnailUrl ||
-    !isNewsCategory(category) ||
-    !publishedAt ||
-    !author
-  ) {
+  if (!slug || !title || !excerpt || !content || !thumbnailUrl || !publishedAt) {
     return null;
   }
 
-  const mediaType = data.mediaType === 'video' || data.mediaType === 'article'
-    ? data.mediaType
-    : undefined;
+  const mediaType =
+    data.mediaType === 'video' || data.mediaType === 'article'
+      ? data.mediaType
+      : undefined;
 
   return {
     id,
@@ -145,6 +149,11 @@ function getMockPublishedNewsArticles(): NewsPost[] {
   return sortByPublishedAtDesc(newsPosts.filter(isNewsPublished));
 }
 
+/**
+ * Baca publik untuk `'use cache'` lewat client SDK saja.
+ * Jangan pakai Firebase Admin di sini — Admin SDK memakai `crypto.randomBytes`
+ * (auth/gRPC) yang Next Cache Components anggap unstable saat prerender.
+ */
 async function fetchPublishedNewsFromFirestore(): Promise<NewsPost[] | null> {
   if (!isFirebaseConfigured()) return null;
 
@@ -152,14 +161,20 @@ async function fetchPublishedNewsFromFirestore(): Promise<NewsPost[] | null> {
   if (!app) return null;
 
   try {
-    const snapshot = await getDocs(collection(getFirestore(app), NEWS_COLLECTION));
+    const snapshot = await getDocs(
+      query(
+        collection(getFirestore(app), NEWS_COLLECTION),
+        where('isPublished', '==', true)
+      )
+    );
+
     const articles = snapshot.docs
-      .map((docSnap) => mapFirestoreArticle(docSnap.id, docSnap.data() as FirestoreRecord))
-      .filter((post): post is NewsPost => post !== null)
-      .filter(isNewsPublished);
+      .map((docSnap) =>
+        mapFirestoreArticle(docSnap.id, docSnap.data() as FirestoreRecord)
+      )
+      .filter((post): post is NewsPost => post !== null);
 
     if (articles.length === 0) return null;
-
     return sortByPublishedAtDesc(articles);
   } catch {
     return null;
@@ -196,8 +211,8 @@ export async function getAllPublishedNewsSlugs(): Promise<string[]> {
   return posts.map((post) => post.slug);
 }
 
-function requireFirestore() {
-  if (!isFirebaseConfigured()) {
+function requireAdminFirestore() {
+  if (!isFirebaseConfigured() && !isFirebaseAdminConfigured()) {
     return {
       ok: false as const,
       error:
@@ -205,15 +220,24 @@ function requireFirestore() {
     };
   }
 
-  const app = getFirebaseApp();
-  if (!app) {
+  const db = getAdminFirestore();
+  if (!db) {
     return {
       ok: false as const,
-      error: 'Firebase tidak dapat diinisialisasi. Periksa variabel lingkungan.',
+      error:
+        'Firebase Admin belum siap. Pastikan GOOGLE_APPLICATION_CREDENTIALS / .firebase-adc.json tersedia.',
     };
   }
 
-  return { ok: true as const, db: getFirestore(app) };
+  return { ok: true as const, db };
+}
+
+/**
+ * Admin Firestore hanya setelah request nyata — hindari prerender + randomBytes.
+ */
+async function requireRequestTimeAdminFirestore() {
+  await connection();
+  return requireAdminFirestore();
 }
 
 function toFirestorePayload(input: NewsArticleInput): FirestoreRecord {
@@ -223,15 +247,18 @@ function toFirestorePayload(input: NewsArticleInput): FirestoreRecord {
     excerpt: input.excerpt.trim(),
     content: input.content.trim(),
     thumbnailUrl: input.thumbnailUrl.trim(),
-    category: input.category,
-    author: input.author.trim(),
+    category: input.category || DEFAULT_NEWS_CATEGORY,
+    author: (input.author || DEFAULT_NEWS_AUTHOR).trim(),
     publishedAt: input.publishedAt,
-    isFeatured: input.isFeatured,
+    isFeatured: input.isFeatured === true,
     isPublished: input.isPublished,
     updatedAt: new Date().toISOString(),
   };
 
-  if (input.mediaType) payload.mediaType = input.mediaType;
+  // C06: jangan tulis mediaType 'video' dari alur baru; biarkan nilai lama jika masih ada.
+  if (input.mediaType === 'article' || input.mediaType === 'video') {
+    payload.mediaType = input.mediaType;
+  }
   if (input.externalUrl?.trim()) payload.externalUrl = input.externalUrl.trim();
   if (input.sourceName?.trim()) payload.sourceName = input.sourceName.trim();
 
@@ -239,11 +266,11 @@ function toFirestorePayload(input: NewsArticleInput): FirestoreRecord {
 }
 
 async function fetchAllNewsFromFirestore(): Promise<NewsPost[] | null> {
-  const gate = requireFirestore();
+  const gate = await requireRequestTimeAdminFirestore();
   if (!gate.ok) return null;
 
   try {
-    const snapshot = await getDocs(collection(gate.db, NEWS_COLLECTION));
+    const snapshot = await gate.db.collection(NEWS_COLLECTION).get();
     const articles = snapshot.docs
       .map((docSnap) =>
         mapFirestoreArticle(docSnap.id, docSnap.data() as FirestoreRecord)
@@ -258,7 +285,7 @@ async function fetchAllNewsFromFirestore(): Promise<NewsPost[] | null> {
 
 /** Daftar admin termasuk draft. Tidak memakai cache publik / mock. */
 export async function listAdminNewsArticles(): Promise<AdminNewsListResult> {
-  if (!isFirebaseConfigured()) {
+  if (!isFirebaseConfigured() && !isFirebaseAdminConfigured()) {
     return {
       articles: [],
       source: 'unavailable',
@@ -273,7 +300,7 @@ export async function listAdminNewsArticles(): Promise<AdminNewsListResult> {
       articles: [],
       source: 'unavailable',
       message:
-        'Gagal membaca koleksi berita dari Firestore. Periksa rules dan kredensial (C03).',
+        'Gagal membaca koleksi berita dari Firestore. Periksa Admin credentials dan rules (C03).',
     };
   }
 
@@ -283,12 +310,12 @@ export async function listAdminNewsArticles(): Promise<AdminNewsListResult> {
 export async function getAdminNewsArticleById(
   id: string
 ): Promise<NewsPost | null> {
-  const gate = requireFirestore();
+  const gate = await requireRequestTimeAdminFirestore();
   if (!gate.ok) return null;
 
   try {
-    const snap = await getDoc(doc(gate.db, NEWS_COLLECTION, id));
-    if (!snap.exists()) return null;
+    const snap = await gate.db.collection(NEWS_COLLECTION).doc(id).get();
+    if (!snap.exists) return null;
     return mapFirestoreArticle(snap.id, snap.data() as FirestoreRecord);
   } catch {
     return null;
@@ -313,8 +340,50 @@ async function assertSlugAvailable(
   return null;
 }
 
+/** Buat slug unik tanpa input manual (C06) — base, base-2, base-3, … */
+async function resolveUniqueSlug(
+  baseSlug: string,
+  excludeId?: string
+): Promise<{ ok: true; slug: string } | { ok: false; error: string }> {
+  const base = baseSlug.trim();
+  if (!base) {
+    return { ok: false, error: 'Slug tidak valid.' };
+  }
+
+  const articles = await fetchAllNewsFromFirestore();
+  if (!articles) {
+    return {
+      ok: false,
+      error:
+        'Tidak dapat memverifikasi keunikan slug. Periksa koneksi Firestore.',
+    };
+  }
+
+  const taken = new Set(
+    articles
+      .filter((post) => post.id !== excludeId)
+      .map((post) => post.slug)
+  );
+
+  if (!taken.has(base)) {
+    return { ok: true, slug: base };
+  }
+
+  for (let n = 2; n <= 50; n += 1) {
+    const candidate = `${base}-${n}`;
+    if (!taken.has(candidate)) {
+      return { ok: true, slug: candidate };
+    }
+  }
+
+  return {
+    ok: false,
+    error: `Tidak menemukan slug unik untuk "${base}". Ubah judul sedikit.`,
+  };
+}
+
 async function clearOtherFeatured(
-  db: ReturnType<typeof getFirestore>,
+  db: Firestore,
   exceptId: string
 ): Promise<void> {
   const articles = await fetchAllNewsFromFirestore();
@@ -324,7 +393,7 @@ async function clearOtherFeatured(
     articles
       .filter((post) => post.isFeatured && post.id !== exceptId)
       .map((post) =>
-        updateDoc(doc(db, NEWS_COLLECTION, post.id), {
+        db.collection(NEWS_COLLECTION).doc(post.id).update({
           isFeatured: false,
           updatedAt: new Date().toISOString(),
         })
@@ -335,27 +404,28 @@ async function clearOtherFeatured(
 export async function createNewsArticle(
   input: NewsArticleInput
 ): Promise<NewsMutationResult> {
-  const gate = requireFirestore();
+  const gate = await requireRequestTimeAdminFirestore();
   if (!gate.ok) return gate;
 
-  const slugError = await assertSlugAvailable(input.slug);
-  if (slugError) return { ok: false, error: slugError };
+  const unique = await resolveUniqueSlug(input.slug);
+  if (!unique.ok) return unique;
 
   const id = crypto.randomUUID();
-  const payload = toFirestorePayload(input);
+  const resolvedInput = { ...input, slug: unique.slug };
+  const payload = toFirestorePayload(resolvedInput);
 
   try {
-    if (input.isFeatured) {
+    if (resolvedInput.isFeatured) {
       await clearOtherFeatured(gate.db, id);
     }
 
-    await setDoc(doc(gate.db, NEWS_COLLECTION, id), payload);
-    return { ok: true, id, slug: input.slug };
+    await gate.db.collection(NEWS_COLLECTION).doc(id).set(payload);
+    return { ok: true, id, slug: unique.slug };
   } catch {
     return {
       ok: false,
       error:
-        'Gagal menyimpan artikel. Pastikan Auth/Firestore rules mengizinkan tulis (C03).',
+        'Gagal menyimpan artikel. Pastikan Firebase Admin credentials valid (C03).',
     };
   }
 }
@@ -364,7 +434,7 @@ export async function updateNewsArticle(
   id: string,
   input: NewsArticleInput
 ): Promise<NewsMutationResult> {
-  const gate = requireFirestore();
+  const gate = await requireRequestTimeAdminFirestore();
   if (!gate.ok) return gate;
 
   const existing = await getAdminNewsArticleById(id);
@@ -382,13 +452,13 @@ export async function updateNewsArticle(
       await clearOtherFeatured(gate.db, id);
     }
 
-    await updateDoc(doc(gate.db, NEWS_COLLECTION, id), payload);
+    await gate.db.collection(NEWS_COLLECTION).doc(id).update(payload);
     return { ok: true, id, slug: input.slug };
   } catch {
     return {
       ok: false,
       error:
-        'Gagal memperbarui artikel. Pastikan Auth/Firestore rules mengizinkan tulis (C03).',
+        'Gagal memperbarui artikel. Pastikan Firebase Admin credentials valid (C03).',
     };
   }
 }
@@ -396,7 +466,7 @@ export async function updateNewsArticle(
 export async function deleteNewsArticle(
   id: string
 ): Promise<NewsMutationResult> {
-  const gate = requireFirestore();
+  const gate = await requireRequestTimeAdminFirestore();
   if (!gate.ok) return gate;
 
   const existing = await getAdminNewsArticleById(id);
@@ -405,13 +475,13 @@ export async function deleteNewsArticle(
   }
 
   try {
-    await deleteDoc(doc(gate.db, NEWS_COLLECTION, id));
+    await gate.db.collection(NEWS_COLLECTION).doc(id).delete();
     return { ok: true, id, slug: existing.slug };
   } catch {
     return {
       ok: false,
       error:
-        'Gagal menghapus artikel. Pastikan Auth/Firestore rules mengizinkan hapus (C03).',
+        'Gagal menghapus artikel. Pastikan Firebase Admin credentials valid (C03).',
     };
   }
 }
@@ -420,7 +490,7 @@ export async function setNewsArticlePublished(
   id: string,
   isPublished: boolean
 ): Promise<NewsMutationResult> {
-  const gate = requireFirestore();
+  const gate = await requireRequestTimeAdminFirestore();
   if (!gate.ok) return gate;
 
   const existing = await getAdminNewsArticleById(id);
@@ -429,7 +499,7 @@ export async function setNewsArticlePublished(
   }
 
   try {
-    await updateDoc(doc(gate.db, NEWS_COLLECTION, id), {
+    await gate.db.collection(NEWS_COLLECTION).doc(id).update({
       isPublished,
       updatedAt: new Date().toISOString(),
     });
@@ -437,7 +507,7 @@ export async function setNewsArticlePublished(
   } catch {
     return {
       ok: false,
-      error: 'Gagal mengubah status terbit. Periksa rules Firestore (C03).',
+      error: 'Gagal mengubah status terbit. Periksa Firebase Admin (C03).',
     };
   }
 }

@@ -1,9 +1,9 @@
-import Image from 'next/image';
 import Link from 'next/link';
 import { Clock, Play } from 'lucide-react';
 import { estimateReadMinutes, formatDateId } from '@/lib/content';
 import { cn } from '@/lib/utils';
 import type { NewsPost } from '@/types';
+import SafeMediaImage from '@/components/shared/SafeMediaImage';
 
 interface NewsCardProps {
   post: NewsPost;
@@ -42,8 +42,8 @@ export default function NewsCard({
       ? 'Tonton selengkapnya'
       : 'Baca selengkapnya'
     : isVideo
-      ? `Tonton di ${post.sourceName ?? 'YouTube'}`
-      : `Baca di ${post.sourceName ?? 'sumber'}`;
+      ? 'Tonton selengkapnya'
+      : 'Baca selengkapnya';
   const defaultSizes =
     variant === 'featured'
       ? '(max-width: 768px) 100vw, 50vw'
@@ -60,25 +60,18 @@ export default function NewsCard({
     variant === 'featured' ? (
       <>
         <div className="relative aspect-video md:aspect-auto md:h-full md:min-h-[280px] overflow-hidden bg-slate-100">
-          <Image
+          <SafeMediaImage
             src={post.thumbnailUrl}
             alt={post.title}
             fill
             sizes={sizes}
             className="object-cover transition-transform duration-300 ease-out group-hover:scale-105"
           />
+          {isVideo ? <PlayOverlay /> : null}
         </div>
 
         <div className="p-6 lg:p-8 flex flex-col justify-center">
           <div className="flex flex-wrap items-center gap-2 mb-3">
-            <span className="inline-block text-xs font-semibold text-white bg-electric px-2.5 py-1 rounded-md">
-              {post.category}
-            </span>
-            {post.sourceName ? (
-              <span className="inline-block text-xs font-semibold text-slate-600 bg-slate-100 px-2.5 py-1 rounded-md">
-                {post.sourceName}
-              </span>
-            ) : null}
             <span className="inline-flex items-center gap-1 text-xs font-medium text-slate-500">
               <Clock className="w-3.5 h-3.5" aria-hidden="true" />
               {readMinutes} mnt baca
@@ -103,7 +96,7 @@ export default function NewsCard({
     ) : (
       <>
         <div className="relative aspect-video overflow-hidden bg-slate-100 shrink-0">
-          <Image
+          <SafeMediaImage
             src={post.thumbnailUrl}
             alt={post.title}
             fill
@@ -116,14 +109,6 @@ export default function NewsCard({
         <div className="p-5 lg:p-6 flex flex-col flex-1 justify-between gap-4">
           <div>
             <div className="flex flex-wrap items-center gap-2 mb-3">
-              <span className="inline-block text-xs font-semibold text-white bg-electric px-2.5 py-1 rounded-md">
-                {post.category}
-              </span>
-              {post.sourceName ? (
-                <span className="inline-block text-xs font-semibold text-slate-600 bg-slate-100 px-2.5 py-1 rounded-md">
-                  {post.sourceName}
-                </span>
-              ) : null}
               <span className="inline-flex items-center gap-1 text-xs font-medium text-slate-500">
                 <Clock className="w-3.5 h-3.5" aria-hidden="true" />
                 {readMinutes} mnt baca

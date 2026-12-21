@@ -4,19 +4,8 @@ import { useMemo, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { Search, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import type { NewsCategory, NewsPost } from '@/types';
+import type { NewsPost } from '@/types';
 import NewsCard from '@/components/shared/NewsCard';
-
-const FILTERS = [
-  'Semua',
-  'Kegiatan PERIKLINDO',
-  'Industri EV',
-  'Kebijakan & Regulasi',
-  'Kerja Sama',
-  'Siaran Pers Resmi',
-] as const;
-
-type Filter = (typeof FILTERS)[number];
 
 const PAGE_SIZE = 6;
 
@@ -27,24 +16,20 @@ interface NewsFilterBarProps {
 
 export default function NewsFilterBar({ posts, featuredId }: NewsFilterBarProps) {
   const [query, setQuery] = useState('');
-  const [category, setCategory] = useState<Filter>('Semua');
   const [page, setPage] = useState(1);
   const shouldReduceMotion = useReducedMotion();
 
   const normalizedQuery = query.trim().toLowerCase();
-  const isFiltering = category !== 'Semua' || normalizedQuery.length > 0;
+  const isFiltering = normalizedQuery.length > 0;
 
   const filteredPosts = useMemo(() => {
     return posts.filter((post) => {
       if (!isFiltering && featuredId && post.id === featuredId) return false;
-      if (category !== 'Semua' && post.category !== (category as NewsCategory)) {
-        return false;
-      }
       if (!normalizedQuery) return true;
-      const haystack = `${post.title} ${post.excerpt} ${post.author}`.toLowerCase();
+      const haystack = `${post.title} ${post.excerpt}`.toLowerCase();
       return haystack.includes(normalizedQuery);
     });
-  }, [posts, category, normalizedQuery, isFiltering, featuredId]);
+  }, [posts, normalizedQuery, isFiltering, featuredId]);
 
   const totalPages = Math.max(1, Math.ceil(filteredPosts.length / PAGE_SIZE));
   const currentPage = Math.min(page, totalPages);
@@ -53,15 +38,6 @@ export default function NewsFilterBar({ posts, featuredId }: NewsFilterBarProps)
     currentPage * PAGE_SIZE
   );
 
-  const counts = useMemo(() => {
-    const next: Record<string, number> = { Semua: posts.length };
-    for (const filter of FILTERS) {
-      if (filter === 'Semua') continue;
-      next[filter] = posts.filter((post) => post.category === filter).length;
-    }
-    return next;
-  }, [posts]);
-
   return (
     <section id="arsip-berita" className="py-16 md:py-20 bg-slate-50">
       <div className="container-main">
@@ -69,12 +45,11 @@ export default function NewsFilterBar({ posts, featuredId }: NewsFilterBarProps)
           <h2 className="text-2xl md:text-3xl font-bold text-navy mb-2">Arsip Berita</h2>
           <span className="block h-0.5 w-12 rounded-full bg-gradient-to-r from-electric to-teal mb-3" />
           <p className="text-sm text-slate-500 max-w-2xl">
-            Saring berdasarkan kategori resmi: Kegiatan PERIKLINDO, Industri EV, Kebijakan &
-            Regulasi, Kerja Sama, dan Siaran Pers Resmi.
+            Cari artikel berdasarkan judul atau deskripsi.
           </p>
         </div>
 
-        <div className="flex flex-col lg:flex-row lg:items-center gap-4 mb-8">
+        <div className="flex flex-col lg:flex-row lg:items-center gap-4 mb-10">
           <label className="relative flex-1">
             <span className="sr-only">Cari berita</span>
             <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
@@ -85,7 +60,7 @@ export default function NewsFilterBar({ posts, featuredId }: NewsFilterBarProps)
                 setQuery(event.target.value);
                 setPage(1);
               }}
-              placeholder="Cari judul, kutipan, atau penulis…"
+              placeholder="Cari judul atau deskripsi…"
               className="w-full h-12 pl-11 pr-11 rounded-xl border border-slate-200 bg-white text-sm text-navy placeholder:text-slate-400 shadow-sm focus:border-electric focus:ring-4 focus:ring-electric/15 outline-none transition-[box-shadow,border-color] duration-200"
             />
             {query ? (
@@ -104,56 +79,9 @@ export default function NewsFilterBar({ posts, featuredId }: NewsFilterBarProps)
           </label>
         </div>
 
-        <div
-          className="flex items-center gap-2 overflow-x-auto pb-4 mb-10 scrollbar-none"
-          role="tablist"
-          aria-label="Filter kategori berita"
-        >
-          {FILTERS.map((filter) => {
-            const isActive = category === filter;
-            return (
-              <button
-                key={filter}
-                type="button"
-                role="tab"
-                aria-selected={isActive}
-                onClick={() => {
-                  setCategory(filter);
-                  setPage(1);
-                }}
-                className={cn(
-                  'relative isolate whitespace-nowrap px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold min-h-[44px] flex items-center gap-2',
-                  isActive
-                    ? // Solid navy fallback keeps white text visible even if layout pill flickers
-                      'text-white bg-navy border border-navy'
-                    : 'bg-white text-slate-600 hover:text-navy border border-slate-200'
-                )}
-              >
-                {isActive ? (
-                  <motion.span
-                    layoutId={shouldReduceMotion ? undefined : 'news-filter-active'}
-                    className="absolute inset-0 z-0 rounded-xl bg-navy"
-                    transition={{ type: 'spring', stiffness: 400, damping: 30 }}
-                    aria-hidden="true"
-                  />
-                ) : null}
-                <span className="relative z-10">{filter}</span>
-                <span
-                  className={cn(
-                    'relative z-10 text-[11px] px-2 py-0.5 rounded-full font-extrabold',
-                    isActive ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600'
-                  )}
-                >
-                  {counts[filter] ?? 0}
-                </span>
-              </button>
-            );
-          })}
-        </div>
-
         <AnimatePresence mode="wait">
           <motion.div
-            key={`${category}-${normalizedQuery}-${currentPage}`}
+            key={`${normalizedQuery}-${currentPage}`}
             initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -12 }}
@@ -171,7 +99,7 @@ export default function NewsFilterBar({ posts, featuredId }: NewsFilterBarProps)
                   Tidak ada artikel yang cocok
                 </p>
                 <p className="text-sm text-slate-500">
-                  Ubah kata kunci atau pilih kategori lain.
+                  Ubah kata kunci pencarian.
                 </p>
               </div>
             )}

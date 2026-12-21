@@ -9,6 +9,7 @@ import CoreValuesSection from '@/components/about/CoreValuesSection';
 import LeadershipSpotlight from '@/components/about/LeadershipSpotlight';
 import LegalAndContactSection from '@/components/about/LegalAndContactSection';
 import AboutCta from '@/components/about/AboutCta';
+import { getActiveMembers } from '@/lib/member-service';
 
 export const metadata: Metadata = {
   title: 'Tentang Kami | PERIKLINDO - Perkumpulan Industri Kendaraan Listrik Indonesia',
@@ -33,10 +34,12 @@ export const metadata: Metadata = {
   },
 };
 
-export default function TentangKamiPage() {
+export default async function TentangKamiPage() {
+  const members = await getActiveMembers();
+
   return (
     <>
-      <AboutHero />
+      <AboutHero activeMemberCount={members.length} />
       <FoundersSection />
       <VisionMissionSection />
       <StrategicObjectives />

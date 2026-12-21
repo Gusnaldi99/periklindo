@@ -17,11 +17,18 @@ type FirebaseSignInResponse = {
   error?: { message?: string };
 };
 
+/**
+ * Baca sesi di request-time (Cache Components).
+ * `use cache: private` mengecualikan cookies + cek `Date.now()` expiry dari shell prerender.
+ * Lihat: authentication-with-cache-components.md
+ */
 export async function getAdminSession(): Promise<AdminSession | null> {
+  'use cache: private';
   return readAdminSession();
 }
 
 export async function requireAdminSession(): Promise<AdminSession> {
+  'use cache: private';
   const session = await readAdminSession();
   if (!session) {
     redirect('/admin/login');
