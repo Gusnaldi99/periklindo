@@ -24,11 +24,6 @@ export default function AdminBeritaBaruPage() {
         <h1 className="mt-2 font-heading text-2xl font-extrabold text-navy">
           Artikel baru
         </h1>
-        <p className="mt-1 text-sm text-slate-600">
-          Konten memakai paragraf kosong antar blok dan kutipan diawali tanda{' '}
-          <code className="rounded bg-slate-100 px-1">&gt;</code> — sama dengan
-          renderer publik.
-        </p>
       </div>
 
       {!setup.ready ? <SetupStatusPanel status={setup} /> : null}

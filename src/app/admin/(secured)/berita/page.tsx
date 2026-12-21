@@ -42,9 +42,6 @@ export default async function AdminBeritaPage({
           <h1 className="font-heading text-2xl font-extrabold text-navy">
             Kelola berita
           </h1>
-          <p className="mt-1 text-sm text-slate-600">
-            Kelola judul, deskripsi, dan foto untuk konten publik `/berita`.
-          </p>
         </div>
         <Link
           href="/admin/berita/baru"

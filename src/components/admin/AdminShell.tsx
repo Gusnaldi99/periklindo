@@ -1,12 +1,19 @@
+import { Suspense } from 'react';
 import Link from 'next/link';
 import { logoutAction } from '@/app/admin/actions';
+import AdminNav from '@/components/admin/AdminNav';
 
 type AdminShellProps = {
   email: string;
+  pathname: string;
   children: React.ReactNode;
 };
 
-export default function AdminShell({ email, children }: AdminShellProps) {
+export default function AdminShell({
+  email,
+  pathname,
+  children,
+}: AdminShellProps) {
   return (
     <div className="min-h-screen bg-slate-100 text-slate-800">
       <header className="border-b border-navy/10 bg-navy text-white">
@@ -18,18 +25,26 @@ export default function AdminShell({ email, children }: AdminShellProps) {
             <p className="truncate text-xs text-slate-300">CMS konten</p>
           </div>
           <nav className="flex flex-wrap items-center gap-2 sm:gap-3">
-            <Link
-              href="/admin/berita"
-              className="inline-flex min-h-[44px] items-center rounded-md px-3 text-sm font-semibold text-white/90 hover:bg-white/10"
+            <Suspense
+              fallback={
+                <>
+                  <Link
+                    href="/admin/berita"
+                    className="inline-flex min-h-[44px] items-center rounded-md px-3 text-sm font-semibold text-white/90 hover:bg-white/10"
+                  >
+                    Berita
+                  </Link>
+                  <Link
+                    href="/admin/anggota"
+                    className="inline-flex min-h-[44px] items-center rounded-md px-3 text-sm font-semibold text-white/90 hover:bg-white/10"
+                  >
+                    Anggota
+                  </Link>
+                </>
+              }
             >
-              Berita
-            </Link>
-            <Link
-              href="/admin/anggota"
-              className="inline-flex min-h-[44px] items-center rounded-md px-3 text-sm font-semibold text-white/90 hover:bg-white/10"
-            >
-              Anggota
-            </Link>
+              <AdminNav initialPath={pathname} />
+            </Suspense>
             <Link
               href="/"
               target="_blank"

@@ -7,7 +7,7 @@ import {
   useState,
   useTransition,
 } from 'react';
-import { ImagePlus, Trash2 } from 'lucide-react';
+import AdminMediaPicker from '@/components/admin/AdminMediaPicker';
 import {
   createNewsAction,
   updateNewsAction,
@@ -107,12 +107,11 @@ export default function NewsForm({ mode, initial }: NewsFormProps) {
         };
 
         if (!response.ok || !data.success || !data.url) {
-          const r2Hint =
-            response.status === 503
-              ? 'Storage R2 belum siap. Anda masih bisa tempel URL gambar di opsi lanjut di bawah.'
-              : null;
+          const rawError = data.error ?? '';
           setUploadError(
-            r2Hint ?? data.error ?? 'Gagal mengunggah gambar.'
+            /R2|VITE_|bucket|kredensial/i.test(rawError)
+              ? 'Gagal mengunggah foto. Coba lagi.'
+              : rawError || 'Gagal mengunggah foto.'
           );
           if (response.status === 503) {
             setShowUrlPaste(true);
@@ -122,11 +121,9 @@ export default function NewsForm({ mode, initial }: NewsFormProps) {
 
         setThumbnailUrl(data.url);
         clearLocalPreview();
-        setUploadMessage('Gambar sampul berhasil diunggah.');
+        setUploadMessage('Foto berhasil diunggah.');
       } catch {
-        setUploadError(
-          'Tidak dapat menghubungi server unggah. Coba lagi atau tempel URL gambar.'
-        );
+        setUploadError('Tidak dapat mengunggah foto. Coba lagi.');
         setShowUrlPaste(true);
       }
     });
@@ -159,7 +156,6 @@ export default function NewsForm({ mode, initial }: NewsFormProps) {
         <Field
           label="Deskripsi"
           error={state.fieldErrors?.description || state.fieldErrors?.content}
-          hint="Teks utama artikel. Kartu berita memakai potongan otomatis dari deskripsi ini."
         >
           <textarea
             name="description"
@@ -175,107 +171,46 @@ export default function NewsForm({ mode, initial }: NewsFormProps) {
         <Field
           label="Foto"
           error={state.fieldErrors?.thumbnailUrl || uploadError || undefined}
-          hint="Pilih JPEG, PNG, atau WebP (maks. 5MB). Unggah ke R2 mengisi foto otomatis."
         >
           <input type="hidden" name="thumbnailUrl" value={thumbnailUrl} />
 
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-start">
-            <div className="relative size-28 shrink-0 overflow-hidden rounded-lg border border-slate-200 bg-slate-100 sm:size-32">
-              {showPreview ? (
-                // eslint-disable-next-line @next/next/no-img-element -- preview lokal + URL R2
-                <img
-                  src={previewSrc}
-                  alt="Pratinjau foto berita"
-                  className="size-full object-cover"
-                  onError={() => setPreviewBroken(true)}
-                />
-              ) : (
-                <span className="flex size-full flex-col items-center justify-center gap-1 text-slate-400">
-                  <ImagePlus className="size-7" aria-hidden />
-                  <span className="text-[10px] font-medium uppercase tracking-wide">
-                    Belum ada
-                  </span>
-                </span>
-              )}
-            </div>
+          <AdminMediaPicker
+            previewSrc={previewSrc}
+            showPreview={showPreview}
+            previewAlt="Pratinjau foto berita"
+            variant="photo"
+            uploading={uploading}
+            disabled={pending}
+            accept="image/jpeg,image/png,image/webp"
+            fileInputRef={fileInputRef}
+            pickLabel="Pilih foto"
+            changeLabel="Ganti foto"
+            deleteLabel="Hapus foto"
+            onSelectFile={onSelectFile}
+            onClear={clearCover}
+            onPreviewError={() => setPreviewBroken(true)}
+          />
 
-            <div className="flex min-w-0 flex-1 flex-col gap-2">
-              <div className="flex flex-wrap gap-2">
-                <label className="inline-flex min-h-[44px] cursor-pointer items-center justify-center rounded-md bg-electric px-4 text-sm font-semibold text-white hover:bg-electric-hover disabled:opacity-60">
-                  {uploading
-                    ? 'Mengunggah…'
-                    : showPreview
-                      ? 'Ganti foto'
-                      : 'Pilih foto'}
-                  <input
-                    ref={fileInputRef}
-                    type="file"
-                    accept="image/jpeg,image/png,image/webp"
-                    className="sr-only"
-                    disabled={pending || uploading}
-                    onChange={(event) => {
-                      onSelectFile(event.target.files?.[0] ?? null);
-                      event.target.value = '';
-                    }}
-                  />
-                </label>
-                {showPreview || thumbnailUrl ? (
-                  <button
-                    type="button"
-                    disabled={pending || uploading}
-                    onClick={clearCover}
-                    className="inline-flex min-h-[44px] items-center gap-1.5 rounded-md border border-red-200 px-3 text-sm font-semibold text-red-600 hover:bg-red-50 disabled:opacity-60"
-                  >
-                    <Trash2 className="size-4" aria-hidden />
-                    Hapus
-                  </button>
-                ) : null}
-              </div>
-              {uploadMessage ? (
-                <p className="text-xs text-emerald-700">{uploadMessage}</p>
-              ) : null}
-              {uploading && localPreview ? (
-                <p className="text-xs text-slate-500">
-                  Pratinjau lokal — menunggu unggah selesai…
-                </p>
-              ) : null}
-            </div>
-          </div>
+          {uploadMessage ? (
+            <p className="mt-2 text-xs text-emerald-700">{uploadMessage}</p>
+          ) : null}
 
-          <div className="mt-3">
-            <button
-              type="button"
-              onClick={() => setShowUrlPaste((open) => !open)}
-              className="text-xs font-semibold text-electric hover:underline"
-            >
-              {showUrlPaste
-                ? 'Sembunyikan tempel URL'
-                : 'Tempel URL gambar (lanjutan)'}
-            </button>
-            {showUrlPaste ? (
-              <div className="mt-2">
-                <input
-                  type="url"
-                  value={thumbnailUrl}
-                  onChange={(event) => {
-                    clearLocalPreview();
-                    setPreviewBroken(false);
-                    setThumbnailUrl(event.target.value);
-                    setUploadMessage(null);
-                  }}
-                  disabled={pending || uploading}
-                  placeholder="https://…"
-                  className={inputClass}
-                  aria-label="URL foto berita"
-                />
-                <p className="mt-1 text-xs text-slate-500">
-                  Hanya URL storage R2 PERIKLINDO (atau path lokal{' '}
-                  <code className="text-[11px]">/assets/…</code>). Jangan tempel
-                  Google Images / host lain — akan ditolak saat simpan.
-                </p>
-              </div>
-            ) : null}
-          </div>
+          {showUrlPaste ? (
+            <input
+              type="url"
+              value={thumbnailUrl}
+              onChange={(event) => {
+                clearLocalPreview();
+                setPreviewBroken(false);
+                setThumbnailUrl(event.target.value);
+                setUploadMessage(null);
+              }}
+              disabled={pending || uploading}
+              placeholder="Tempel URL foto"
+              className={`${inputClass} mt-3`}
+              aria-label="URL foto berita"
+            />
+          ) : null}
         </Field>
       </div>
 
@@ -318,13 +253,11 @@ const textareaClass =
 function Field({
   label,
   error,
-  hint,
   className,
   children,
 }: {
   label: string;
   error?: string;
-  hint?: string;
   className?: string;
   children: React.ReactNode;
 }) {
@@ -332,7 +265,6 @@ function Field({
     <div className={className}>
       <label className="mb-1.5 block text-sm font-semibold text-navy">{label}</label>
       {children}
-      {hint ? <p className="mt-1.5 text-xs text-slate-500">{hint}</p> : null}
       {error ? <p className="mt-1.5 text-xs text-red-600">{error}</p> : null}
     </div>
   );

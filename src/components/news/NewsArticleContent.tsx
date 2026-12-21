@@ -4,7 +4,7 @@ import { estimateReadMinutes, formatDateId } from '@/lib/content';
 import { extractYouTubeId, isSafeHttpUrl } from '@/lib/youtube';
 import type { NewsPost } from '@/types';
 import NewsCard from '@/components/shared/NewsCard';
-import SafeMediaImage from '@/components/shared/SafeMediaImage';
+import NewsThumb from '@/components/shared/NewsThumb';
 import YouTubeEmbed from '@/components/news/YouTubeEmbed';
 
 interface NewsArticleContentProps {
@@ -58,16 +58,13 @@ function ArticleMedia({ post }: { post: NewsPost }) {
 
     return (
       <div className="mb-2">
-        <div className="relative mx-auto aspect-video max-w-3xl overflow-hidden rounded-2xl border border-slate-200 bg-slate-100">
-          <SafeMediaImage
-            src={post.thumbnailUrl}
-            alt={post.title}
-            fill
-            priority
-            sizes="(max-width: 768px) 100vw, 768px"
-            className="object-contain object-center"
-          />
-        </div>
+        <NewsThumb
+          src={post.thumbnailUrl}
+          alt={post.title}
+          priority
+          sizes="(max-width: 768px) 100vw, 768px"
+          className="mx-auto aspect-video max-w-3xl rounded-2xl border border-slate-200"
+        />
         {hasExternal ? (
           <p className="mt-3 text-sm text-slate-500">
             Video tidak dapat diputar di halaman ini.{' '}
@@ -86,16 +83,13 @@ function ArticleMedia({ post }: { post: NewsPost }) {
   }
 
   return (
-    <div className="relative mx-auto aspect-video max-w-3xl overflow-hidden rounded-2xl border border-slate-200 bg-slate-100">
-      <SafeMediaImage
-        src={post.thumbnailUrl}
-        alt={post.title}
-        fill
-        priority
-        sizes="(max-width: 768px) 100vw, 768px"
-        className="object-contain object-center"
-      />
-    </div>
+    <NewsThumb
+      src={post.thumbnailUrl}
+      alt={post.title}
+      priority
+      sizes="(max-width: 768px) 100vw, 768px"
+      className="mx-auto aspect-video max-w-3xl rounded-2xl border border-slate-200"
+    />
   );
 }
 

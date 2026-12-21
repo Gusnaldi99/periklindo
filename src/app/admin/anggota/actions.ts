@@ -13,7 +13,6 @@ import {
   createMemberBrand,
   deleteMemberBrand,
   getAdminMemberById,
-  setMemberBrandActive,
   updateMemberBrand,
   type MemberBrandInput,
 } from '@/lib/member-service';
@@ -35,20 +34,10 @@ function readString(formData: FormData, key: string): string {
   return typeof value === 'string' ? value.trim() : '';
 }
 
-function readBoolean(formData: FormData, key: string): boolean {
-  const value = formData.get(key);
-  return value === 'on' || value === 'true' || value === '1';
-}
-
-function isValidHttpUrl(value: string): boolean {
-  try {
-    const url = new URL(value);
-    return url.protocol === 'http:' || url.protocol === 'https:';
-  } catch {
-    return false;
-  }
-}
-
+/**
+ * C10: form hanya Nama + Logo + Kategori.
+ * id / order / isActive / isFeatured / websiteUrl diisi atau dipertahankan di service.
+ */
 function parseMemberInput(formData: FormData): {
   input?: MemberBrandInput;
   fieldErrors?: Record<string, string>;
@@ -56,10 +45,6 @@ function parseMemberInput(formData: FormData): {
   const name = readString(formData, 'name');
   const logoUrl = readString(formData, 'logoUrl');
   const categoryRaw = readString(formData, 'category');
-  const websiteUrl = readString(formData, 'websiteUrl');
-  const orderRaw = readString(formData, 'order');
-  const isActive = readBoolean(formData, 'isActive');
-  const isFeatured = readBoolean(formData, 'isFeatured');
 
   const fieldErrors: Record<string, string> = {};
 
@@ -80,16 +65,6 @@ function parseMemberInput(formData: FormData): {
     category = categoryRaw;
   }
 
-  if (websiteUrl && !isValidHttpUrl(websiteUrl)) {
-    fieldErrors.websiteUrl =
-      'Website harus berupa URL lengkap (https://…), atau kosongkan.';
-  }
-
-  const order = Number(orderRaw);
-  if (!orderRaw || !Number.isFinite(order)) {
-    fieldErrors.order = 'Urutan wajib berupa angka.';
-  }
-
   if (Object.keys(fieldErrors).length > 0 || category === undefined) {
     return { fieldErrors };
   }
@@ -99,10 +74,6 @@ function parseMemberInput(formData: FormData): {
       name,
       logoUrl,
       category,
-      websiteUrl: websiteUrl || undefined,
-      order,
-      isActive,
-      isFeatured,
     },
   };
 }
@@ -176,26 +147,6 @@ export async function deleteMemberAction(
   }
 
   const result = await deleteMemberBrand(id);
-  if (!result.ok) {
-    return { ok: false, error: result.error };
-  }
-
-  invalidateMemberCaches();
-  return { ok: true };
-}
-
-export async function toggleMemberActiveAction(
-  formData: FormData
-): Promise<ActionState> {
-  await requireAdminSession();
-
-  const id = readString(formData, 'id');
-  const next = readString(formData, 'nextActive');
-  if (!id || (next !== 'true' && next !== 'false')) {
-    return { ok: false, error: 'Permintaan tidak valid.' };
-  }
-
-  const result = await setMemberBrandActive(id, next === 'true');
   if (!result.ok) {
     return { ok: false, error: result.error };
   }

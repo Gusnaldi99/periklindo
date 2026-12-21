@@ -1,6 +1,7 @@
 import { Suspense } from 'react';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
+import AdminPageLoader from '@/components/admin/AdminPageLoader';
 import LoginForm from '@/components/admin/LoginForm';
 import SetupStatusPanel from '@/components/admin/SetupStatusPanel';
 import { getAdminSession, getAdminSetupStatus } from '@/lib/admin-auth';
@@ -36,16 +37,11 @@ async function AdminLoginContent({ searchParams }: LoginPageProps) {
             PERIKLINDO
           </p>
           <h1 className="mt-1 font-heading text-2xl font-extrabold text-navy">
-            Masuk admin berita
+            Masuk Admin
           </h1>
-          <p className="mt-2 text-sm text-slate-600">
-            Area privat sekretariat. Tidak terhubung ke navigasi publik.
-          </p>
+        
         </div>
 
-        <div className="mb-5">
-          <SetupStatusPanel status={setup} />
-        </div>
 
         <LoginForm nextPath={nextPath} disabled={!setup.ready} />
 
@@ -62,11 +58,7 @@ async function AdminLoginContent({ searchParams }: LoginPageProps) {
 export default function AdminLoginPage(props: LoginPageProps) {
   return (
     <Suspense
-      fallback={
-        <div className="flex min-h-screen items-center justify-center bg-slate-100 px-4">
-          <p className="text-sm text-slate-600">Memuat…</p>
-        </div>
-      }
+      fallback={<AdminPageLoader variant="login" />}
     >
       <AdminLoginContent searchParams={props.searchParams} />
     </Suspense>

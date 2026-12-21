@@ -10,10 +10,12 @@ export interface MemberBrand {
   logoUrl: string;
   category: MemberCategory;
   websiteUrl?: string;
-  isFeatured: boolean;
+  /** Data lama / default server. Form admin C10 tidak lagi mengisi field ini. */
+  isFeatured?: boolean;
   order: number;
   /** Mock tanpa field ini dianggap aktif / tampil di publik. */
   isActive?: boolean;
+  createdAt?: string;
   updatedAt?: string;
 }
 

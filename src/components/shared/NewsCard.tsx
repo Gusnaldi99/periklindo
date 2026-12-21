@@ -3,7 +3,7 @@ import { Clock, Play } from 'lucide-react';
 import { estimateReadMinutes, formatDateId } from '@/lib/content';
 import { cn } from '@/lib/utils';
 import type { NewsPost } from '@/types';
-import SafeMediaImage from '@/components/shared/SafeMediaImage';
+import NewsThumb from '@/components/shared/NewsThumb';
 
 interface NewsCardProps {
   post: NewsPost;
@@ -59,22 +59,21 @@ export default function NewsCard({
   const body =
     variant === 'featured' ? (
       <>
-        <div className="relative aspect-video md:aspect-auto md:h-full md:min-h-[280px] overflow-hidden bg-slate-100">
-          <SafeMediaImage
-            src={post.thumbnailUrl}
-            alt={post.title}
-            fill
-            sizes={sizes}
-            className="object-cover transition-transform duration-300 ease-out group-hover:scale-105"
-          />
+        <NewsThumb
+          src={post.thumbnailUrl}
+          alt={post.title}
+          sizes={sizes}
+          className="aspect-video md:aspect-auto md:h-full md:min-h-[280px]"
+          imageClassName="transition-transform duration-300 ease-out group-hover:scale-[1.03]"
+        >
           {isVideo ? <PlayOverlay /> : null}
-        </div>
+        </NewsThumb>
 
         <div className="p-6 lg:p-8 flex flex-col justify-center">
           <div className="flex flex-wrap items-center gap-2 mb-3">
             <span className="inline-flex items-center gap-1 text-xs font-medium text-slate-500">
               <Clock className="w-3.5 h-3.5" aria-hidden="true" />
-              {readMinutes} mnt baca
+              {readMinutes} menit baca
             </span>
           </div>
 
@@ -95,23 +94,22 @@ export default function NewsCard({
       </>
     ) : (
       <>
-        <div className="relative aspect-video overflow-hidden bg-slate-100 shrink-0">
-          <SafeMediaImage
-            src={post.thumbnailUrl}
-            alt={post.title}
-            fill
-            sizes={sizes}
-            className="object-cover transition-transform duration-300 ease-out group-hover:scale-105"
-          />
+        <NewsThumb
+          src={post.thumbnailUrl}
+          alt={post.title}
+          sizes={sizes}
+          className="aspect-video shrink-0"
+          imageClassName="transition-transform duration-300 ease-out group-hover:scale-[1.03]"
+        >
           {isVideo ? <PlayOverlay /> : null}
-        </div>
+        </NewsThumb>
 
         <div className="p-5 lg:p-6 flex flex-col flex-1 justify-between gap-4">
           <div>
             <div className="flex flex-wrap items-center gap-2 mb-3">
               <span className="inline-flex items-center gap-1 text-xs font-medium text-slate-500">
                 <Clock className="w-3.5 h-3.5" aria-hidden="true" />
-                {readMinutes} mnt baca
+                {readMinutes} menit baca
               </span>
             </div>
 

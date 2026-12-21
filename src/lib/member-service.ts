@@ -8,7 +8,7 @@ import {
   where,
 } from 'firebase/firestore/lite';
 import { memberBrands } from '@/data/mock-data';
-import { FieldValue } from 'firebase-admin/firestore';
+import type { Firestore } from 'firebase-admin/firestore';
 import {
   getAdminFirestore,
   isFirebaseAdminConfigured,
@@ -19,7 +19,7 @@ import {
   getFeaturedMembers as pickFeaturedMembers,
   getMembersByCategory as pickMembersByCategory,
   isMemberCategory,
-  sortMembersByOrder,
+  sortMembersByRecency,
 } from '@/lib/members';
 import { slugifyTitle } from '@/lib/slug';
 import type { MemberBrand, MemberCategory } from '@/types';
@@ -35,14 +35,11 @@ export const MEMBERS_COLLECTION = 'member_brands';
 
 type FirestoreRecord = Record<string, unknown>;
 
+/** C10: form admin hanya Nama + Logo + Kategori. Field lain diisi server. */
 export type MemberBrandInput = {
   name: string;
   logoUrl: string;
   category: MemberCategory;
-  websiteUrl?: string;
-  order: number;
-  isActive: boolean;
-  isFeatured: boolean;
 };
 
 export type AdminMemberListResult = {
@@ -99,9 +96,8 @@ function mapFirestoreMember(
   const name = asNonEmptyString(data.name);
   const logoUrl = asNonEmptyString(data.logoUrl);
   const category = isMemberCategory(data.category) ? data.category : undefined;
-  const order = asOrder(data.order);
 
-  if (!name || !logoUrl || !category || order === undefined) {
+  if (!name || !logoUrl || !category) {
     return null;
   }
 
@@ -112,8 +108,10 @@ function mapFirestoreMember(
     category,
     websiteUrl: asNonEmptyString(data.websiteUrl),
     isFeatured: data.isFeatured === true,
-    order,
+    // Baca toleran: dokumen lama tanpa `order` tetap tampil, diurutkan sebagai 0.
+    order: asOrder(data.order) ?? 0,
     isActive: data.isActive !== false,
+    createdAt: asDateString(data.createdAt),
     updatedAt: asDateString(data.updatedAt),
   };
 }
@@ -207,23 +205,13 @@ async function requireRequestTimeAdminFirestore() {
   return requireAdminFirestore();
 }
 
-function toFirestorePayload(input: MemberBrandInput): FirestoreRecord {
-  const payload: FirestoreRecord = {
+function toContentPayload(input: MemberBrandInput): FirestoreRecord {
+  return {
     name: input.name.trim(),
     logoUrl: input.logoUrl.trim(),
     category: input.category,
-    order: input.order,
-    isFeatured: input.isFeatured === true,
-    isActive: input.isActive !== false,
     updatedAt: new Date().toISOString(),
   };
-
-  const website = input.websiteUrl?.trim();
-  if (website) {
-    payload.websiteUrl = website;
-  }
-
-  return payload;
 }
 
 async function fetchAllMembersFromFirestore(): Promise<MemberBrand[] | null> {
@@ -238,7 +226,7 @@ async function fetchAllMembersFromFirestore(): Promise<MemberBrand[] | null> {
       )
       .filter((member): member is MemberBrand => member !== null);
 
-    return sortMembersByOrder(members);
+    return sortMembersByRecency(members);
   } catch {
     return null;
   }
@@ -251,7 +239,7 @@ export async function listAdminMembers(): Promise<AdminMemberListResult> {
       members: [],
       source: 'unavailable',
       message:
-        'Firebase belum terhubung. Halaman publik tetap memakai data mock. Daftar admin kosong sampai koleksi anggota siap (C09).',
+        'Firebase belum terhubung. Halaman publik tetap memakai data mock. Daftar admin kosong sampai koleksi anggota siap.',
     };
   }
 
@@ -261,7 +249,7 @@ export async function listAdminMembers(): Promise<AdminMemberListResult> {
       members: [],
       source: 'unavailable',
       message:
-        'Gagal membaca koleksi anggota dari Firestore. Periksa Admin credentials dan rules (C09).',
+        'Gagal membaca koleksi anggota dari Firestore. Periksa Admin credentials dan rules.',
     };
   }
 
@@ -285,28 +273,30 @@ export async function getAdminMemberById(
 
 /** id dokumen stabil dari nama; tambah suffix unik bila bentrok. */
 async function resolveUniqueMemberId(
+  db: Firestore,
   name: string
 ): Promise<{ ok: true; id: string } | { ok: false; error: string }> {
   const base = slugifyTitle(name) || 'anggota';
-  const members = await fetchAllMembersFromFirestore();
-  if (!members) {
+
+  try {
+    const baseSnap = await db.collection(MEMBERS_COLLECTION).doc(base).get();
+    if (!baseSnap.exists) {
+      return { ok: true, id: base };
+    }
+
+    for (let n = 2; n <= 50; n += 1) {
+      const candidate = `${base}-${n}`;
+      const snap = await db.collection(MEMBERS_COLLECTION).doc(candidate).get();
+      if (!snap.exists) {
+        return { ok: true, id: candidate };
+      }
+    }
+  } catch {
     return {
       ok: false,
       error:
-        'Tidak dapat memverifikasi keunikan id. Periksa koneksi Firestore / rules (C09).',
+        'Tidak dapat memverifikasi keunikan id. Periksa koneksi Firestore / rules.',
     };
-  }
-
-  const taken = new Set(members.map((member) => member.id));
-  if (!taken.has(base)) {
-    return { ok: true, id: base };
-  }
-
-  for (let n = 2; n <= 50; n += 1) {
-    const candidate = `${base}-${n}`;
-    if (!taken.has(candidate)) {
-      return { ok: true, id: candidate };
-    }
   }
 
   return {
@@ -315,18 +305,43 @@ async function resolveUniqueMemberId(
   };
 }
 
+async function nextMemberOrder(db: Firestore): Promise<number> {
+  const snapshot = await db.collection(MEMBERS_COLLECTION).get();
+  if (snapshot.empty) return 1;
+
+  let maxOrder = Number.NEGATIVE_INFINITY;
+  for (const docSnap of snapshot.docs) {
+    const order = asOrder((docSnap.data() as FirestoreRecord).order);
+    if (order !== undefined && order > maxOrder) {
+      maxOrder = order;
+    }
+  }
+
+  if (!Number.isFinite(maxOrder)) return 1;
+  return maxOrder + 1;
+}
+
 export async function createMemberBrand(
   input: MemberBrandInput
 ): Promise<MemberMutationResult> {
   const gate = await requireRequestTimeAdminFirestore();
   if (!gate.ok) return gate;
 
-  const unique = await resolveUniqueMemberId(input.name);
+  const unique = await resolveUniqueMemberId(gate.db, input.name);
   if (!unique.ok) return unique;
 
-  const payload = toFirestorePayload(input);
-
   try {
+    const order = await nextMemberOrder(gate.db);
+    const now = new Date().toISOString();
+    const payload: FirestoreRecord = {
+      ...toContentPayload(input),
+      createdAt: now,
+      updatedAt: now,
+      order,
+      isActive: true,
+      isFeatured: false,
+    };
+
     await gate.db.collection(MEMBERS_COLLECTION).doc(unique.id).set(payload);
     return { ok: true, id: unique.id };
   } catch (error) {
@@ -337,8 +352,8 @@ export async function createMemberBrand(
     return {
       ok: false,
       error: permissionDenied
-        ? 'Firestore menolak tulis ke koleksi anggota. Deploy rules di C09 terlebih dahulu.'
-        : 'Gagal menyimpan anggota. Pastikan Firebase Admin credentials valid dan rules koleksi siap (C09).',
+        ? 'Firestore menolak tulis ke koleksi anggota. Deploy rules koleksi anggota terlebih dahulu.'
+        : 'Gagal menyimpan anggota. Pastikan Firebase Admin credentials valid dan rules koleksi siap.',
     };
   }
 }
@@ -355,10 +370,9 @@ export async function updateMemberBrand(
     return { ok: false, error: 'Anggota tidak ditemukan.' };
   }
 
-  const payload = toFirestorePayload(input);
-  if (!input.websiteUrl?.trim()) {
-    payload.websiteUrl = FieldValue.delete();
-  }
+  // C10: hanya nama/logo/kategori + updatedAt. id, order, isActive,
+  // isFeatured, dan websiteUrl lama dibiarkan di Firestore (merge).
+  const payload: FirestoreRecord = toContentPayload(input);
 
   try {
     await gate.db.collection(MEMBERS_COLLECTION).doc(id).set(payload, {
@@ -373,8 +387,8 @@ export async function updateMemberBrand(
     return {
       ok: false,
       error: permissionDenied
-        ? 'Firestore menolak memperbarui anggota. Deploy rules di C09 terlebih dahulu.'
-        : 'Gagal memperbarui anggota. Pastikan Firebase Admin credentials valid (C09).',
+        ? 'Firestore menolak memperbarui anggota. Deploy rules koleksi anggota terlebih dahulu.'
+        : 'Gagal memperbarui anggota. Pastikan Firebase Admin credentials valid.',
     };
   }
 }
@@ -401,40 +415,9 @@ export async function deleteMemberBrand(
     return {
       ok: false,
       error: permissionDenied
-        ? 'Firestore menolak menghapus anggota. Deploy rules di C09 terlebih dahulu.'
-        : 'Gagal menghapus anggota. Pastikan Firebase Admin credentials valid (C09).',
+        ? 'Firestore menolak menghapus anggota. Deploy rules koleksi anggota terlebih dahulu.'
+        : 'Gagal menghapus anggota. Pastikan Firebase Admin credentials valid.',
     };
   }
 }
 
-export async function setMemberBrandActive(
-  id: string,
-  isActive: boolean
-): Promise<MemberMutationResult> {
-  const gate = await requireRequestTimeAdminFirestore();
-  if (!gate.ok) return gate;
-
-  const existing = await getAdminMemberById(id);
-  if (!existing) {
-    return { ok: false, error: 'Anggota tidak ditemukan.' };
-  }
-
-  try {
-    await gate.db.collection(MEMBERS_COLLECTION).doc(id).update({
-      isActive,
-      updatedAt: new Date().toISOString(),
-    });
-    return { ok: true, id };
-  } catch (error) {
-    const permissionDenied =
-      error instanceof Error &&
-      /permission|insufficient|PERMISSION_DENIED/i.test(error.message);
-
-    return {
-      ok: false,
-      error: permissionDenied
-        ? 'Firestore menolak mengubah status. Deploy rules di C09 terlebih dahulu.'
-        : 'Gagal mengubah status tampil. Periksa Firebase Admin (C09).',
-    };
-  }
-}

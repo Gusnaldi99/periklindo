@@ -31,7 +31,13 @@ export function proxy(request: NextRequest) {
     return NextResponse.redirect(new URL('/admin/berita', request.url));
   }
 
-  return NextResponse.next();
+  const requestHeaders = new Headers(request.headers);
+  requestHeaders.set('x-pathname', pathname);
+  return NextResponse.next({
+    request: {
+      headers: requestHeaders,
+    },
+  });
 }
 
 export const config = {

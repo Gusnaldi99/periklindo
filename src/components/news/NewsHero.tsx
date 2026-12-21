@@ -5,7 +5,7 @@ import { motion, useReducedMotion } from 'motion/react';
 import { ArrowRight, CalendarDays, Clock, Newspaper } from 'lucide-react';
 import { estimateReadMinutes, formatDateId } from '@/lib/content';
 import type { NewsPost } from '@/types';
-import SafeMediaImage from '@/components/shared/SafeMediaImage';
+import NewsThumb from '@/components/shared/NewsThumb';
 
 interface NewsHeroProps {
   featured: NewsPost;
@@ -68,16 +68,14 @@ export default function NewsHero({ featured, supporting }: NewsHeroProps) {
           className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 lg:items-stretch"
         >
           <article className="lg:col-span-7 rounded-3xl overflow-hidden border border-white/10 bg-navy-light/80 shadow-2xl flex flex-col h-full">
-            <div className="relative aspect-[16/9] shrink-0">
-              <SafeMediaImage
-                src={featured.thumbnailUrl}
-                alt={featured.title}
-                fill
-                priority
-                sizes="(max-width: 1024px) 100vw, 58vw"
-                className="object-cover object-center"
-              />
-            </div>
+            <NewsThumb
+              src={featured.thumbnailUrl}
+              alt={featured.title}
+              priority
+              sizes="(max-width: 1024px) 100vw, 58vw"
+              tone="dark"
+              className="aspect-[16/9] shrink-0"
+            />
             <div className="p-6 sm:p-8 flex flex-col flex-1">
               <div className="flex flex-wrap items-center gap-3 mb-4 text-xs text-slate-400">
                 <span className="inline-flex items-center gap-1">
@@ -86,7 +84,7 @@ export default function NewsHero({ featured, supporting }: NewsHeroProps) {
                 </span>
                 <span className="inline-flex items-center gap-1">
                   <Clock className="w-3.5 h-3.5" />
-                  {readMinutes} mnt baca
+                  {readMinutes} menit baca
                 </span>
               </div>
 
@@ -114,16 +112,16 @@ export default function NewsHero({ featured, supporting }: NewsHeroProps) {
                 href={`/berita/${post.slug}`}
                 className="group flex gap-3.5 rounded-2xl border border-white/10 bg-navy-light/70 p-3.5 hover:border-electric/40 hover:bg-navy-light transition-colors duration-200 min-h-0"
               >
-                <div className="relative w-[100px] sm:w-[112px] lg:w-[128px] shrink-0 self-stretch min-h-[88px] rounded-xl overflow-hidden bg-slate-800">
-                  <SafeMediaImage
-                    src={post.thumbnailUrl}
-                    alt={post.title}
-                    fill
-                    sizes="128px"
-                    className="object-cover object-center transition-transform duration-300 group-hover:scale-105"
-                    priority={index < 2}
-                  />
-                </div>
+                <NewsThumb
+                  src={post.thumbnailUrl}
+                  alt={post.title}
+                  sizes="128px"
+                  priority={index < 2}
+                  tone="dark"
+                  fit="cover"
+                  className="w-[100px] sm:w-[112px] lg:w-[128px] shrink-0 self-stretch min-h-[88px] rounded-xl"
+                  imageClassName="transition-transform duration-300 group-hover:scale-[1.03]"
+                />
                 <div className="min-w-0 flex-1 flex flex-col justify-center gap-1.5 py-0.5">
                   <span className="text-[11px] text-slate-400">
                     {formatDateId(post.publishedAt, 'short')}

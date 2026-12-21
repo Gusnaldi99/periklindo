@@ -1,3 +1,4 @@
+import type { SyntheticEvent } from 'react';
 import Image from 'next/image';
 import { canOptimizeWithNextImage } from '@/lib/media-url';
 import { cn } from '@/lib/utils';
@@ -9,6 +10,7 @@ type SafeMediaImageProps = {
   sizes?: string;
   priority?: boolean;
   className?: string;
+  onLoad?: (event: SyntheticEvent<HTMLImageElement>) => void;
   /** Kelas wrapper bila src kosong / tidak bisa ditampilkan. */
   fallbackClassName?: string;
 };
@@ -24,6 +26,7 @@ export default function SafeMediaImage({
   sizes,
   priority,
   className,
+  onLoad,
   fallbackClassName,
 }: SafeMediaImageProps) {
   const value = src?.trim() ?? '';
@@ -52,6 +55,7 @@ export default function SafeMediaImage({
         sizes={sizes}
         priority={priority}
         className={className}
+        onLoad={onLoad}
       />
     );
   }
@@ -67,6 +71,7 @@ export default function SafeMediaImage({
       )}
       loading={priority ? 'eager' : 'lazy'}
       decoding="async"
+      onLoad={onLoad}
     />
   );
 }

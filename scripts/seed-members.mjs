@@ -121,6 +121,7 @@ for (const brand of brands) {
     continue;
   }
 
+  const now = new Date().toISOString();
   const payload = {
     name: brand.name,
     logoUrl: brand.logoUrl,
@@ -128,7 +129,8 @@ for (const brand of brands) {
     order: brand.order,
     isFeatured: brand.isFeatured === true,
     isActive: brand.isActive !== false,
-    updatedAt: new Date().toISOString(),
+    createdAt: now,
+    updatedAt: now,
   };
   if (brand.websiteUrl) payload.websiteUrl = brand.websiteUrl;
 

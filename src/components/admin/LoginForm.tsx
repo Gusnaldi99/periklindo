@@ -25,7 +25,7 @@ export default function LoginForm({
           htmlFor="admin-email"
           className="mb-1.5 block text-sm font-semibold text-navy"
         >
-          Email sekretariat
+          Email
         </label>
         <input
           id="admin-email"

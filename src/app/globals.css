@@ -213,7 +213,9 @@ button:focus-visible {
   .animate-marquee-track,
   .animate-marquee,
   .animate-pulse-ring,
-  .animate-ping {
+  .animate-ping,
+  .animate-pulse,
+  .animate-spin {
     animation: none !important;
   }
 }

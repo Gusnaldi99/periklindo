@@ -90,7 +90,12 @@ export default function NewsFilterBar({ posts, featuredId }: NewsFilterBarProps)
             {visiblePosts.length > 0 ? (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {visiblePosts.map((post) => (
-                  <NewsCard key={post.id} post={post} preferInternal />
+                  <NewsCard
+                    key={post.id}
+                    post={post}
+                    preferInternal
+                    imageSizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  />
                 ))}
               </div>
             ) : (

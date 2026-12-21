@@ -45,7 +45,11 @@ export default function LatestNews({ posts }: LatestNewsProps) {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {posts.map((post, index) => (
             <ScrollReveal key={post.id} delay={100 + index * 80} className="h-full">
-              <NewsCard post={post} preferInternal />
+              <NewsCard
+                post={post}
+                preferInternal
+                imageSizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+              />
             </ScrollReveal>
           ))}
         </div>

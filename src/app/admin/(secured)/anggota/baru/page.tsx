@@ -24,10 +24,6 @@ export default function AdminAnggotaBaruPage() {
         <h1 className="mt-2 font-heading text-2xl font-extrabold text-navy">
           Anggota baru
         </h1>
-        <p className="mt-1 text-sm text-slate-600">
-          ID dokumen digenerate otomatis dari nama. Upload logo file-first ke R2
-          (folder <code className="rounded bg-slate-100 px-1">members/</code>).
-        </p>
       </div>
 
       {!setup.ready ? <SetupStatusPanel status={setup} /> : null}
