@@ -1,4 +1,5 @@
-import { existsSync, readFileSync } from 'fs';
+import { existsSync, readFileSync, writeFileSync } from 'fs';
+import os from 'os';
 import path from 'path';
 import {
   applicationDefault,
@@ -9,6 +10,16 @@ import {
   type Credential,
 } from 'firebase-admin/app';
 import { getFirestore, type Firestore } from 'firebase-admin/firestore';
+
+type FirebaseAdminCredentials = {
+  type?: string;
+  client_email?: string;
+  private_key?: string;
+  project_id?: string;
+  client_id?: string;
+  client_secret?: string;
+  refresh_token?: string;
+};
 
 function resolveCredentialsPath(): string | null {
   const configured =
@@ -27,32 +38,70 @@ function resolveCredentialsPath(): string | null {
   return candidates.find((candidate) => existsSync(/*turbopackIgnore: true*/ candidate)) ?? null;
 }
 
-function buildCredential(): Credential | null {
+function parseCredentialsJson(raw: string): FirebaseAdminCredentials | null {
+  try {
+    return JSON.parse(raw) as FirebaseAdminCredentials;
+  } catch {
+    return null;
+  }
+}
+
+function readCredentialsFromEnv(): FirebaseAdminCredentials | null {
+  const inline = process.env.FIREBASE_ADMIN_CREDENTIALS_JSON?.trim();
+  if (!inline) return null;
+  return parseCredentialsJson(inline);
+}
+
+function readCredentialsFromFile(): {
+  credentials: FirebaseAdminCredentials;
+  credentialsPath: string;
+} | null {
   const credentialsPath = resolveCredentialsPath();
   if (!credentialsPath) return null;
 
   try {
-    const raw = JSON.parse(
+    const credentials = parseCredentialsJson(
       readFileSync(/*turbopackIgnore: true*/ credentialsPath, 'utf8')
-    ) as {
-      type?: string;
-      client_email?: string;
-      private_key?: string;
-      project_id?: string;
-    };
+    );
+    if (!credentials) return null;
+    return { credentials, credentialsPath };
+  } catch {
+    return null;
+  }
+}
 
-    if (raw.type === 'service_account' && raw.client_email && raw.private_key) {
+function materializeAdcFile(credentials: FirebaseAdminCredentials): string {
+  const credentialsPath = path.join(os.tmpdir(), 'periklindo-firebase-adc.json');
+  writeFileSync(credentialsPath, JSON.stringify(credentials), {
+    encoding: 'utf8',
+    mode: 0o600,
+  });
+  return credentialsPath;
+}
+
+function buildCredential(): Credential | null {
+  const fromEnv = readCredentialsFromEnv();
+  const fromFile = fromEnv ? null : readCredentialsFromFile();
+  const credentials = fromEnv ?? fromFile?.credentials ?? null;
+  if (!credentials) return null;
+
+  try {
+    if (
+      credentials.type === 'service_account' &&
+      credentials.client_email &&
+      credentials.private_key
+    ) {
       return cert({
-        projectId: raw.project_id,
-        clientEmail: raw.client_email,
-        privateKey: raw.private_key,
+        projectId: credentials.project_id,
+        clientEmail: credentials.client_email,
+        privateKey: credentials.private_key,
       });
     }
 
-    // authorized_user ADC — let google-auth resolve via env path
-    if (!process.env.GOOGLE_APPLICATION_CREDENTIALS) {
-      process.env.GOOGLE_APPLICATION_CREDENTIALS = credentialsPath;
-    }
+    // authorized_user ADC — google-auth needs a credential file path
+    const credentialsPath =
+      fromFile?.credentialsPath ?? materializeAdcFile(credentials);
+    process.env.GOOGLE_APPLICATION_CREDENTIALS = credentialsPath;
     return applicationDefault();
   } catch {
     return null;
@@ -79,8 +128,13 @@ function getAdminApp(): App | null {
 }
 
 export function isFirebaseAdminConfigured(): boolean {
-  return resolveCredentialsPath() !== null && Boolean(
-    process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID?.trim()
+  const hasCredentials =
+    Boolean(process.env.FIREBASE_ADMIN_CREDENTIALS_JSON?.trim()) ||
+    resolveCredentialsPath() !== null;
+
+  return (
+    hasCredentials &&
+    Boolean(process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID?.trim())
   );
 }
 

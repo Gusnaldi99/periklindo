@@ -225,7 +225,7 @@ function requireAdminFirestore() {
     return {
       ok: false as const,
       error:
-        'Firebase Admin belum siap. Pastikan GOOGLE_APPLICATION_CREDENTIALS / .firebase-adc.json tersedia.',
+        'Firebase Admin belum siap. Pastikan FIREBASE_ADMIN_CREDENTIALS_JSON atau file kredensial lokal tersedia.',
     };
   }
 
