@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { Quote, ArrowRight, BadgeCheck, Users } from 'lucide-react';
 import ScrollReveal from '@/components/shared/ScrollReveal';
 
-/** Hierarchy signal only — no fabricated Pengawas names (PDF Hal. 8). */
+/** Hierarchy signal sesuai bagan kepengurusan 2026–2031. */
 const hierarchyChips = [
   {
     label: 'Dewan Pembina',
@@ -15,12 +15,17 @@ const hierarchyChips = [
   {
     label: 'Dewan Pengawas',
     href: '/struktur-organisasi#tier-2',
-    hint: 'Sesuai SK resmi',
+    hint: 'Pengawasan tata kelola',
   },
   {
-    label: 'Pengurus Harian',
+    label: 'Dewan Penasihat',
     href: '/struktur-organisasi#tier-3',
-    hint: 'Pimpinan inti',
+    hint: 'Masukan strategis',
+  },
+  {
+    label: 'Pimpinan & Bidang',
+    href: '/struktur-organisasi#tier-4',
+    hint: 'Eksekutif & Bidang I–VIII',
   },
 ] as const;
 
@@ -139,7 +144,8 @@ export default function LeadershipMessage() {
                   </p>
                   <p className="text-xs text-slate-400 mt-0.5 leading-relaxed max-w-xl">
                     PERIKLINDO dipimpin kolektif melalui Dewan Pembina, Dewan Pengawas,
-                    dan pengurus harian — bukan satu figur saja.
+                    Dewan Penasihat, serta jajaran pimpinan dan delapan bidang kepengurusan —
+                    bukan satu figur saja.
                   </p>
                 </div>
               </div>

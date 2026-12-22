@@ -1,115 +1,139 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
 import {
-  Megaphone,
+  Presentation,
+  Globe2,
+  Zap,
   FlaskConical,
-  Building2,
+  GraduationCap,
   Scale,
-  Factory,
-  Database,
+  BarChart3,
+  Megaphone,
   ChevronDown,
   CheckCircle2,
   UserCheck,
 } from 'lucide-react';
 import ScrollReveal from '@/components/shared/ScrollReveal';
 import SectionHeader from '@/components/shared/SectionHeader';
+import { orgMembers } from '@/data/mock-data';
 import { cn } from '@/lib/utils';
+import type { OrgDivisionCode } from '@/types';
 
-interface Division {
-  id: string;
+interface DivisionDutyConfig {
+  code: OrgDivisionCode;
   name: string;
-  head: string;
-  role: string;
-  icon: typeof Megaphone;
+  icon: typeof Presentation;
   duties: string[];
 }
 
-const divisions: Division[] = [
+const divisionConfigs: DivisionDutyConfig[] = [
   {
-    id: 'div-1',
-    name: 'Promosi & Pemasaran',
-    head: 'Adrianto Gani',
-    role: 'Ketua Bidang',
-    icon: Megaphone,
+    code: 'I',
+    name: 'Pameran & Conference',
+    icon: Presentation,
     duties: [
-      'Penyelenggaraan pameran otomotif tahunan PEVS di JIExpo Kemayoran bersama Dyandra Promosindo.',
-      'Aktivasi kampanye pemasaran terpadu untuk kendaraan listrik para anggota di tingkat nasional.',
-      'Penetrasi pasar kendaraan listrik komersial, armada korporasi, dan konsumen perorangan.',
+      'Perencanaan dan penyelenggaraan kegiatan pameran kendaraan listrik PERIKLINDO.',
+      'Pengelolaan agenda konferensi dan forum diskusi ekosistem kendaraan listrik.',
+      'Koordinasi partisipasi anggota dan mitra dalam kegiatan pameran serta konferensi.',
     ],
   },
   {
-    id: 'div-2',
-    name: 'Hubungan Antar Lembaga',
-    head: 'Kelik Irwantono',
-    role: 'Ketua Bidang',
-    icon: Building2,
+    code: 'II',
+    name: 'Hubungan Antarlembaga & Internasional',
+    icon: Globe2,
     duties: [
-      'Membangun sinergi kelembagaan dengan kementerian, BUMN, dan asosiasi mitra.',
-      'Fasilitasi audiensi dan kemitraan lintas sektor untuk penguatan ekosistem EV nasional.',
-      'Penguatan hubungan kerja sama dengan pemangku kepentingan industri dan pemerintah.',
+      'Membangun koordinasi dan kerja sama kelembagaan dengan kementerian, lembaga, dan asosiasi terkait.',
+      'Mengembangkan jejaring kemitraan internasional di sektor kendaraan listrik.',
+      'Memfasilitasi dialog dan audiensi lintas pemangku kepentingan nasional maupun global.',
     ],
   },
   {
-    id: 'div-3',
-    name: 'Regulasi & Sertifikasi',
-    head: 'Ahmad Rafiqi',
-    role: 'Ketua Bidang',
-    icon: Scale,
+    code: 'III',
+    name: 'Pengembangan Ekosistem EV',
+    icon: Zap,
     duties: [
-      'Mengawal harmonisasi regulasi KBLBB dan advokasi kemudahan sertifikasi uji tipe (SUT/SRUT).',
-      'Pendampingan kepatuhan standar kelaikan kendaraan listrik bagi anggota industri.',
-      'Koordinasi dengan regulator terkait kebijakan fiskal dan non-fiskal sektor EV.',
+      'Mendorong penguatan ekosistem kendaraan listrik nasional secara terpadu.',
+      'Mengoordinasikan sinergi antar pelaku industri, infrastruktur pendukung, dan rantai pasok EV.',
+      'Mengidentifikasi peluang percepatan adopsi ekosistem kendaraan listrik bersama anggota.',
     ],
   },
   {
-    id: 'div-4',
-    name: 'Industri & Rantai Pasok',
-    head: 'Puryanto',
-    role: 'Ketua Bidang',
-    icon: Factory,
-    duties: [
-      'Mendorong integrasi rantai pasok manufaktur EV dari hulu hingga hilir.',
-      'Fasilitasi hilirisasi komponen, baterai, dan kemitraan industri anggota.',
-      'Penguatan daya saing manufaktur roda 2, roda 4, dan kendaraan komersial listrik.',
-    ],
-  },
-  {
-    id: 'div-5',
-    name: 'Data & Informasi',
-    head: 'Winarto',
-    role: 'Ketua Bidang',
-    icon: Database,
-    duties: [
-      'Pengelolaan pusat data ekosistem kendaraan listrik Indonesia secara akurat dan transparan.',
-      'Pemetaan statistik populasi EV dan sebaran infrastruktur SPKLU nasional.',
-      'Penerbitan laporan industri sebagai rujukan strategis anggota dan regulator.',
-    ],
-  },
-  {
-    id: 'div-6',
-    name: 'Penelitian & Pengembangan',
-    head: 'Prabowo Kartoleksono',
-    role: 'Ketua Bidang',
+    code: 'IV',
+    name: 'Teknologi, Penelitian & Pengembangan EV',
     icon: FlaskConical,
     duties: [
-      'Kajian teknologi sel baterai, manajemen termal, dan efisiensi motor penggerak listrik.',
-      'Standardisasi konektor pengisian SPKLU dan interoperabilitas sistem swap battery.',
-      'Kerja sama riset bersama BRIN, BUMN, serta perguruan tinggi terkemuka nasional.',
+      'Mengoordinasikan kajian teknologi dan inovasi kendaraan listrik bagi anggota perkumpulan.',
+      'Mendorong kegiatan penelitian dan pengembangan ekosistem kendaraan listrik.',
+      'Menjalin sinergi kajian teknis bersama lembaga riset, perguruan tinggi, dan pelaku industri.',
+    ],
+  },
+  {
+    code: 'V',
+    name: 'Edukasi & Vokasi',
+    icon: GraduationCap,
+    duties: [
+      'Menyusun dan mendorong program edukasi mengenai kendaraan listrik bagi masyarakat dan pemangku kepentingan.',
+      'Mendukung penguatan pendidikan vokasi serta pengembangan kompetensi sumber daya manusia di bidang EV.',
+      'Membangun kolaborasi dengan institusi pendidikan dan pelatihan terkait teknologi kendaraan listrik.',
+    ],
+  },
+  {
+    code: 'VI',
+    name: 'Hukum, Standarisasi, Sertifikasi & Regulasi',
+    icon: Scale,
+    duties: [
+      'Mengkaji aspek hukum dan regulasi yang berkaitan dengan industri kendaraan listrik nasional.',
+      'Mendorong harmonisasi standarisasi dan proses sertifikasi bagi produk serta ekosistem EV.',
+      'Memberikan masukan teknis dan regulasi kepada pemangku kebijakan atas nama perkumpulan.',
+    ],
+  },
+  {
+    code: 'VII',
+    name: 'Data Statistik',
+    icon: BarChart3,
+    duties: [
+      'Menghimpun dan mengelola data statistik terkait perkembangan industri kendaraan listrik.',
+      'Menyusun pemetaan data ekosistem EV sebagai rujukan internal pengurus dan anggota.',
+      'Mendukung penyediaan informasi berbasis data untuk kebutuhan koordinasi kelembagaan.',
+    ],
+  },
+  {
+    code: 'VIII',
+    name: 'Komunikasi Publik',
+    icon: Megaphone,
+    duties: [
+      'Mengelola strategi komunikasi publik dan penyampaian informasi resmi PERIKLINDO.',
+      'Membangun hubungan kelembagaan dengan media massa serta kanal informasi publik.',
+      'Menyelaraskan narasi publik dan diseminasi kegiatan perkumpulan kepada masyarakat.',
     ],
   },
 ];
 
 export default function OrgDutiesAccordion() {
   const shouldReduceMotion = useReducedMotion();
+
+  const divisions = useMemo(
+    () =>
+      divisionConfigs.map((cfg) => {
+        const head = orgMembers.find(
+          (m) => m.divisionCode === cfg.code && m.category === 'ketua-bidang'
+        );
+        const memberCount = orgMembers.filter((m) => m.divisionCode === cfg.code).length;
+        return {
+          ...cfg,
+          id: `bidang-${cfg.code.toLowerCase()}`,
+          headName: head?.fullName ?? '-',
+          memberCount,
+        };
+      }),
+    []
+  );
+
   const [openIds, setOpenIds] = useState<Record<string, boolean>>({
-    'div-1': true,
-    'div-2': true,
-    'div-3': true,
-    'div-4': true,
-    'div-5': true,
-    'div-6': true,
+    'bidang-i': true,
+    'bidang-ii': true,
   });
 
   const toggleAccordion = (id: string) => {
@@ -118,7 +142,9 @@ export default function OrgDutiesAccordion() {
 
   const expandAll = () => {
     const allOpen: Record<string, boolean> = {};
-    divisions.forEach((d) => (allOpen[d.id] = true));
+    divisions.forEach((d) => {
+      allOpen[d.id] = true;
+    });
     setOpenIds(allOpen);
   };
 
@@ -131,11 +157,11 @@ export default function OrgDutiesAccordion() {
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12">
             <div className="max-w-3xl">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md text-xs font-semibold bg-blue-100 text-[#087BEB] mb-3 border border-blue-200">
-                Tupoksi Kerja Bidang Eksekutif
+                Ruang Lingkup Bidang I–VIII
               </div>
               <SectionHeader
-                title="Tugas Pokok & Tanggung Jawab Bidang"
-                subtitle="Setiap bidang kerja dipimpin oleh Ketua Bidang berpengalaman untuk memastikan akselerasi ekosistem kendaraan listrik Indonesia berjalan terstruktur, terukur, dan berdampak nyata."
+                title="Tugas Pokok & Ruang Lingkup Bidang"
+                subtitle="Delapan bidang kepengurusan PERIKLINDO Periode 2026–2031 menjalankan fungsi operasional perkumpulan sesuai mandat masing-masing bidang."
               />
             </div>
 
@@ -164,7 +190,7 @@ export default function OrgDutiesAccordion() {
             const isOpen = !!openIds[div.id];
 
             return (
-              <ScrollReveal key={div.id} delay={index * 40}>
+              <ScrollReveal key={div.id} delay={index * 35}>
                 <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-xs">
                   <button
                     type="button"
@@ -178,14 +204,14 @@ export default function OrgDutiesAccordion() {
                       </div>
                       <div className="min-w-0">
                         <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">
-                          {div.role}
+                          Bidang {div.code} &bull; {div.memberCount} Pengurus
                         </p>
                         <h3 className="text-base sm:text-lg font-bold text-navy leading-snug">
                           {div.name}
                         </h3>
                         <p className="text-xs sm:text-sm text-slate-500 mt-1 flex items-center gap-1.5">
-                          <UserCheck className="w-3.5 h-3.5 text-emerald-600" />
-                          <span>{div.head}</span>
+                          <UserCheck className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                          <span>Ketua Bidang: {div.headName}</span>
                         </p>
                       </div>
                     </div>

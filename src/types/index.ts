@@ -55,14 +55,39 @@ export interface SocialMediaPost {
   isActive: boolean;
 }
 
+export type OrgMemberLevel =
+  | 'Dewan Pembina'
+  | 'Dewan Pengawas'
+  | 'Dewan Penasihat'
+  | 'Pimpinan Inti'
+  | 'Wakil Ketua Umum'
+  | 'Kesekjenan & Bendahara'
+  | 'Sekretariat'
+  | 'Bidang Kepengurusan';
+
+export type OrgMemberCategory =
+  | 'pembina'
+  | 'pengawas'
+  | 'penasihat'
+  | 'ketua-umum'
+  | 'wakil-ketua-umum'
+  | 'kesekjenan'
+  | 'bendahara'
+  | 'sekretariat'
+  | 'ketua-bidang'
+  | 'anggota-bidang';
+
+export type OrgDivisionCode = 'I' | 'II' | 'III' | 'IV' | 'V' | 'VI' | 'VII' | 'VIII';
+
 export interface OrgMember {
   id: string;
   fullName: string;
   position: string;
-  positionEn?: string;
-  level: 'Dewan Pembina' | 'Dewan Pengawas' | 'Dewan Penasihat' | 'Pimpinan Inti' | 'Ketua Bidang' | 'Sekretariat';
-  category?: 'chairman' | 'secretariat' | 'treasury' | 'advisor' | 'vice-chairman' | 'pembina' | 'pengawas';
-  photoUrl: string;
+  level: OrgMemberLevel;
+  category: OrgMemberCategory;
+  divisionCode?: OrgDivisionCode;
+  divisionName?: string;
+  photoUrl?: string;
   order: number;
   description?: string;
 }

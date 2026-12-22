@@ -3,18 +3,34 @@
 import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
-import { ShieldCheck, Sparkles, X, BadgeCheck } from 'lucide-react';
+import { ShieldCheck, Sparkles, X, BadgeCheck, UserRound } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import type { OrgMember } from '@/types';
 
 interface OrgMemberCardProps {
   member: OrgMember;
   featured?: boolean;
+  compact?: boolean;
+}
+
+function getInitials(fullName: string): string {
+  const cleaned = fullName
+    .replace(
+      /\b(Jenderal|TNI|Purn\.|Dr\.|Ir\.?|Prof\.|Asst\.|Capt\.|H\.C\.|H\.|R\.B\.)\s*/gi,
+      ''
+    )
+    .split(',')[0]
+    .trim();
+  const parts = cleaned.split(/\s+/).filter(Boolean);
+  if (parts.length === 0) return 'PR';
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+  return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
 }
 
 export default function OrgMemberCard({
   member,
   featured = false,
+  compact = false,
 }: OrgMemberCardProps) {
   const shouldReduceMotion = useReducedMotion();
   const [isOpen, setIsOpen] = useState(false);
@@ -38,128 +54,219 @@ export default function OrgMemberCard({
         return 'bg-amber-950 text-amber-300 border border-amber-400/30';
       case 'pengawas':
         return 'bg-slate-900 text-sky-300 border border-sky-400/30';
-      case 'chairman':
+      case 'penasihat':
+        return 'bg-indigo-950 text-violet-200 border border-violet-400/30';
+      case 'ketua-umum':
         return 'bg-gradient-to-r from-blue-700 via-[#087BEB] to-indigo-700 text-white shadow-md shadow-blue-500/25 ring-1 ring-white/20';
-      case 'secretariat':
+      case 'wakil-ketua-umum':
+        return 'bg-navy text-sky-200 border border-sky-400/30';
+      case 'kesekjenan':
         return 'bg-navy text-emerald-400 border border-emerald-400/30';
-      case 'treasury':
+      case 'bendahara':
         return 'bg-slate-900 text-teal-300 border border-teal-400/30';
-      case 'vice-chairman':
-      default:
+      case 'sekretariat':
+        return 'bg-slate-800 text-slate-200 border border-slate-500/40';
+      case 'ketua-bidang':
         return 'bg-blue-900 text-blue-200 border border-blue-400/30';
+      case 'anggota-bidang':
+      default:
+        return 'bg-slate-100 text-slate-700 border border-slate-200';
     }
+  };
+
+  const initials = getInitials(member.fullName);
+
+  const renderPlaceholderPortrait = (size: 'compact' | 'normal' | 'modal') => {
+    if (size === 'compact') {
+      return (
+        <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-slate-100 to-blue-50 border border-slate-200 flex items-center justify-center shrink-0 text-navy font-extrabold text-xs tracking-wide">
+          {initials}
+        </div>
+      );
+    }
+
+    return (
+      <div className="flex flex-col items-center justify-center gap-2.5 text-center select-none">
+        <div
+          className={cn(
+            'rounded-2xl bg-gradient-to-br from-[#06152F] to-[#0D2754] border border-white/15 shadow-md flex items-center justify-center relative',
+            size === 'modal' ? 'w-28 h-28' : 'w-24 h-24'
+          )}
+        >
+          <UserRound
+            className={cn(
+              'text-white/15 absolute',
+              size === 'modal' ? 'w-16 h-16' : 'w-14 h-14'
+            )}
+            aria-hidden="true"
+          />
+          <span
+            className={cn(
+              'relative z-10 font-[family-name:var(--font-heading)] font-extrabold tracking-wider text-white',
+              size === 'modal' ? 'text-3xl' : 'text-2xl'
+            )}
+          >
+            {initials}
+          </span>
+        </div>
+        <span className="text-[11px] font-medium text-slate-400">
+          Foto resmi belum tersedia
+        </span>
+      </div>
+    );
   };
 
   return (
     <>
-      <motion.button
-        type="button"
-        onClick={() => setIsOpen(true)}
-        whileHover={shouldReduceMotion ? undefined : { y: -6, scale: 1.01 }}
-        transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-        className={cn(
-          'group relative h-full w-full text-left bg-white border rounded-2xl overflow-hidden flex flex-col justify-between transition-all duration-300 cursor-pointer',
-          featured
-            ? 'border-[#087BEB]/50 shadow-xl shadow-[#087BEB]/15 ring-2 ring-[#087BEB]/30 hover:shadow-2xl'
-            : 'border-slate-200 shadow-sm hover:shadow-xl hover:shadow-[#087BEB]/10 hover:border-[#087BEB]/40'
-        )}
-        aria-label={`Lihat profil ${member.fullName}`}
-      >
-        <div>
-          <div
-            className={cn(
-              'relative w-full overflow-hidden flex items-center justify-center p-4 select-none',
-              featured
-                ? 'bg-gradient-to-b from-slate-100 via-blue-50/40 to-slate-200/90 h-64 sm:h-72'
-                : 'bg-gradient-to-b from-slate-50 to-slate-100/90 h-56 sm:h-60'
-            )}
-          >
-            <div
-              className="absolute inset-0 opacity-[0.05] pointer-events-none"
-              style={{
-                backgroundImage:
-                  'radial-gradient(circle at 1px 1px, #0A192F 1px, transparent 0)',
-                backgroundSize: '16px 16px',
-              }}
-              aria-hidden="true"
-            />
-
-            <div
-              className={cn(
-                'absolute top-0 inset-x-0 h-1 transition-colors duration-300',
-                featured
-                  ? 'bg-gradient-to-r from-[#087BEB] via-emerald-400 to-indigo-600'
-                  : 'bg-gradient-to-r from-transparent via-slate-300 to-transparent group-hover:via-[#087BEB]'
-              )}
-            />
-
-            <div className="relative z-10 w-full h-full flex items-center justify-center">
+      {compact ? (
+        <button
+          type="button"
+          onClick={() => setIsOpen(true)}
+          className="group w-full h-full text-left bg-white border border-slate-200 rounded-xl p-4 hover:border-[#087BEB]/50 hover:shadow-md hover:shadow-[#087BEB]/10 transition-all duration-200 flex items-start gap-3.5 cursor-pointer"
+          aria-label={`Lihat profil ${member.fullName}`}
+        >
+          {member.photoUrl ? (
+            <div className="w-11 h-11 rounded-xl bg-slate-100 border border-slate-200 overflow-hidden flex items-center justify-center shrink-0 p-1">
               <Image
                 src={member.photoUrl}
                 alt={member.fullName}
-                width={220}
-                height={220}
-                className={cn(
-                  'max-h-full w-auto object-contain transition-transform duration-300 ease-out group-hover:scale-105 drop-shadow-md',
-                  featured && 'scale-105 group-hover:scale-110'
-                )}
-                priority={featured}
+                width={44}
+                height={44}
+                className="w-full h-full object-contain"
               />
             </div>
+          ) : (
+            renderPlaceholderPortrait('compact')
+          )}
 
-            <div className="absolute top-3 left-3 z-20 flex items-center gap-1.5">
-              <span className="text-[11px] font-bold uppercase tracking-wider bg-white/95 backdrop-blur-sm text-navy px-2.5 py-1 rounded-md border border-slate-200 shadow-xs flex items-center gap-1">
-                {featured && <Sparkles className="w-3 h-3 text-amber-500 fill-amber-500" />}
-                {member.level}
+          <div className="min-w-0 flex-1">
+            <div className="flex items-center justify-between gap-2 mb-1">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                {member.position}
               </span>
-            </div>
-
-            <div className="absolute top-3 right-3 z-20">
-              <span className="text-xs font-black tracking-tight text-slate-400/80 bg-white/80 px-2 py-0.5 rounded-md border border-slate-200/60">
+              <span className="text-[10px] font-bold text-slate-400 shrink-0">
                 #{String(member.order).padStart(2, '0')}
               </span>
             </div>
+            <h4 className="text-sm font-bold text-navy group-hover:text-[#087BEB] transition-colors leading-snug break-words">
+              {member.fullName}
+            </h4>
           </div>
-
-          <div className="p-5 sm:p-6">
-            <div className="mb-3">
-              <span
-                className={cn(
-                  'inline-flex items-center gap-1.5 text-[11px] font-extrabold tracking-wide px-3 py-1.5 rounded-lg text-left leading-snug',
-                  getBadgeStyle()
-                )}
-              >
-                {member.position}
-              </span>
-            </div>
-
-            <h3
+        </button>
+      ) : (
+        <motion.button
+          type="button"
+          onClick={() => setIsOpen(true)}
+          whileHover={shouldReduceMotion ? undefined : { y: -5, scale: 1.01 }}
+          transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+          className={cn(
+            'group relative h-full w-full text-left bg-white border rounded-2xl overflow-hidden flex flex-col justify-between transition-all duration-300 cursor-pointer',
+            featured
+              ? 'border-[#087BEB]/50 shadow-xl shadow-[#087BEB]/15 ring-2 ring-[#087BEB]/30 hover:shadow-2xl'
+              : 'border-slate-200 shadow-sm hover:shadow-xl hover:shadow-[#087BEB]/10 hover:border-[#087BEB]/40'
+          )}
+          aria-label={`Lihat profil ${member.fullName}`}
+        >
+          <div>
+            <div
               className={cn(
-                'font-bold text-navy group-hover:text-[#087BEB] transition-colors duration-150 leading-snug mb-3 break-words',
-                featured ? 'text-xl sm:text-2xl' : 'text-base sm:text-lg'
+                'relative w-full overflow-hidden flex items-center justify-center p-4 select-none',
+                featured
+                  ? 'bg-gradient-to-b from-slate-100 via-blue-50/40 to-slate-200/90 h-64 sm:h-72'
+                  : 'bg-gradient-to-b from-slate-50 to-slate-100/90 h-52 sm:h-56'
               )}
             >
-              {member.fullName}
-            </h3>
+              <div
+                className="absolute inset-0 opacity-[0.05] pointer-events-none"
+                style={{
+                  backgroundImage:
+                    'radial-gradient(circle at 1px 1px, #0A192F 1px, transparent 0)',
+                  backgroundSize: '16px 16px',
+                }}
+                aria-hidden="true"
+              />
 
-            {member.description && (
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed line-clamp-3">
-                {member.description}
-              </p>
-            )}
+              <div
+                className={cn(
+                  'absolute top-0 inset-x-0 h-1 transition-colors duration-300',
+                  featured
+                    ? 'bg-gradient-to-r from-[#087BEB] via-emerald-400 to-indigo-600'
+                    : 'bg-gradient-to-r from-transparent via-slate-300 to-transparent group-hover:via-[#087BEB]'
+                )}
+              />
+
+              <div className="relative z-10 w-full h-full flex items-center justify-center">
+                {member.photoUrl ? (
+                  <Image
+                    src={member.photoUrl}
+                    alt={member.fullName}
+                    width={220}
+                    height={220}
+                    className={cn(
+                      'max-h-full w-auto object-contain transition-transform duration-300 ease-out group-hover:scale-105 drop-shadow-md',
+                      featured && 'scale-105 group-hover:scale-110'
+                    )}
+                    priority={featured}
+                  />
+                ) : (
+                  renderPlaceholderPortrait('normal')
+                )}
+              </div>
+
+              <div className="absolute top-3 left-3 z-20 flex items-center gap-1.5">
+                <span className="text-[11px] font-bold uppercase tracking-wider bg-white/95 backdrop-blur-sm text-navy px-2.5 py-1 rounded-md border border-slate-200 shadow-xs flex items-center gap-1">
+                  {featured && <Sparkles className="w-3 h-3 text-amber-500 fill-amber-500" />}
+                  {member.divisionCode ? `Bidang ${member.divisionCode}` : member.level}
+                </span>
+              </div>
+
+              <div className="absolute top-3 right-3 z-20">
+                <span className="text-xs font-black tracking-tight text-slate-400/80 bg-white/80 px-2 py-0.5 rounded-md border border-slate-200/60">
+                  #{String(member.order).padStart(2, '0')}
+                </span>
+              </div>
+            </div>
+
+            <div className="p-5 sm:p-6">
+              <div className="mb-3">
+                <span
+                  className={cn(
+                    'inline-flex items-center gap-1.5 text-[11px] font-extrabold tracking-wide px-3 py-1.5 rounded-lg text-left leading-snug',
+                    getBadgeStyle()
+                  )}
+                >
+                  {member.position}
+                </span>
+              </div>
+
+              <h3
+                className={cn(
+                  'font-bold text-navy group-hover:text-[#087BEB] transition-colors duration-150 leading-snug mb-3 break-words',
+                  featured ? 'text-xl sm:text-2xl' : 'text-base sm:text-lg'
+                )}
+              >
+                {member.fullName}
+              </h3>
+
+              {member.description && (
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed line-clamp-3">
+                  {member.description}
+                </p>
+              )}
+            </div>
           </div>
-        </div>
 
-        <div className="px-5 sm:px-6 py-3.5 bg-slate-50/80 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
-          <span className="flex items-center gap-1.5 font-medium text-emerald-700">
-            <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
-            <span>Pengurus Terverifikasi</span>
-          </span>
-          <span className="font-bold text-navy text-[11px] tracking-wider uppercase">
-            Periode 2026–2031
-          </span>
-        </div>
-      </motion.button>
+          <div className="px-5 sm:px-6 py-3.5 bg-slate-50/80 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+            <span className="flex items-center gap-1.5 font-medium text-emerald-700">
+              <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
+              <span>Pengurus Resmi</span>
+            </span>
+            <span className="font-bold text-navy text-[11px] tracking-wider uppercase">
+              2026–2031
+            </span>
+          </div>
+        </motion.button>
+      )}
 
       <AnimatePresence>
         {isOpen && (
@@ -203,14 +310,18 @@ export default function OrgMemberCard({
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-5 gap-0">
-                <div className="sm:col-span-2 bg-gradient-to-b from-slate-50 to-slate-100 flex items-center justify-center p-6 min-h-[240px]">
-                  <Image
-                    src={member.photoUrl}
-                    alt={member.fullName}
-                    width={280}
-                    height={320}
-                    className="max-h-72 w-auto object-contain drop-shadow-lg"
-                  />
+                <div className="sm:col-span-2 bg-gradient-to-b from-slate-50 to-slate-100 flex items-center justify-center p-6 min-h-[220px]">
+                  {member.photoUrl ? (
+                    <Image
+                      src={member.photoUrl}
+                      alt={member.fullName}
+                      width={280}
+                      height={320}
+                      className="max-h-72 w-auto object-contain drop-shadow-lg"
+                    />
+                  ) : (
+                    renderPlaceholderPortrait('modal')
+                  )}
                 </div>
 
                 <div className="sm:col-span-3 p-6 sm:p-8">
@@ -230,7 +341,11 @@ export default function OrgMemberCard({
                     {member.fullName}
                   </h3>
 
-                  <p className="text-sm font-semibold text-[#087BEB] mb-1">{member.level}</p>
+                  <p className="text-sm font-semibold text-[#087BEB] mb-1">
+                    {member.divisionCode && member.divisionName
+                      ? `Bidang ${member.divisionCode}: ${member.divisionName}`
+                      : member.level}
+                  </p>
                   <p className="text-xs text-slate-500 mb-5">Kepengurusan Periode 2026–2031</p>
 
                   {member.description && (

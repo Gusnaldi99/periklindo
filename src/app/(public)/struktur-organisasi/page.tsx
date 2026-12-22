@@ -8,32 +8,28 @@ import OrgCta from '@/components/organization/OrgCta';
 export const metadata: Metadata = {
   title: 'Struktur Organisasi | PERIKLINDO - Perkumpulan Industri Kendaraan Listrik Indonesia',
   description:
-    'Kepengurusan PERIKLINDO Periode 2026–2031: Dewan Pembina, Dewan Pengawas, Pimpinan Inti (Ketua Umum Jenderal TNI (Purn.) Dr. Moeldoko, Sekretaris Jenderal, Bendahara), serta jajaran Ketua Bidang teknis.',
+    'Kepengurusan PERIKLINDO Periode 2026–2031: Dewan Pembina, Dewan Pengawas, Dewan Penasihat, Ketua Umum Jenderal TNI (Purn.) Dr. Moeldoko, Wakil Ketua Umum, Kesekjenan, Bendahara, Sekretariat, dan Bidang I–VIII.',
   keywords: [
     'Struktur Organisasi Periklindo',
     'Pengurus Periklindo',
     'Ketua Umum Moeldoko',
     'Dewan Pembina PERIKLINDO',
     'Dewan Pengawas PERIKLINDO',
+    'Dewan Penasihat PERIKLINDO',
+    'Ir. I Gusti Putu Suryawirawan',
+    'Bambang Soesatyo',
+    'Jerry Hermawan Lo',
     'Tenggono Chuandra Phoa',
-    'Eddy Soepadmo',
-    'Cing Hok',
+    'Eddy Susanto Soepadmo',
+    'Tan Cing Hok',
     'Pengurus PERIKLINDO 2026-2031',
   ],
   openGraph: {
     title: 'Kepengurusan PERIKLINDO Periode 2026–2031',
     description:
-      'Bagan susunan kepengurusan resmi Perkumpulan Industri Kendaraan Listrik Indonesia Periode 2026–2031, lengkap dengan Dewan Pembina, Dewan Pengawas, dan pengurus harian.',
+      'Susunan kepengurusan resmi Perkumpulan Industri Kendaraan Listrik Indonesia Periode 2026–2031, meliputi Dewan Pembina, Dewan Pengawas, Dewan Penasihat, Pimpinan, dan Bidang I–VIII.',
     type: 'website',
     locale: 'id_ID',
-    images: [
-      {
-        url: '/assets/org/chart-official.png',
-        width: 1024,
-        height: 703,
-        alt: 'Bagan Struktur Organisasi PERIKLINDO Periode 2026–2031',
-      },
-    ],
   },
 };
 

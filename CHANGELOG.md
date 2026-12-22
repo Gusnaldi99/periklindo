@@ -27,9 +27,16 @@ Seluruh pembaruan konten dan penyesuaian data resmi website PERIKLINDO dicatat p
   - Menghapus nomor `+62 812-9978-7588` dari `types/index.ts`, `mock-data.ts`, `Footer.tsx`, `LegalAndContactSection.tsx`, `ContactHero.tsx`, `SecretariatMapCard.tsx`, `ContactForm.tsx`, `FaqContactPrompt.tsx`, dan `AboutCta.tsx`.
   - Seluruh CTA keanggotaan dan sekretariat kini terpusat ke `+62 877-8970-3728` dan `periklindo21@gmail.com`.
 
+## [2026-12-23] — Data real struktur organisasi diterima (dokumen; situs belum di-update)
+
+- Ekstraksi bagan `Struktur Organisasi PERIKLINDO 2026-2031 - Website.pdf` disimpan di `prepare/client/struktur-organisasi-2026-2031.md` (65 nama, Bidang I–VIII, Dewan Penasihat, 6 Waketum).
+- Nomor SK bagan, tanggal SK, dan foto pengurus **belum** ada di PDF itu.
+- Dewan Pengawas di bagan: hanya Ketua Dr. H. Bambang Soesatyo, S.H., S.E., M.B.A.
+- Halaman situs `/struktur-organisasi` **belum** disinkronkan — menunggu R02.
+
 ### Data yang Masih Menunggu Konfirmasi / Kelengkapan Klien
 - **Prioritas Utama:**
-  - Salinan SK kepengurusan Periode 2026–2031 & konfirmasi final nama, gelar, dan jabatan pengurus (termasuk Dewan Pengawas & nomenklatur Ketua Bidang).
+  - Nomor + tanggal SK bagan kepengurusan 2026–2031; konfirmasi apakah Dewan Pengawas hanya Ketua; cek ejaan gelar yang meragukan.
   - Nomor SK Kemenkumham dan data Akta Notaris (nama notaris, nomor akta, tanggal penerbitan).
   - Domain resmi website (jika sudah ditetapkan; saat ini metadata menggunakan `periklindo.or.id`).
 - **Data Pendukung:**

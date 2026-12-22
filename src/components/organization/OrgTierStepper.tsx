@@ -1,54 +1,30 @@
 'use client';
 
 import { motion, useReducedMotion } from 'motion/react';
-import { Landmark, Shield, Users, Layers } from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
+export interface OrgTierItem {
+  tier: number;
+  id: string;
+  roman: string;
+  label: string;
+  role: string;
+  icon: LucideIcon;
+  count: number;
+}
+
 interface OrgTierStepperProps {
+  tiers: OrgTierItem[];
   activeTier: number;
   onSelectTier?: (tier: number) => void;
 }
 
-const tiers = [
-  {
-    tier: 1,
-    id: 'tier-1',
-    roman: 'I',
-    label: 'Dewan Pembina',
-    role: 'Dewan Pembina',
-    icon: Landmark,
-    count: 2,
-  },
-  {
-    tier: 2,
-    id: 'tier-2',
-    roman: 'II',
-    label: 'Dewan Pengawas',
-    role: 'Dewan Pengawas',
-    icon: Shield,
-    count: 0,
-  },
-  {
-    tier: 3,
-    id: 'tier-3',
-    roman: 'III',
-    label: 'Pimpinan Inti',
-    role: 'Pengurus Harian',
-    icon: Users,
-    count: 4,
-  },
-  {
-    tier: 4,
-    id: 'tier-4',
-    roman: 'IV',
-    label: 'Ketua Bidang',
-    role: 'Bidang Teknis',
-    icon: Layers,
-    count: 6,
-  },
-];
-
-export default function OrgTierStepper({ activeTier, onSelectTier }: OrgTierStepperProps) {
+export default function OrgTierStepper({
+  tiers,
+  activeTier,
+  onSelectTier,
+}: OrgTierStepperProps) {
   const shouldReduceMotion = useReducedMotion();
 
   const scrollToTier = (tierNum: number, tierId: string) => {
@@ -122,8 +98,7 @@ export default function OrgTierStepper({ activeTier, onSelectTier }: OrgTierStep
                     <div>
                       <p className="text-xs font-bold leading-tight text-white">{item.label}</p>
                       <p className="text-[10px] text-slate-400 font-medium">
-                        {item.role}
-                        {item.count > 0 ? ` • ${item.count} Pengurus` : ' • Sesuai SK'}
+                        {item.role} • {item.count} Pengurus
                       </p>
                     </div>
                   </div>
@@ -134,8 +109,8 @@ export default function OrgTierStepper({ activeTier, onSelectTier }: OrgTierStep
         </div>
       </aside>
 
-      <div className="xl:hidden sticky bottom-4 z-40 flex justify-center px-4 pointer-events-none select-none">
-        <div className="pointer-events-auto bg-[#06152F]/95 backdrop-blur-md border border-white/15 shadow-2xl rounded-full p-1.5 flex items-center gap-1">
+      <div className="xl:hidden sticky bottom-4 z-40 flex justify-center px-3 pointer-events-none select-none">
+        <div className="pointer-events-auto bg-[#06152F]/95 backdrop-blur-md border border-white/15 shadow-2xl rounded-full p-1.5 flex items-center gap-1 overflow-x-auto max-w-full">
           {tiers.map((item) => {
             const isActive = activeTier === item.tier;
             return (
@@ -144,9 +119,9 @@ export default function OrgTierStepper({ activeTier, onSelectTier }: OrgTierStep
                 type="button"
                 onClick={() => scrollToTier(item.tier, item.id)}
                 className={cn(
-                  'relative px-3 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5 transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#087BEB]',
+                  'relative px-2.5 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1 transition-all duration-150 shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#087BEB]',
                   isActive
-                    ? 'text-white shadow-md shadow-[#087BEB]/40 scale-105'
+                    ? 'text-white shadow-md shadow-[#087BEB]/40'
                     : 'text-slate-300 hover:text-white hover:bg-white/10'
                 )}
                 aria-label={`Lompat ke ${item.label}`}
@@ -158,7 +133,6 @@ export default function OrgTierStepper({ activeTier, onSelectTier }: OrgTierStep
                     transition={{ type: 'spring', stiffness: 350, damping: 30 }}
                   />
                 )}
-                <span className="text-[10px] font-bold opacity-80 z-10">Tingkat</span>
                 <span className="font-extrabold z-10">{item.roman}</span>
                 {isActive && (
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping ml-0.5 z-10" />

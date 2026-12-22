@@ -324,11 +324,11 @@ export const newsPosts: NewsPost[] = [
     excerpt:
       'PERIKLINDO bersama Dyandra Promosindo mengundang pelaku industri, jurnalis, dan pengunjung untuk menyaksikan pameran kendaraan listrik, uji publik, dan forum bisnis B2B.',
     content:
-      'PERIKLINDO bersama Dyandra Promosindo menggelar PERIKLINDO Electric Vehicle Show (PEVS) 2026 di JIExpo Kemayoran sebagai pameran kendaraan listrik tahunan berskala nasional. Ajang ini merangkai area pameran indoor, zona test drive, serta Periklindo Electric Vehicle Conference (PEVC) untuk dialog kebijakan dan bisnis.\n\n> PEVS diposisikan sebagai ruang verifikasi publik: dari uji keselamatan baterai hingga transaksi B2B antar anggota rantai pasok.\n\nMedia dan jurnalis otomotif dapat mengajukan akreditasi liputan melalui sekretariat. Narasumber resmi mencakup Ketua Umum, Sekretaris Jenderal, serta ketua bidang promosi, hukum, dan hubungan masyarakat.\n\nBagi pabrikan yang belum menjadi anggota, PEVS menjadi pintu pengenalan ekosistem: booth, matchmaking pemasok, dan konsultasi keanggotaan. Publik diundang untuk membandingkan kendaraan listrik roda dua, roda empat, dan solusi komersial secara langsung.\n\nInformasi booth, media kit, dan permohonan wawancara dapat diajukan melalui formulir kontak kategori Media atau Sponsorship di situs resmi PERIKLINDO.',
+      'PERIKLINDO bersama Dyandra Promosindo menggelar PERIKLINDO Electric Vehicle Show (PEVS) 2026 di JIExpo Kemayoran sebagai pameran kendaraan listrik tahunan berskala nasional. Ajang ini merangkai area pameran indoor, zona test drive, serta Periklindo Electric Vehicle Conference (PEVC) untuk dialog kebijakan dan bisnis.\n\n> PEVS diposisikan sebagai ruang verifikasi publik: dari uji keselamatan baterai hingga transaksi B2B antar anggota rantai pasok.\n\nMedia dan jurnalis otomotif dapat mengajukan akreditasi liputan melalui sekretariat. Narasumber resmi mencakup Ketua Umum, Sekretaris Jenderal, serta ketua bidang Pameran & Conference, Hukum, dan Komunikasi Publik.\n\nBagi pabrikan yang belum menjadi anggota, PEVS menjadi pintu pengenalan ekosistem: booth, matchmaking pemasok, dan konsultasi keanggotaan. Publik diundang untuk membandingkan kendaraan listrik roda dua, roda empat, dan solusi komersial secara langsung.\n\nInformasi booth, media kit, dan permohonan wawancara dapat diajukan melalui formulir kontak kategori Media atau Sponsorship di situs resmi PERIKLINDO.',
     thumbnailUrl: '/assets/news/pevs-2026-pidato-moeldoko.jpg',
     category: 'Siaran Pers Resmi',
     publishedAt: '2026-10-12',
-    author: 'Bidang Humas PERIKLINDO',
+    author: 'Bidang Komunikasi Publik PERIKLINDO',
     isFeatured: false,
     mediaType: 'article',
     sourceName: 'PERIKLINDO',
@@ -341,11 +341,11 @@ export const newsPosts: NewsPost[] = [
     excerpt:
       'Anggota PERIKLINDO dari segmen sel baterai, pack, dan komponen mendorong peta jalan TKDN agar Indonesia tidak berhenti sebagai pasar, tetapi menjadi basis produksi.',
     content:
-      'Hilirisasi baterai menjadi salah satu tiga pilar kerja PERIKLINDO bersama advokasi regulasi dan akselerasi pasar melalui PEVS. Anggota dari klaster komponen dan baterai — termasuk Gotion High-Tech, ABC Lithium, dan pemasok pack nasional — menempatkan target TKDN sebagai ukuran kedaulatan industri, bukan sekadar angka administratif.\n\n> Target TKDN 60 persen pada 2027 merujuk kerangka Perpres No. 55 Tahun 2019 jo. Perpres No. 79 Tahun 2023 dan Permenperin terkait — target regulasi nasional yang menuntut investasi sel, pack, manajemen termal, dan rantai daur ulang yang terukur, bukan capaian yang sudah dinyatakan tercapai oleh PERIKLINDO.\n\nPERIKLINDO mendorong riset bersama BRIN dan perguruan tinggi untuk standardisasi konektor SPKLU, interoperabilitas swap battery, serta protokol uji keselamatan. Tanpa standardisasi, insentif fiskal berisiko mempercepat impor utuh tanpa menumbuhkan pabrik dalam negeri.\n\nBidang Penelitian & Pengembangan serta Data & Informasi asosiasi menyusun pemetaan pemasok, kapasitas produksi, dan kebutuhan SDM elektrifikasi. Data ini menjadi bahan audiensi dengan Kemenperin dan ESDM.\n\nProdusen komponen yang ingin masuk konsorsium dapat menempuh prosedur keanggotaan resmi: IUI/NIB, verifikasi rantai pasok, dan komitmen kode etik perkumpulan.',
+      'Hilirisasi baterai menjadi salah satu tiga pilar kerja PERIKLINDO bersama advokasi regulasi dan akselerasi pasar melalui PEVS. Anggota dari klaster komponen dan baterai — termasuk Gotion High-Tech, ABC Lithium, dan pemasok pack nasional — menempatkan target TKDN sebagai ukuran kedaulatan industri, bukan sekadar angka administratif.\n\n> Target TKDN 60 persen pada 2027 merujuk kerangka Perpres No. 55 Tahun 2019 jo. Perpres No. 79 Tahun 2023 dan Permenperin terkait — target regulasi nasional yang menuntut investasi sel, pack, manajemen termal, dan rantai daur ulang yang terukur, bukan capaian yang sudah dinyatakan tercapai oleh PERIKLINDO.\n\nPERIKLINDO mendorong riset bersama BRIN dan perguruan tinggi untuk standardisasi konektor SPKLU, interoperabilitas swap battery, serta protokol uji keselamatan. Tanpa standardisasi, insentif fiskal berisiko mempercepat impor utuh tanpa menumbuhkan pabrik dalam negeri.\n\nBidang Teknologi, Penelitian & Pengembangan EV serta Bidang Data Statistik asosiasi menyusun pemetaan pemasok, kapasitas produksi, dan kebutuhan SDM elektrifikasi. Data ini menjadi bahan audiensi dengan Kemenperin dan ESDM.\n\nProdusen komponen yang ingin masuk konsorsium dapat menempuh prosedur keanggotaan resmi: IUI/NIB, verifikasi rantai pasok, dan komitmen kode etik perkumpulan.',
     thumbnailUrl: '/assets/news/pevs-2026-mab-moeldoko.jpg',
     category: 'Industri EV',
     publishedAt: '2026-08-21',
-    author: 'Bidang Litbang PERIKLINDO',
+    author: 'Bidang Teknologi, Penelitian & Pengembangan EV',
     isFeatured: false,
     mediaType: 'article',
     sourceName: 'PERIKLINDO',
@@ -357,14 +357,12 @@ export const newsPosts: NewsPost[] = [
     slug: 'kemitraan-regional-periklindo-afeva',
     excerpt:
       'PERIKLINDO meneguhkan kerja sama dengan Asian Federation of Electric Vehicle Associations (AFEVA) untuk berbagi praktik terbaik elektrifikasi, standardisasi, dan pengembangan pasar ASEAN.',
-    // TODO(R03): teks menyebut “Bidang Kerja Sama Internasional”; orgMembers memakai
-    // “Penelitian & Pengembangan” / “Hubungan Antar Lembaga”. Biarkan existing sampai SK.
     content:
-      'Dalam rangka memperkuat posisi Indonesia di peta industri kendaraan listrik Asia, PERIKLINDO menjalin kemitraan dengan Asian Federation of Electric Vehicle Associations (AFEVA). Kolaborasi ini membuka ruang pertukaran kebijakan, data industri, dan praktik terbaik antar asosiasi EV regional.\n\n> Kerja sama AFEVA menempatkan Indonesia sebagai mitra dialog, bukan sekadar pasar tujuan.\n\nAgenda bersama mencakup standardisasi keselamatan baterai, interoperabilitas infrastruktur pengisian, serta fasilitasi matchmaking pabrikan dan pemasok lintas negara. Bidang Kerja Sama Internasional PERIKLINDO menjadi titik koordinasi teknis dengan mitra AFEVA.\n\nHasil kemitraan ini diselaraskan dengan agenda domestik: target TKDN dalam kerangka Perpres 55/2019 jo. Perpres 79/2023, perluasan keanggotaan, dan penyelenggaraan PEVS/PEVC sebagai etalase industri nasional. Publik dan anggota dapat mengikuti perkembangan melalui kanal berita resmi PERIKLINDO.',
+      'Dalam rangka memperkuat posisi Indonesia di peta industri kendaraan listrik Asia, PERIKLINDO menjalin kemitraan dengan Asian Federation of Electric Vehicle Associations (AFEVA). Kolaborasi ini membuka ruang pertukaran kebijakan, data industri, dan praktik terbaik antar asosiasi EV regional.\n\n> Kerja sama AFEVA menempatkan Indonesia sebagai mitra dialog, bukan sekadar pasar tujuan.\n\nAgenda bersama mencakup standardisasi keselamatan baterai, interoperabilitas infrastruktur pengisian, serta fasilitasi matchmaking pabrikan dan pemasok lintas negara. Bidang II: Hubungan Antarlembaga & Internasional PERIKLINDO menjadi titik koordinasi teknis dengan mitra AFEVA.\n\nHasil kemitraan ini diselaraskan dengan agenda domestik: target TKDN dalam kerangka Perpres 55/2019 jo. Perpres 79/2023, perluasan keanggotaan, dan penyelenggaraan PEVS/PEVC sebagai etalase industri nasional. Publik dan anggota dapat mengikuti perkembangan melalui kanal berita resmi PERIKLINDO.',
     thumbnailUrl: '/assets/news/pevs-2026-game-changer.jpg',
     category: 'Kerja Sama',
     publishedAt: '2026-06-20',
-    author: 'Bidang Hubungan Antar Lembaga',
+    author: 'Bidang Hubungan Antarlembaga & Internasional',
     isFeatured: false,
     mediaType: 'article',
     sourceName: 'PERIKLINDO',
@@ -377,11 +375,11 @@ export const newsPosts: NewsPost[] = [
     excerpt:
       'Pengurus PERIKLINDO menyampaikan masukan industri soal percepatan SPKLU, kemudahan SUT/SRUT, dan kejelasan insentif kepada kementerian teknis.',
     content:
-      'Pengurus PERIKLINDO secara berkala melakukan audiensi dengan kementerian teknis untuk menyelaraskan kebutuhan pabrikan dengan instrumen kebijakan. Agenda terkini mencakup percepatan stasiun pengisian kendaraan listrik umum (SPKLU), kemudahan sertifikasi uji tipe, dan kejelasan durasi insentif.\n\n> Harmonisasi Kemenperin, Kemenhub, Kemenkeu, dan ESDM menentukan apakah pabrikan berani menaikkan kapasitas produksi di dalam negeri.\n\nAsosiasi membawa data anggota: sebaran merek roda dua dan roda empat, kesiapan baterai, serta kendala uji kelaikan yang masih memakan waktu. Usulan yang disampaikan bersifat operasional, bukan slogan: antrean sertifikasi, interoperabilitas charger, dan perlindungan konsumen terhadap baterai di bawah standar.\n\nHasil audiensi diteruskan ke bidang Hukum & Regulasi serta Humas untuk disosialisasikan kepada anggota. Publik dapat menelusuri ringkasan kebijakan melalui laman berita dan FAQ situs resmi.\n\nPermohonan audiensi dari kementerian, pemda, atau mitra riset dapat diajukan melalui halaman Kontak dengan kategori Audiensi.',
+      'Pengurus PERIKLINDO secara berkala melakukan audiensi dengan kementerian teknis untuk menyelaraskan kebutuhan pabrikan dengan instrumen kebijakan. Agenda terkini mencakup percepatan stasiun pengisian kendaraan listrik umum (SPKLU), kemudahan sertifikasi uji tipe, dan kejelasan durasi insentif.\n\n> Harmonisasi Kemenperin, Kemenhub, Kemenkeu, dan ESDM menentukan apakah pabrikan berani menaikkan kapasitas produksi di dalam negeri.\n\nAsosiasi membawa data anggota: sebaran merek roda dua dan roda empat, kesiapan baterai, serta kendala uji kelaikan yang masih memakan waktu. Usulan yang disampaikan bersifat operasional, bukan slogan: antrean sertifikasi, interoperabilitas charger, dan perlindungan konsumen terhadap baterai di bawah standar.\n\nHasil audiensi diteruskan ke Bidang Hukum, Standarisasi, Sertifikasi & Regulasi serta Bidang Komunikasi Publik untuk disosialisasikan kepada anggota. Publik dapat menelusuri ringkasan kebijakan melalui laman berita dan FAQ situs resmi.\n\nPermohonan audiensi dari kementerian, pemda, atau mitra riset dapat diajukan melalui halaman Kontak dengan kategori Audiensi.',
     thumbnailUrl: '/assets/news/pevs-2026-wawancara-moeldoko.jpg',
     category: 'Kebijakan & Regulasi',
     publishedAt: '2026-07-09',
-    author: 'Bidang Hukum & Regulasi',
+    author: 'Bidang Hukum, Standarisasi, Sertifikasi & Regulasi',
     isFeatured: false,
     mediaType: 'article',
     sourceName: 'PERIKLINDO',
@@ -413,152 +411,770 @@ export const socialPosts: SocialMediaPost[] = [
 ];
 
 // Data Pengurus Resmi PERIKLINDO Periode 2026–2031
-// Hierarki: Dewan Pembina → Dewan Pengawas → Pimpinan Inti → Ketua Bidang
-// Catatan: nama lengkap Dewan Pengawas final mengikuti SK resmi (pembaruan sekretariat).
-// TODO(R03): cocokkan nomenklatur Ketua Bidang dengan SK; dokumen kerja saling
-// bertentangan di tempat lain (“Kerja Sama Internasional” vs “Penelitian & Pengembangan”).
+// Sumber: prepare/client/struktur-organisasi-2026-2031.md (bagan website; nomor SK belum tercantum).
 export const orgMembers: OrgMember[] = [
-  // --- Tingkat I: Dewan Pembina ---
+  // --- Dewan Pembina (5) ---
   {
     id: 'om-pembina-1',
-    fullName: 'Ir. Danto Restyawan',
-    position: 'Dewan Pembina',
+    fullName: 'Ir. I Gusti Putu Suryawirawan',
+    position: 'Ketua Dewan Pembina',
     level: 'Dewan Pembina',
     category: 'pembina',
-    photoUrl: '/assets/org/danto-restyawan.png',
     order: 1,
     description:
-      'Memberikan arahan strategis, supervisi kebijakan transportasi darat, dan kajian regulasi keselamatan kendaraan listrik nasional.',
+      'Memimpin Dewan Pembina dalam memberikan arahan strategis dan pembinaan kelembagaan bagi arah kebijakan PERIKLINDO.',
   },
   {
     id: 'om-pembina-2',
-    fullName: 'Hendra Noer Saleh',
-    position: 'Dewan Pembina',
+    fullName: 'Dr. Evita Nursanty, M.Sc.',
+    position: 'Anggota Dewan Pembina',
     level: 'Dewan Pembina',
     category: 'pembina',
-    photoUrl: '/assets/org/hendra-noer-saleh.png',
     order: 2,
     description:
-      'Memberikan pertimbangan strategis terkait dinamika pameran otomotif nasional, relasi industri multisektor, dan kemitraan strategis.',
+      'Memberikan arahan strategis dan pertimbangan pembinaan kebijakan organisasi dalam pengembangan ekosistem kendaraan listrik nasional.',
+  },
+  {
+    id: 'om-pembina-3',
+    fullName: 'Donny Purnomo Januardhi Effyandono',
+    position: 'Anggota Dewan Pembina',
+    level: 'Dewan Pembina',
+    category: 'pembina',
+    order: 3,
+    description:
+      'Memberikan arahan strategis dan pertimbangan pembinaan kelembagaan bagi tata kelola serta program kerja PERIKLINDO.',
+  },
+  {
+    id: 'om-pembina-4',
+    fullName: 'Dr. Capt. Antoni Arif Priadi, M.Sc.',
+    position: 'Anggota Dewan Pembina',
+    level: 'Dewan Pembina',
+    category: 'pembina',
+    order: 4,
+    description:
+      'Memberikan arahan strategis dan pertimbangan pembinaan organisasi dalam penguatan sinergi industri kendaraan listrik.',
+  },
+  {
+    id: 'om-pembina-5',
+    fullName: 'Ir. Paulus Warsono Broto, M.M.',
+    position: 'Anggota Dewan Pembina',
+    level: 'Dewan Pembina',
+    category: 'pembina',
+    order: 5,
+    description:
+      'Memberikan arahan strategis dan pertimbangan pembinaan kelembagaan bagi keberlanjutan misi asosiasi.',
   },
 
-  // --- Tingkat II: Dewan Pengawas ---
-  // Slot data siap diisi sesuai SK resmi Periode 2026–2031 (pembaruan sekretariat).
-  // Contoh entri:
-  // { id: 'om-pengawas-1', fullName: '...', position: 'Ketua Dewan Pengawas', level: 'Dewan Pengawas', category: 'pengawas', photoUrl: '/assets/org/...', order: 3, description: '...' },
-
-  // --- Tingkat III: Pimpinan Inti (Pengurus Harian) ---
+  // --- Pimpinan Inti: Ketua Umum (1) ---
   {
-    id: 'om-chairman',
+    id: 'om-ketum',
     fullName: 'Jenderal TNI (Purn.) Dr. Moeldoko',
     position: 'Ketua Umum',
     level: 'Pimpinan Inti',
-    category: 'chairman',
+    category: 'ketua-umum',
     photoUrl: '/assets/org/moeldoko.png',
-    order: 5,
-    description:
-      'Memimpin visi, arah strategis, serta advokasi kebijakan tingkat tinggi PERIKLINDO bersama kementerian dan pemangku kepentingan ekosistem KBLBB nasional.',
-  },
-  {
-    id: 'om-secgen',
-    fullName: 'Tenggono Chuandra Phoa',
-    position: 'Sekretaris Jenderal',
-    level: 'Pimpinan Inti',
-    category: 'secretariat',
-    photoUrl: '/assets/org/tenggono.png',
     order: 6,
     description:
-      'Mengelola operasional kelembagaan perkumpulan, koordinasi eksekutif antar anggota, serta sinkronisasi program kerja strategis asosiasi.',
-  },
-  {
-    id: 'om-vicesec',
-    fullName: 'Eddy Soepadmo',
-    position: 'Wakil Sekretaris Jenderal',
-    level: 'Pimpinan Inti',
-    category: 'secretariat',
-    photoUrl: '/assets/org/eddy-soepadmo.png',
-    order: 7,
-    description:
-      'Mendukung tata kelola administrasi organisasi harian, keprotokoleran, serta pengawasan ketercapaian target inisiatif program kerja perkumpulan.',
-  },
-  {
-    id: 'om-treasury',
-    fullName: 'Cing Hok',
-    position: 'Bendahara',
-    level: 'Pimpinan Inti',
-    category: 'treasury',
-    photoUrl: '/assets/org/cing-hok.png',
-    order: 8,
-    description:
-      'Bertanggung jawab atas pengelolaan keuangan, akuntabilitas anggaran, pendanaan kegiatan tahunan, serta kepatuhan fiskal perkumpulan.',
+      'Memimpin arah strategis, koordinasi seluruh jajaran kepengurusan, serta representasi resmi PERIKLINDO di tingkat nasional dan internasional.',
   },
 
-  // --- Tingkat IV: Ketua Bidang Teknis ---
+  // --- Dewan Pengawas (1) ---
   {
-    id: 'om-bidang-promo',
-    fullName: 'Adrianto Gani',
-    position: 'Ketua Bidang Promosi & Pemasaran',
-    level: 'Ketua Bidang',
-    category: 'vice-chairman',
-    photoUrl: '/assets/org/adrianto-gani.png',
+    id: 'om-pengawas-1',
+    fullName: 'Dr. H. Bambang Soesatyo, S.H., S.E., M.B.A.',
+    position: 'Ketua Dewan Pengawas',
+    level: 'Dewan Pengawas',
+    category: 'pengawas',
+    order: 7,
+    description:
+      'Memimpin fungsi pengawasan tata kelola, kepatuhan AD/ART, dan akuntabilitas penyelenggaraan organisasi PERIKLINDO.',
+  },
+
+  // --- Dewan Penasihat (8) ---
+  {
+    id: 'om-penasihat-1',
+    fullName: 'Jerry Hermawan Lo',
+    position: 'Ketua Dewan Penasihat',
+    level: 'Dewan Penasihat',
+    category: 'penasihat',
+    order: 8,
+    description:
+      'Memimpin Dewan Penasihat dalam memberikan pandangan, masukan strategis, dan pertimbangan bagi pengurus PERIKLINDO.',
+  },
+  {
+    id: 'om-penasihat-2',
+    fullName: 'Ir Prof. Chan Ching-Chuen, GBS, SBS, FREng, FCAE',
+    position: 'Anggota Dewan Penasihat',
+    level: 'Dewan Penasihat',
+    category: 'penasihat',
     order: 9,
     description:
-      'Memimpin perencanaan promosi pameran PEVS, aktivasi brand para anggota, dan ekspansi penetrasi pasar kendaraan listrik Indonesia.',
+      'Memberikan masukan strategis dan pertimbangan keahlian bagi pengembangan visi industri kendaraan listrik PERIKLINDO.',
   },
   {
-    id: 'om-bidang-lembaga',
-    fullName: 'Kelik Irwantono',
-    position: 'Ketua Bidang Hubungan Antar Lembaga',
-    level: 'Ketua Bidang',
-    category: 'vice-chairman',
-    photoUrl: '/assets/org/kelik-irwantono.png',
+    id: 'om-penasihat-3',
+    fullName: 'Dr. (H.C.) Setyono Djuandi Darmono',
+    position: 'Anggota Dewan Penasihat',
+    level: 'Dewan Penasihat',
+    category: 'penasihat',
     order: 10,
     description:
-      'Membangun sinergi kelembagaan dengan kementerian, BUMN, asosiasi mitra, serta pemangku kepentingan lintas sektor untuk penguatan ekosistem EV.',
+      'Memberikan pandangan dan nasihat strategis bagi penguatan kemitraan serta pertumbuhan ekosistem industri EV nasional.',
   },
   {
-    id: 'om-bidang-regulasi',
-    fullName: 'Ahmad Rafiqi',
-    position: 'Ketua Bidang Regulasi & Sertifikasi',
-    level: 'Ketua Bidang',
-    category: 'vice-chairman',
-    photoUrl: '/assets/org/ahmad-rafiqi.png',
+    id: 'om-penasihat-4',
+    fullName: 'Asst. Prof. Dr. Gema Goeyardi, M.M., M.H., MFTA, CAT, CFTe, CWM, CSA, CTA.',
+    position: 'Anggota Dewan Penasihat',
+    level: 'Dewan Penasihat',
+    category: 'penasihat',
     order: 11,
     description:
-      'Mengawal harmonisasi regulasi KBLBB, advokasi kemudahan sertifikasi uji tipe (SUT/SRUT), serta kepatuhan standar kelaikan kendaraan listrik.',
+      'Memberikan pertimbangan strategis dan masukan bagi pengembangan kebijakan serta tata kelola perkumpulan.',
   },
   {
-    id: 'om-bidang-industri',
-    fullName: 'Puryanto',
-    position: 'Ketua Bidang Industri & Rantai Pasok',
-    level: 'Ketua Bidang',
-    category: 'vice-chairman',
-    photoUrl: '/assets/org/puryanto.png',
+    id: 'om-penasihat-5',
+    fullName: 'Ir. Roebianto',
+    position: 'Anggota Dewan Penasihat',
+    level: 'Dewan Penasihat',
+    category: 'penasihat',
     order: 12,
     description:
-      'Mendorong integrasi rantai pasok manufaktur EV, hilirisasi komponen, dan kolaborasi industri dari hulu hingga hilir.',
+      'Memberikan nasihat dan masukan strategis bagi penguatan kapasitas organisasi dan kolaborasi industri anggota.',
   },
   {
-    id: 'om-bidang-data',
-    fullName: 'Winarto',
-    position: 'Ketua Bidang Data & Informasi',
-    level: 'Ketua Bidang',
-    category: 'vice-chairman',
-    photoUrl: '/assets/org/winarto.png',
+    id: 'om-penasihat-6',
+    fullName: 'Peng Suyoto, B.Com.',
+    position: 'Anggota Dewan Penasihat',
+    level: 'Dewan Penasihat',
+    category: 'penasihat',
     order: 13,
     description:
-      'Mengelola pusat data ekosistem kendaraan listrik nasional, pemetaan statistik populasi EV, infrastruktur SPKLU, dan analisis pasar.',
+      'Memberikan pandangan dan saran strategis untuk mendukung akselerasi program kerja PERIKLINDO.',
   },
   {
-    id: 'om-bidang-rnd',
-    fullName: 'Prabowo Kartoleksono',
-    position: 'Ketua Bidang Penelitian & Pengembangan',
-    level: 'Ketua Bidang',
-    category: 'vice-chairman',
-    photoUrl: '/assets/org/prabowo-kartoleksono.png',
+    id: 'om-penasihat-7',
+    fullName: 'Ir. Rudi Halim',
+    position: 'Anggota Dewan Penasihat',
+    level: 'Dewan Penasihat',
+    category: 'penasihat',
     order: 14,
     description:
-      'Memimpin riset teknologi elektrifikasi otomotif, kajian standardisasi baterai & komponen, serta riset bersama universitas dan BRIN.',
+      'Memberikan masukan strategis dan pertimbangan pengembangan kelembagaan bagi pengurus PERIKLINDO.',
+  },
+  {
+    id: 'om-penasihat-8',
+    fullName: 'Eddy Hussy',
+    position: 'Anggota Dewan Penasihat',
+    level: 'Dewan Penasihat',
+    category: 'penasihat',
+    order: 15,
+    description:
+      'Memberikan nasihat strategis dan dukungan pertimbangan bagi penguatan sinergi pemangku kepentingan ekosistem EV.',
+  },
+
+  // --- Wakil Ketua Umum (6) ---
+  {
+    id: 'om-waketum-1',
+    fullName: 'Franz Wang',
+    position: 'Wakil Ketua Umum',
+    level: 'Wakil Ketua Umum',
+    category: 'wakil-ketua-umum',
+    order: 16,
+    description:
+      'Mendampingi Ketua Umum dalam mengoordinasikan pelaksanaan program strategis dan sinergi anggota PERIKLINDO.',
+  },
+  {
+    id: 'om-waketum-2',
+    fullName: 'Arif Pramadana',
+    position: 'Wakil Ketua Umum',
+    level: 'Wakil Ketua Umum',
+    category: 'wakil-ketua-umum',
+    order: 17,
+    description:
+      'Mendampingi Ketua Umum dalam mengoordinasikan kebijakan organisasi dan kolaborasi pelaku industri kendaraan listrik.',
+  },
+  {
+    id: 'om-waketum-3',
+    fullName: 'Kelik Irwantono',
+    position: 'Wakil Ketua Umum',
+    level: 'Wakil Ketua Umum',
+    category: 'wakil-ketua-umum',
+    photoUrl: '/assets/org/kelik-irwantono.png',
+    order: 18,
+    description:
+      'Mendampingi Ketua Umum dalam memperkuat koordinasi kelembagaan dan pelaksanaan agenda prioritas perkumpulan.',
+  },
+  {
+    id: 'om-waketum-4',
+    fullName: 'Dr. Mochammad Yana Aditya',
+    position: 'Wakil Ketua Umum',
+    level: 'Wakil Ketua Umum',
+    category: 'wakil-ketua-umum',
+    order: 19,
+    description:
+      'Mendampingi Ketua Umum dalam sinkronisasi program kerja lintas bidang dan kemitraan strategis nasional.',
+  },
+  {
+    id: 'om-waketum-5',
+    fullName: 'Zeng Shuo',
+    position: 'Wakil Ketua Umum',
+    level: 'Wakil Ketua Umum',
+    category: 'wakil-ketua-umum',
+    order: 20,
+    description:
+      'Mendampingi Ketua Umum dalam mendukung akselerasi kolaborasi industri dan pengembangan ekosistem EV.',
+  },
+  {
+    id: 'om-waketum-6',
+    fullName: 'Bayu Riyanto',
+    position: 'Wakil Ketua Umum',
+    level: 'Wakil Ketua Umum',
+    category: 'wakil-ketua-umum',
+    order: 21,
+    description:
+      'Mendampingi Ketua Umum dalam mengawal keterlaksanaan program kerja strategis bersama anggota dan mitra.',
+  },
+
+  // --- Kesekjenan & Bendahara (5) ---
+  {
+    id: 'om-sekjen',
+    fullName: 'Tenggono Chuandra Phoa',
+    position: 'Sekretaris Jenderal',
+    level: 'Kesekjenan & Bendahara',
+    category: 'kesekjenan',
+    photoUrl: '/assets/org/tenggono.png',
+    order: 22,
+    description:
+      'Memimpin pengelolaan operasional kesekjenan, koordinasi eksekutif antar bidang, serta tata kelola administrasi perkumpulan.',
+  },
+  {
+    id: 'om-wasekjen-1',
+    fullName: 'Eddy Susanto Soepadmo',
+    position: 'Wasekjen I',
+    level: 'Kesekjenan & Bendahara',
+    category: 'kesekjenan',
+    photoUrl: '/assets/org/eddy-soepadmo.png',
+    order: 23,
+    description:
+      'Membantu Sekretaris Jenderal dalam koordinasi operasional harian, administrasi kelembagaan, dan sinkronisasi program kerja.',
+  },
+  {
+    id: 'om-wasekjen-2',
+    fullName: 'Cindy Nathania Salim, S.E.',
+    position: 'Wasekjen II',
+    level: 'Kesekjenan & Bendahara',
+    category: 'kesekjenan',
+    order: 24,
+    description:
+      'Membantu Sekretaris Jenderal dalam pengelolaan tata laksana organisasi, dokumentasi kegiatan, dan koordinasi anggota.',
+  },
+  {
+    id: 'om-bendum',
+    fullName: 'Tan Cing Hok, S.E.',
+    position: 'Bendahara Umum',
+    level: 'Kesekjenan & Bendahara',
+    category: 'bendahara',
+    photoUrl: '/assets/org/cing-hok.png',
+    order: 25,
+    description:
+      'Bertanggung jawab atas pengelolaan keuangan, perencanaan anggaran, serta akuntabilitas dan kepatuhan fiskal perkumpulan.',
+  },
+  {
+    id: 'om-asben',
+    fullName: 'Fadlurrahman Mujahid, S.E.',
+    position: 'Asisten Bendahara',
+    level: 'Kesekjenan & Bendahara',
+    category: 'bendahara',
+    order: 26,
+    description:
+      'Membantu Bendahara Umum dalam pencatatan keuangan, administrasi anggaran, dan pelaporan transaksi organisasi.',
+  },
+
+  // --- Sekretariat (2) ---
+  {
+    id: 'om-sek-ketum',
+    fullName: 'Agistya Citra Kusumaning Ayu, S.Pn.',
+    position: 'Sekretaris Ketua Umum',
+    level: 'Sekretariat',
+    category: 'sekretariat',
+    order: 27,
+    description:
+      'Mendukung agenda kesekretariatan, korespondensi resmi, dan koordinasi jadwal kelembagaan Ketua Umum PERIKLINDO.',
+  },
+  {
+    id: 'om-sek-periklindo',
+    fullName: 'Ardilliani Valenria',
+    position: 'Sekretaris Periklindo',
+    level: 'Sekretariat',
+    category: 'sekretariat',
+    order: 28,
+    description:
+      'Menjalankan operasional layanan sekretariat, tata persuratan, dan dukungan administrasi harian PERIKLINDO.',
+  },
+
+  // --- Bidang I: Pameran & Conference (7) ---
+  {
+    id: 'om-b1-ketua',
+    fullName: 'Tommy Hermawan Lo',
+    position: 'Ketua Bidang I: Pameran & Conference',
+    level: 'Bidang Kepengurusan',
+    category: 'ketua-bidang',
+    divisionCode: 'I',
+    divisionName: 'Pameran & Conference',
+    order: 29,
+    description:
+      'Memimpin perencanaan dan pelaksanaan agenda pameran serta konferensi kendaraan listrik di bawah Bidang I PERIKLINDO.',
+  },
+  {
+    id: 'om-b1-1',
+    fullName: 'Mukhamad Arif Rahman',
+    position: 'Anggota Bidang I',
+    level: 'Bidang Kepengurusan',
+    category: 'anggota-bidang',
+    divisionCode: 'I',
+    divisionName: 'Pameran & Conference',
+    order: 30,
+    description:
+      'Mendukung pelaksanaan program kerja dan koordinasi teknis pada Bidang I: Pameran & Conference.',
+  },
+  {
+    id: 'om-b1-2',
+    fullName: 'Meyristya Angelia, B.Ec.',
+    position: 'Anggota Bidang I',
+    level: 'Bidang Kepengurusan',
+    category: 'anggota-bidang',
+    divisionCode: 'I',
+    divisionName: 'Pameran & Conference',
+    order: 31,
+    description:
+      'Mendukung pelaksanaan program kerja dan koordinasi teknis pada Bidang I: Pameran & Conference.',
+  },
+  {
+    id: 'om-b1-3',
+    fullName: 'Puspa Maharani, S.E.',
+    position: 'Anggota Bidang I',
+    level: 'Bidang Kepengurusan',
+    category: 'anggota-bidang',
+    divisionCode: 'I',
+    divisionName: 'Pameran & Conference',
+    order: 32,
+    description:
+      'Mendukung pelaksanaan program kerja dan koordinasi teknis pada Bidang I: Pameran & Conference.',
+  },
+  {
+    id: 'om-b1-4',
+    fullName: 'Hugo Trenggono',
+    position: 'Anggota Bidang I',
+    level: 'Bidang Kepengurusan',
+    category: 'anggota-bidang',
+    divisionCode: 'I',
+    divisionName: 'Pameran & Conference',
+    order: 33,
+    description:
+      'Mendukung pelaksanaan program kerja dan koordinasi teknis pada Bidang I: Pameran & Conference.',
+  },
+  {
+    id: 'om-b1-5',
+    fullName: 'R.B. Doni Putra Okten Pratama, S.E., M.B.A.',
+    position: 'Anggota Bidang I',
+    level: 'Bidang Kepengurusan',
+    category: 'anggota-bidang',
+    divisionCode: 'I',
+    divisionName: 'Pameran & Conference',
+    order: 34,
+    description:
+      'Mendukung pelaksanaan program kerja dan koordinasi teknis pada Bidang I: Pameran & Conference.',
+  },
+  {
+    id: 'om-b1-6',
+    fullName: 'Alexandra Sasha Damayanthie, S.A.B.',
+    position: 'Anggota Bidang I',
+    level: 'Bidang Kepengurusan',
+    category: 'anggota-bidang',
+    divisionCode: 'I',
+    divisionName: 'Pameran & Conference',
+    order: 35,
+    description:
+      'Mendukung pelaksanaan program kerja dan koordinasi teknis pada Bidang I: Pameran & Conference.',
+  },
+
+  // --- Bidang II: Hubungan Antarlembaga & Internasional (3) ---
+  {
+    id: 'om-b2-ketua',
+    fullName: 'Abraham Wirotomo, S.E., M.Sc.',
+    position: 'Ketua Bidang II: Hubungan Antarlembaga & Internasional',
+    level: 'Bidang Kepengurusan',
+    category: 'ketua-bidang',
+    divisionCode: 'II',
+    divisionName: 'Hubungan Antarlembaga & Internasional',
+    order: 36,
+    description:
+      'Memimpin penguatan kerja sama kelembagaan nasional dan jejaring kemitraan internasional pada Bidang II PERIKLINDO.',
+  },
+  {
+    id: 'om-b2-1',
+    fullName: 'Handoko',
+    position: 'Anggota Bidang II',
+    level: 'Bidang Kepengurusan',
+    category: 'anggota-bidang',
+    divisionCode: 'II',
+    divisionName: 'Hubungan Antarlembaga & Internasional',
+    order: 37,
+    description:
+      'Mendukung pelaksanaan program kerja dan koordinasi teknis pada Bidang II: Hubungan Antarlembaga & Internasional.',
+  },
+  {
+    id: 'om-b2-2',
+    fullName: 'Joanina Rachma Novinda',
+    position: 'Anggota Bidang II',
+    level: 'Bidang Kepengurusan',
+    category: 'anggota-bidang',
+    divisionCode: 'II',
+    divisionName: 'Hubungan Antarlembaga & Internasional',
+    order: 38,
+    description:
+      'Mendukung pelaksanaan program kerja dan koordinasi teknis pada Bidang II: Hubungan Antarlembaga & Internasional.',
+  },
+
+  // --- Bidang III: Pengembangan Ekosistem EV (8) ---
+  {
+    id: 'om-b3-ketua',
+    fullName: 'Ir. Winarto',
+    position: 'Ketua Bidang III: Pengembangan Ekosistem EV',
+    level: 'Bidang Kepengurusan',
+    category: 'ketua-bidang',
+    divisionCode: 'III',
+    divisionName: 'Pengembangan Ekosistem EV',
+    photoUrl: '/assets/org/winarto.png',
+    order: 39,
+    description:
+      'Memimpin inisiatif pengembangan ekosistem kendaraan listrik dan sinergi infrastruktur pendukung pada Bidang III PERIKLINDO.',
+  },
+  {
+    id: 'om-b3-1',
+    fullName: 'Willy Hadiwijaya',
+    position: 'Anggota Bidang III',
+    level: 'Bidang Kepengurusan',
+    category: 'anggota-bidang',
+    divisionCode: 'III',
+    divisionName: 'Pengembangan Ekosistem EV',
+    order: 40,
+    description:
+      'Mendukung pelaksanaan program kerja dan koordinasi teknis pada Bidang III: Pengembangan Ekosistem EV.',
+  },
+  {
+    id: 'om-b3-2',
+    fullName: 'Suprem Kumar Shrestha',
+    position: 'Anggota Bidang III',
+    level: 'Bidang Kepengurusan',
+    category: 'anggota-bidang',
+    divisionCode: 'III',
+    divisionName: 'Pengembangan Ekosistem EV',
+    order: 41,
+    description:
+      'Mendukung pelaksanaan program kerja dan koordinasi teknis pada Bidang III: Pengembangan Ekosistem EV.',
+  },
+  {
+    id: 'om-b3-3',
+    fullName: 'Aripriantoni, S.T.',
+    position: 'Anggota Bidang III',
+    level: 'Bidang Kepengurusan',
+    category: 'anggota-bidang',
+    divisionCode: 'III',
+    divisionName: 'Pengembangan Ekosistem EV',
+    order: 42,
+    description:
+      'Mendukung pelaksanaan program kerja dan koordinasi teknis pada Bidang III: Pengembangan Ekosistem EV.',
+  },
+  {
+    id: 'om-b3-4',
+    fullName: 'Aditya Syarief Darmasetiawan, S.T.',
+    position: 'Anggota Bidang III',
+    level: 'Bidang Kepengurusan',
+    category: 'anggota-bidang',
+    divisionCode: 'III',
+    divisionName: 'Pengembangan Ekosistem EV',
+    order: 43,
+    description:
+      'Mendukung pelaksanaan program kerja dan koordinasi teknis pada Bidang III: Pengembangan Ekosistem EV.',
+  },
+  {
+    id: 'om-b3-5',
+    fullName: 'Reza Bachtiar, S.T., M.M.',
+    position: 'Anggota Bidang III',
+    level: 'Bidang Kepengurusan',
+    category: 'anggota-bidang',
+    divisionCode: 'III',
+    divisionName: 'Pengembangan Ekosistem EV',
+    order: 44,
+    description:
+      'Mendukung pelaksanaan program kerja dan koordinasi teknis pada Bidang III: Pengembangan Ekosistem EV.',
+  },
+  {
+    id: 'om-b3-6',
+    fullName: 'Dave Damilan',
+    position: 'Anggota Bidang III',
+    level: 'Bidang Kepengurusan',
+    category: 'anggota-bidang',
+    divisionCode: 'III',
+    divisionName: 'Pengembangan Ekosistem EV',
+    order: 45,
+    description:
+      'Mendukung pelaksanaan program kerja dan koordinasi teknis pada Bidang III: Pengembangan Ekosistem EV.',
+  },
+  {
+    id: 'om-b3-7',
+    fullName: 'Alam Primanda',
+    position: 'Anggota Bidang III',
+    level: 'Bidang Kepengurusan',
+    category: 'anggota-bidang',
+    divisionCode: 'III',
+    divisionName: 'Pengembangan Ekosistem EV',
+    order: 46,
+    description:
+      'Mendukung pelaksanaan program kerja dan koordinasi teknis pada Bidang III: Pengembangan Ekosistem EV.',
+  },
+
+  // --- Bidang IV: Teknologi, Penelitian & Pengembangan EV (3) ---
+  {
+    id: 'om-b4-ketua',
+    fullName: 'Bhudjonggo Prabowo Kartoleksono',
+    position: 'Ketua Bidang IV: Teknologi, Penelitian & Pengembangan EV',
+    level: 'Bidang Kepengurusan',
+    category: 'ketua-bidang',
+    divisionCode: 'IV',
+    divisionName: 'Teknologi, Penelitian & Pengembangan EV',
+    photoUrl: '/assets/org/prabowo-kartoleksono.png',
+    order: 47,
+    description:
+      'Memimpin kajian teknologi, riset, serta pengembangan inovasi kendaraan listrik pada Bidang IV PERIKLINDO.',
+  },
+  {
+    id: 'om-b4-1',
+    fullName: 'Bayu Yudhi Hermawan, MBA, PFM.',
+    position: 'Anggota Bidang IV',
+    level: 'Bidang Kepengurusan',
+    category: 'anggota-bidang',
+    divisionCode: 'IV',
+    divisionName: 'Teknologi, Penelitian & Pengembangan EV',
+    order: 48,
+    description:
+      'Mendukung pelaksanaan program kerja dan koordinasi teknis pada Bidang IV: Teknologi, Penelitian & Pengembangan EV.',
+  },
+  {
+    id: 'om-b4-2',
+    fullName: 'Edwin Soenarjo',
+    position: 'Anggota Bidang IV',
+    level: 'Bidang Kepengurusan',
+    category: 'anggota-bidang',
+    divisionCode: 'IV',
+    divisionName: 'Teknologi, Penelitian & Pengembangan EV',
+    order: 49,
+    description:
+      'Mendukung pelaksanaan program kerja dan koordinasi teknis pada Bidang IV: Teknologi, Penelitian & Pengembangan EV.',
+  },
+
+  // --- Bidang V: Edukasi & Vokasi (3) ---
+  {
+    id: 'om-b5-ketua',
+    fullName: 'Dr. Sutarno Bintoro, S.H., S.S., S.M., M.M.',
+    position: 'Ketua Bidang V: Edukasi & Vokasi',
+    level: 'Bidang Kepengurusan',
+    category: 'ketua-bidang',
+    divisionCode: 'V',
+    divisionName: 'Edukasi & Vokasi',
+    order: 50,
+    description:
+      'Memimpin program edukasi publik dan penguatan kompetensi vokasi sumber daya manusia kendaraan listrik pada Bidang V PERIKLINDO.',
+  },
+  {
+    id: 'om-b5-1',
+    fullName: 'Dr. Tri Santoso',
+    position: 'Anggota Bidang V',
+    level: 'Bidang Kepengurusan',
+    category: 'anggota-bidang',
+    divisionCode: 'V',
+    divisionName: 'Edukasi & Vokasi',
+    order: 51,
+    description:
+      'Mendukung pelaksanaan program kerja dan koordinasi teknis pada Bidang V: Edukasi & Vokasi.',
+  },
+  {
+    id: 'om-b5-2',
+    fullName: 'Nino Nafan Hudzaifi, S.H.',
+    position: 'Anggota Bidang V',
+    level: 'Bidang Kepengurusan',
+    category: 'anggota-bidang',
+    divisionCode: 'V',
+    divisionName: 'Edukasi & Vokasi',
+    order: 52,
+    description:
+      'Mendukung pelaksanaan program kerja dan koordinasi teknis pada Bidang V: Edukasi & Vokasi.',
+  },
+
+  // --- Bidang VI: Hukum, Standarisasi, Sertifikasi & Regulasi (6) ---
+  {
+    id: 'om-b6-ketua',
+    fullName: 'Puryanto',
+    position: 'Ketua Bidang VI: Hukum, Standarisasi, Sertifikasi & Regulasi',
+    level: 'Bidang Kepengurusan',
+    category: 'ketua-bidang',
+    divisionCode: 'VI',
+    divisionName: 'Hukum, Standarisasi, Sertifikasi & Regulasi',
+    photoUrl: '/assets/org/puryanto.png',
+    order: 53,
+    description:
+      'Memimpin kajian hukum, standarisasi, sertifikasi, dan advokasi regulasi kendaraan listrik pada Bidang VI PERIKLINDO.',
+  },
+  {
+    id: 'om-b6-1',
+    fullName: 'Banu Sirnamala',
+    position: 'Anggota Bidang VI',
+    level: 'Bidang Kepengurusan',
+    category: 'anggota-bidang',
+    divisionCode: 'VI',
+    divisionName: 'Hukum, Standarisasi, Sertifikasi & Regulasi',
+    order: 54,
+    description:
+      'Mendukung pelaksanaan program kerja dan koordinasi teknis pada Bidang VI: Hukum, Standarisasi, Sertifikasi & Regulasi.',
+  },
+  {
+    id: 'om-b6-2',
+    fullName: 'Toni Prasetyo',
+    position: 'Anggota Bidang VI',
+    level: 'Bidang Kepengurusan',
+    category: 'anggota-bidang',
+    divisionCode: 'VI',
+    divisionName: 'Hukum, Standarisasi, Sertifikasi & Regulasi',
+    order: 55,
+    description:
+      'Mendukung pelaksanaan program kerja dan koordinasi teknis pada Bidang VI: Hukum, Standarisasi, Sertifikasi & Regulasi.',
+  },
+  {
+    id: 'om-b6-3',
+    fullName: 'Prastiwi Witasari, S.H., M.Kn., CLA.',
+    position: 'Anggota Bidang VI',
+    level: 'Bidang Kepengurusan',
+    category: 'anggota-bidang',
+    divisionCode: 'VI',
+    divisionName: 'Hukum, Standarisasi, Sertifikasi & Regulasi',
+    order: 56,
+    description:
+      'Mendukung pelaksanaan program kerja dan koordinasi teknis pada Bidang VI: Hukum, Standarisasi, Sertifikasi & Regulasi.',
+  },
+  {
+    id: 'om-b6-4',
+    fullName: 'Dr. Jandi Mukianto, S.H., M.H.',
+    position: 'Anggota Bidang VI',
+    level: 'Bidang Kepengurusan',
+    category: 'anggota-bidang',
+    divisionCode: 'VI',
+    divisionName: 'Hukum, Standarisasi, Sertifikasi & Regulasi',
+    order: 57,
+    description:
+      'Mendukung pelaksanaan program kerja dan koordinasi teknis pada Bidang VI: Hukum, Standarisasi, Sertifikasi & Regulasi.',
+  },
+  {
+    id: 'om-b6-5',
+    fullName: 'Muhammad Adli Razani, S.H.',
+    position: 'Anggota Bidang VI',
+    level: 'Bidang Kepengurusan',
+    category: 'anggota-bidang',
+    divisionCode: 'VI',
+    divisionName: 'Hukum, Standarisasi, Sertifikasi & Regulasi',
+    order: 58,
+    description:
+      'Mendukung pelaksanaan program kerja dan koordinasi teknis pada Bidang VI: Hukum, Standarisasi, Sertifikasi & Regulasi.',
+  },
+
+  // --- Bidang VII: Data Statistik (3) ---
+  {
+    id: 'om-b7-ketua',
+    fullName: 'Adrianto Gani',
+    position: 'Ketua Bidang VII: Data Statistik',
+    level: 'Bidang Kepengurusan',
+    category: 'ketua-bidang',
+    divisionCode: 'VII',
+    divisionName: 'Data Statistik',
+    photoUrl: '/assets/org/adrianto-gani.png',
+    order: 59,
+    description:
+      'Memimpin pengelolaan data dan statistik industri kendaraan listrik nasional pada Bidang VII PERIKLINDO.',
+  },
+  {
+    id: 'om-b7-1',
+    fullName: 'Albi Kusuma Hermawan',
+    position: 'Anggota Bidang VII',
+    level: 'Bidang Kepengurusan',
+    category: 'anggota-bidang',
+    divisionCode: 'VII',
+    divisionName: 'Data Statistik',
+    order: 60,
+    description:
+      'Mendukung pelaksanaan program kerja dan koordinasi teknis pada Bidang VII: Data Statistik.',
+  },
+  {
+    id: 'om-b7-2',
+    fullName: 'Muhammad Morteza Kanam, B.Eng.',
+    position: 'Anggota Bidang VII',
+    level: 'Bidang Kepengurusan',
+    category: 'anggota-bidang',
+    divisionCode: 'VII',
+    divisionName: 'Data Statistik',
+    order: 61,
+    description:
+      'Mendukung pelaksanaan program kerja dan koordinasi teknis pada Bidang VII: Data Statistik.',
+  },
+
+  // --- Bidang VIII: Komunikasi Publik (4) ---
+  {
+    id: 'om-b8-ketua',
+    fullName: 'Dr. Hendra Noor Saleh, S.E., M.Si., DBA.',
+    position: 'Ketua Bidang VIII: Komunikasi Publik',
+    level: 'Bidang Kepengurusan',
+    category: 'ketua-bidang',
+    divisionCode: 'VIII',
+    divisionName: 'Komunikasi Publik',
+    photoUrl: '/assets/org/hendra-noer-saleh.png',
+    order: 62,
+    description:
+      'Memimpin strategi komunikasi publik, relasi media, dan penyampaian informasi kelembagaan pada Bidang VIII PERIKLINDO.',
+  },
+  {
+    id: 'om-b8-1',
+    fullName: 'Achmad Rofiqi, S.E.',
+    position: 'Anggota Bidang VIII',
+    level: 'Bidang Kepengurusan',
+    category: 'anggota-bidang',
+    divisionCode: 'VIII',
+    divisionName: 'Komunikasi Publik',
+    order: 63,
+    description:
+      'Mendukung pelaksanaan program kerja dan koordinasi teknis pada Bidang VIII: Komunikasi Publik.',
+  },
+  {
+    id: 'om-b8-2',
+    fullName: 'Aditya Siregar, S.T., M.M.',
+    position: 'Anggota Bidang VIII',
+    level: 'Bidang Kepengurusan',
+    category: 'anggota-bidang',
+    divisionCode: 'VIII',
+    divisionName: 'Komunikasi Publik',
+    order: 64,
+    description:
+      'Mendukung pelaksanaan program kerja dan koordinasi teknis pada Bidang VIII: Komunikasi Publik.',
+  },
+  {
+    id: 'om-b8-3',
+    fullName: 'Krisna Wicaksono',
+    position: 'Anggota Bidang VIII',
+    level: 'Bidang Kepengurusan',
+    category: 'anggota-bidang',
+    divisionCode: 'VIII',
+    divisionName: 'Komunikasi Publik',
+    order: 65,
+    description:
+      'Mendukung pelaksanaan program kerja dan koordinasi teknis pada Bidang VIII: Komunikasi Publik.',
   },
 ];
 

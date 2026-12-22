@@ -67,11 +67,11 @@ export const partnerLogoPolicy = {
 } as const;
 
 /**
- * TODO(R03): Cocokkan daftar Ketua Bidang dengan SK resmi Periode 2026–2031.
- * Dokumen kerja saat ini memakai “Penelitian & Pengembangan”; satu artikel mock
- * menyebut “Kerja Sama Internasional” — jangan tebak; tunggu SK.
+ * Nomenklatur Bidang I–VIII telah diselaraskan dengan bagan resmi 2026–2031
+ * (`prepare/client/struktur-organisasi-2026-2031.md`).
+ * Nomor dan tanggal SK bernomor masih menunggu dokumen final dari client.
  */
-export const ORG_BIDANG_PENDING_SK_RECONCILIATION = true;
+export const ORG_BIDANG_PENDING_SK_RECONCILIATION = false;
 
 /**
  * TODO(R03): Domain website — metadataBase masih memakai periklindo.or.id sampai

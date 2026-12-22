@@ -11,8 +11,11 @@ import { cn } from '@/lib/utils';
 export default function LeadershipSpotlight() {
   const shouldReduceMotion = useReducedMotion();
 
-  // Pimpinan Inti (4 orang) + 1 Ketua Bidang pertama untuk preview
-  const coreLeaders = orgMembers.filter((m) => m.level === 'Pimpinan Inti').slice(0, 4);
+  // 4 figur pimpinan utama (Ketua Umum, Sekjen, Wasekjen I, Bendahara Umum) untuk preview
+  const coreLeaderIds = ['om-ketum', 'om-sekjen', 'om-wasekjen-1', 'om-bendum'];
+  const coreLeaders = coreLeaderIds
+    .map((id) => orgMembers.find((m) => m.id === id))
+    .filter((m): m is NonNullable<typeof m> => Boolean(m));
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -39,9 +42,9 @@ export default function LeadershipSpotlight() {
 
   // Assign a distinct accent per role
   const roleAccent: Record<string, { badge: string; icon: typeof Crown }> = {
-    chairman: { badge: 'bg-amber-400 text-navy border-amber-300', icon: Crown },
-    secretariat: { badge: 'bg-electric text-white border-blue-700', icon: Users2 },
-    treasury: { badge: 'bg-emerald-600 text-white border-emerald-500', icon: BadgeCheck },
+    'ketua-umum': { badge: 'bg-amber-400 text-navy border-amber-300', icon: Crown },
+    kesekjenan: { badge: 'bg-electric text-white border-blue-700', icon: Users2 },
+    bendahara: { badge: 'bg-emerald-600 text-white border-emerald-500', icon: BadgeCheck },
   };
 
   return (
@@ -99,13 +102,19 @@ export default function LeadershipSpotlight() {
               >
                 {/* Photo Container — uniform aspect ratio */}
                 <div className="relative w-full aspect-square bg-slate-100 flex items-center justify-center border-b border-slate-200/80 overflow-hidden">
-                  <Image
-                    src={leader.photoUrl}
-                    alt={leader.fullName}
-                    width={200}
-                    height={200}
-                    className="w-full h-full object-contain p-4 transition-transform duration-300 group-hover:scale-105"
-                  />
+                  {leader.photoUrl ? (
+                    <Image
+                      src={leader.photoUrl}
+                      alt={leader.fullName}
+                      width={200}
+                      height={200}
+                      className="w-full h-full object-contain p-4 transition-transform duration-300 group-hover:scale-105"
+                    />
+                  ) : (
+                    <div className="w-20 h-20 rounded-2xl bg-[#06152F] text-white font-extrabold text-xl flex items-center justify-center">
+                      {leader.fullName.slice(0, 2).toUpperCase()}
+                    </div>
+                  )}
 
                   {/* Position Badge Overlay (top-left) */}
                   <div className={cn(
@@ -154,13 +163,13 @@ export default function LeadershipSpotlight() {
           <div className="max-w-2xl">
             <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">
               <Users2 className="w-3.5 h-3.5 text-blue-400" />
-              6 Ketua Bidang Eksekutif Tersedia
+              8 Bidang Kepengurusan (Bidang I–VIII)
             </div>
             <h4 className="text-base sm:text-lg font-bold text-white mb-1 font-[family-name:var(--font-heading)]">
-              Ingin melihat susunan lengkap Ketua Bidang dan seluruh dewan pimpinan?
+              Ingin melihat susunan lengkap seluruh dewan, Wakil Ketua Umum, dan Bidang I–VIII?
             </h4>
             <p className="text-sm text-slate-300">
-              Kunjungi halaman Struktur Organisasi untuk bagan hierarki interaktif Dewan Pembina, Dewan Pengawas, Pimpinan Inti, dan enam Ketua Bidang teknis.
+              Kunjungi halaman Struktur Organisasi untuk melihat susunan interaktif Dewan Pembina, Dewan Pengawas, Dewan Penasihat, Wakil Ketua Umum, Kesekjenan, Bendahara, Sekretariat, dan delapan bidang kepengurusan.
             </p>
           </div>
           <Link

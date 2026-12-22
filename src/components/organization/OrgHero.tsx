@@ -1,8 +1,21 @@
 import Link from 'next/link';
-import { ArrowDown, FileText, ShieldCheck } from 'lucide-react';
+import { ArrowDown, Layers, ShieldCheck } from 'lucide-react';
 import ScrollReveal from '@/components/shared/ScrollReveal';
+import { orgMembers } from '@/data/mock-data';
 
 export default function OrgHero() {
+  const pembinaCount = orgMembers.filter((m) => m.level === 'Dewan Pembina').length;
+  const pengawasCount = orgMembers.filter((m) => m.level === 'Dewan Pengawas').length;
+  const penasihatCount = orgMembers.filter((m) => m.level === 'Dewan Penasihat').length;
+  const pimpinanSekretariatCount = orgMembers.filter(
+    (m) =>
+      m.level === 'Pimpinan Inti' ||
+      m.level === 'Wakil Ketua Umum' ||
+      m.level === 'Kesekjenan & Bendahara' ||
+      m.level === 'Sekretariat'
+  ).length;
+  const bidangCount = orgMembers.filter((m) => m.level === 'Bidang Kepengurusan').length;
+
   return (
     <section className="relative bg-[#06152F] text-white overflow-hidden py-14 sm:py-18 md:py-20 lg:py-24 border-b border-white/10">
       <div
@@ -48,7 +61,7 @@ export default function OrgHero() {
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#087BEB]/15 text-blue-300 border border-[#087BEB]/30 mb-5">
               <ShieldCheck className="w-3.5 h-3.5 text-teal" />
               <span>
-                Kepengurusan Resmi Periode 2026–2031 • Landasan AD/ART & SK Kemenkumham RI
+                Kepengurusan Resmi Periode 2026–2031 • {orgMembers.length} Pengurus
               </span>
             </div>
           </ScrollReveal>
@@ -61,9 +74,10 @@ export default function OrgHero() {
 
           <ScrollReveal delay={260}>
             <p className="text-base sm:text-lg md:text-xl text-slate-300 leading-relaxed mb-8 max-w-3xl font-normal">
-              Susunan resmi Dewan Pembina, Dewan Pengawas, Pimpinan Inti, dan Ketua Bidang
-              yang memandu arah kebijakan, riset, standardisasi, serta advokasi ekosistem
-              industri kendaraan bermotor listrik berbasis baterai nasional.
+              Susunan kepengurusan Dewan Pembina, Dewan Pengawas, Dewan Penasihat,
+              Ketua Umum, Wakil Ketua Umum, Kesekjenan, Bendahara, Sekretariat, serta
+              delapan bidang kepengurusan (Bidang I–VIII) Perkumpulan Industri Kendaraan
+              Listrik Indonesia.
             </p>
           </ScrollReveal>
 
@@ -78,51 +92,58 @@ export default function OrgHero() {
               </a>
 
               <a
-                href="#bagan-resmi"
+                href="#tupoksi"
                 className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full border border-white/15 bg-white/5 text-slate-200 font-semibold text-sm hover:bg-white/10 active:scale-[0.98] transition-all duration-150 min-h-[44px]"
               >
-                <FileText className="w-4 h-4 text-slate-400" />
-                <span>Lihat Bagan Resmi</span>
+                <Layers className="w-4 h-4 text-slate-400" />
+                <span>Lihat Bidang I–VIII</span>
               </a>
             </div>
           </ScrollReveal>
         </div>
 
         <ScrollReveal delay={380}>
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 pt-8 border-t border-white/10">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 pt-8 border-t border-white/10">
             <div className="bg-white/5 border border-white/10 rounded-xl p-4 backdrop-blur-sm">
               <p className="font-[family-name:var(--font-heading)] text-2xl font-extrabold text-amber-300 mb-0.5">
-                2
+                {pembinaCount}
               </p>
               <p className="text-xs text-slate-400 font-medium">Dewan Pembina</p>
             </div>
 
             <div className="bg-white/5 border border-white/10 rounded-xl p-4 backdrop-blur-sm">
               <p className="font-[family-name:var(--font-heading)] text-2xl font-extrabold text-sky-300 mb-0.5">
-                SK
+                {pengawasCount}
               </p>
-              <p className="text-xs text-slate-400 font-medium">Dewan Pengawas</p>
+              <p className="text-xs text-slate-400 font-medium">Ketua Dewan Pengawas</p>
+            </div>
+
+            <div className="bg-white/5 border border-white/10 rounded-xl p-4 backdrop-blur-sm">
+              <p className="font-[family-name:var(--font-heading)] text-2xl font-extrabold text-violet-300 mb-0.5">
+                {penasihatCount}
+              </p>
+              <p className="text-xs text-slate-400 font-medium">Dewan Penasihat</p>
             </div>
 
             <div className="bg-white/5 border border-white/10 rounded-xl p-4 backdrop-blur-sm">
               <p className="font-[family-name:var(--font-heading)] text-2xl font-extrabold text-white mb-0.5">
-                4
+                {pimpinanSekretariatCount}
               </p>
-              <p className="text-xs text-slate-400 font-medium">Pimpinan Inti</p>
+              <p className="text-xs text-slate-400 font-medium">Pimpinan &amp; Sekretariat</p>
             </div>
 
             <div className="bg-white/5 border border-white/10 rounded-xl p-4 backdrop-blur-sm">
               <p className="font-[family-name:var(--font-heading)] text-2xl font-extrabold text-[#087BEB] mb-0.5">
-                6
+                {bidangCount}
               </p>
-              <p className="text-xs text-slate-400 font-medium">Ketua Bidang</p>
+              <p className="text-xs text-slate-400 font-medium">Pengurus Bidang I–VIII</p>
             </div>
 
-            <div className="bg-white/5 border border-white/10 rounded-xl p-4 backdrop-blur-sm col-span-2 sm:col-span-1">
+            <div className="bg-white/5 border border-white/10 rounded-xl p-4 backdrop-blur-sm">
               <p className="font-[family-name:var(--font-heading)] text-2xl font-extrabold text-emerald-400 mb-0.5">
                 2026–2031
               </p>
-              <p className="text-xs text-slate-400 font-medium">Masa Bakti Resmi</p>
+              <p className="text-xs text-slate-400 font-medium">Masa Bakti</p>
             </div>
           </div>
         </ScrollReveal>
