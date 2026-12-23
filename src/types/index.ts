@@ -131,14 +131,31 @@ export type GalleryCategory =
   | 'Kerja Sama Nasional/Internasional'
   | 'Kegiatan Lainnya';
 
-export interface GalleryItem {
+export interface GallerySubGroup {
   id: string;
+  label: string;
+  count: number;
+}
+
+export interface GalleryPhoto {
+  id: string;
+  src: string;
+  width: number;
+  height: number;
+  subGroup?: string;
+}
+
+export interface GalleryAlbum {
+  id: string;
+  slug: string;
   title: string;
   category: GalleryCategory;
-  imageUrl: string;
-  date: string;
-  location?: string;
   description: string;
+  dateLabel?: string;
+  location?: string;
+  coverImageUrl: string;
+  subGroups?: GallerySubGroup[];
+  photos: GalleryPhoto[];
 }
 
 export interface FaqItem {

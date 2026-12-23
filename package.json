@@ -9,7 +9,8 @@
     "lint": "eslint",
     "seed:news": "node scripts/seed-news.mjs",
     "seed:members": "node scripts/seed-members.mjs",
-    "smoke:c03": "node scripts/smoke-c03.mjs"
+    "smoke:c03": "node scripts/smoke-c03.mjs",
+    "gallery:manifest": "node scripts/generate-gallery-manifest.mjs"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1194.0",

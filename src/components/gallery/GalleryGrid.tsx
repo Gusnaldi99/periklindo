@@ -1,199 +1,550 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import Image from 'next/image';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { CalendarDays, Camera, MapPin, ZoomIn } from 'lucide-react';
-import { formatDateId } from '@/lib/content';
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
+import { useReducedMotion } from 'motion/react';
+import {
+  CalendarDays,
+  Camera,
+  Check,
+  CheckCircle2,
+  FolderOpen,
+  Link2,
+  MapPin,
+  Plus,
+} from 'lucide-react';
 import { cn } from '@/lib/utils';
-import type { GalleryCategory, GalleryItem } from '@/types';
+import type { GalleryAlbum, GalleryPhoto } from '@/types';
 import GalleryLightboxModal from './GalleryLightboxModal';
+import JustifiedPhotoGrid from './JustifiedPhotoGrid';
 
-const FILTERS = [
-  'Semua',
-  'PEVS (Pameran)',
-  'PEVC (Konferensi)',
-  'Audiensi Pemerintah',
-  'Rapat Organisasi',
-  'Kunjungan Industri',
-  'Kerja Sama Nasional/Internasional',
-  'Kegiatan Lainnya',
-] as const;
-
-type Filter = (typeof FILTERS)[number];
+const BATCH_SIZE = 24;
+const ALL_SUBGROUP = 'all';
 
 interface GalleryGridProps {
-  items: GalleryItem[];
+  albums: GalleryAlbum[];
 }
 
-export default function GalleryGrid({ items }: GalleryGridProps) {
-  const [activeFilter, setActiveFilter] = useState<Filter>('Semua');
-  const [activeIndex, setActiveIndex] = useState<number | null>(null);
+function resolveAlbumFromParam(albums: GalleryAlbum[], albumParam: string | null): GalleryAlbum | undefined {
+  if (!albumParam) return albums[0];
+  const normalized = albumParam.trim().toLowerCase();
+  return (
+    albums.find(
+      (album) =>
+        album.slug.toLowerCase() === normalized ||
+        album.id.toLowerCase() === normalized
+    ) ?? albums[0]
+  );
+}
+
+function resolveSubGroupIdFromParam(
+  album: GalleryAlbum | undefined,
+  dayParam: string | null
+): string {
+  if (!album?.subGroups?.length || !dayParam) return ALL_SUBGROUP;
+  const normalized = dayParam.trim().toLowerCase();
+  if (normalized === ALL_SUBGROUP) return ALL_SUBGROUP;
+  const matched = album.subGroups.find(
+    (group) =>
+      group.id.toLowerCase() === normalized ||
+      group.label.toLowerCase() === normalized
+  );
+  return matched ? matched.id : ALL_SUBGROUP;
+}
+
+export default function GalleryGrid({ albums }: GalleryGridProps) {
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
   const shouldReduceMotion = useReducedMotion();
 
-  const counts = useMemo(() => {
-    const next: Record<string, number> = { Semua: items.length };
-    for (const filter of FILTERS) {
-      if (filter === 'Semua') continue;
-      next[filter] = items.filter((item) => item.category === filter).length;
-    }
-    return next;
-  }, [items]);
+  const urlAlbumParam = searchParams.get('album');
+  const urlDayParam = searchParams.get('day');
+  const urlKey = `${urlAlbumParam ?? ''}|${urlDayParam ?? ''}`;
 
-  const filteredItems = useMemo(
-    () =>
-      activeFilter === 'Semua'
-        ? items
-        : items.filter((item) => item.category === (activeFilter as GalleryCategory)),
-    [activeFilter, items]
+  const resolvedAlbum = useMemo(
+    () => resolveAlbumFromParam(albums, urlAlbumParam),
+    [albums, urlAlbumParam]
+  );
+  const resolvedSubGroupId = useMemo(
+    () => resolveSubGroupIdFromParam(resolvedAlbum, urlDayParam),
+    [resolvedAlbum, urlDayParam]
   );
 
+  const [syncedUrlKey, setSyncedUrlKey] = useState<string>(urlKey);
+  const [activeAlbumSlug, setActiveAlbumSlug] = useState<string>(
+    resolvedAlbum?.slug ?? ''
+  );
+  const [activeSubGroupId, setActiveSubGroupId] = useState<string>(resolvedSubGroupId);
+  const [visibleCount, setVisibleCount] = useState<number>(BATCH_SIZE);
+  const [activePhotoIndex, setActivePhotoIndex] = useState<number | null>(null);
+  const [copiedLink, setCopiedLink] = useState<boolean>(false);
+  const copyTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  if (syncedUrlKey !== urlKey) {
+    setSyncedUrlKey(urlKey);
+    const nextSlug = resolvedAlbum?.slug ?? '';
+    if (nextSlug !== activeAlbumSlug || resolvedSubGroupId !== activeSubGroupId) {
+      setActiveAlbumSlug(nextSlug);
+      setActiveSubGroupId(resolvedSubGroupId);
+      setVisibleCount(BATCH_SIZE);
+      setActivePhotoIndex(null);
+      setCopiedLink(false);
+    }
+  }
+
+  useEffect(() => {
+    return () => {
+      if (copyTimeoutRef.current) {
+        clearTimeout(copyTimeoutRef.current);
+      }
+    };
+  }, []);
+
+  const activeAlbum = useMemo(
+    () =>
+      albums.find((album) => album.slug === activeAlbumSlug) ??
+      albums[0],
+    [albums, activeAlbumSlug]
+  );
+
+  const activeSubGroupLabel = useMemo(() => {
+    if (!activeAlbum?.subGroups || activeSubGroupId === ALL_SUBGROUP) {
+      return ALL_SUBGROUP;
+    }
+    return (
+      activeAlbum.subGroups.find((group) => group.id === activeSubGroupId)?.label ??
+      ALL_SUBGROUP
+    );
+  }, [activeAlbum, activeSubGroupId]);
+
+  const activePhotos: GalleryPhoto[] = useMemo(() => {
+    if (!activeAlbum) return [];
+    if (!activeAlbum.subGroups || activeSubGroupLabel === ALL_SUBGROUP) {
+      return activeAlbum.photos;
+    }
+    return activeAlbum.photos.filter(
+      (photo) => photo.subGroup === activeSubGroupLabel
+    );
+  }, [activeAlbum, activeSubGroupLabel]);
+
+  const visiblePhotos = useMemo(
+    () => activePhotos.slice(0, visibleCount),
+    [activePhotos, visibleCount]
+  );
+
+  const remainingCount = Math.max(0, activePhotos.length - visiblePhotos.length);
+  const nextBatchCount = Math.min(BATCH_SIZE, remainingCount);
+
+  const buildAlbumHref = (albumSlug: string, subGroupId: string) => {
+    const params = new URLSearchParams(searchParams.toString());
+    params.set('album', albumSlug);
+    if (subGroupId && subGroupId !== ALL_SUBGROUP) {
+      params.set('day', subGroupId);
+    } else {
+      params.delete('day');
+    }
+    const query = params.toString();
+    return query ? `${pathname}?${query}` : pathname;
+  };
+
+  const resetCopyFeedback = () => {
+    setCopiedLink(false);
+    if (copyTimeoutRef.current) {
+      clearTimeout(copyTimeoutRef.current);
+      copyTimeoutRef.current = null;
+    }
+  };
+
+  const handleSelectAlbum = (albumSlug: string) => {
+    if (albumSlug === activeAlbum?.slug) return;
+    setActiveAlbumSlug(albumSlug);
+    setActiveSubGroupId(ALL_SUBGROUP);
+    setVisibleCount(BATCH_SIZE);
+    setActivePhotoIndex(null);
+    resetCopyFeedback();
+    router.replace(buildAlbumHref(albumSlug, ALL_SUBGROUP), { scroll: false });
+  };
+
+  const handleSelectSubGroup = (subGroupId: string) => {
+    if (!activeAlbum || subGroupId === activeSubGroupId) return;
+    setActiveSubGroupId(subGroupId);
+    setVisibleCount(BATCH_SIZE);
+    setActivePhotoIndex(null);
+    resetCopyFeedback();
+    router.replace(buildAlbumHref(activeAlbum.slug, subGroupId), { scroll: false });
+  };
+
+  const handleCopyAlbumLink = async () => {
+    if (typeof window === 'undefined' || !activeAlbum) return;
+    const shareUrl = `${window.location.origin}${buildAlbumHref(
+      activeAlbum.slug,
+      activeSubGroupId
+    )}`;
+
+    let copied = false;
+    if (navigator.clipboard?.writeText) {
+      try {
+        await navigator.clipboard.writeText(shareUrl);
+        copied = true;
+      } catch {
+        copied = false;
+      }
+    }
+
+    if (!copied) {
+      try {
+        const textarea = document.createElement('textarea');
+        textarea.value = shareUrl;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        copied = document.execCommand('copy');
+        document.body.removeChild(textarea);
+      } catch {
+        copied = false;
+      }
+    }
+
+    if (copied) {
+      setCopiedLink(true);
+      if (copyTimeoutRef.current) {
+        clearTimeout(copyTimeoutRef.current);
+      }
+      copyTimeoutRef.current = setTimeout(() => {
+        setCopiedLink(false);
+      }, 2500);
+    }
+  };
+
+  const handleLoadMore = () => {
+    setVisibleCount((prev) => Math.min(prev + BATCH_SIZE, activePhotos.length));
+  };
+
+  if (!activeAlbum) {
+    return null;
+  }
+
   return (
-    <section id="arsip-galeri" className="py-16 md:py-20 lg:py-24 bg-slate-50">
+    <section id="arsip-galeri" className="py-14 md:py-20 lg:py-24 bg-slate-50">
       <div className="container-main">
+        {/* Section Heading */}
         <div className="mb-8">
-          <h2 className="text-2xl md:text-3xl font-bold text-navy mb-2">Dokumentasi Kegiatan</h2>
+          <h2 className="text-2xl md:text-3xl font-bold text-navy mb-2">
+            Pilih Album Kegiatan
+          </h2>
           <span className="block h-0.5 w-12 rounded-full bg-gradient-to-r from-electric to-teal mb-3" />
-          <p className="text-sm text-slate-500 max-w-2xl">
-            Foto dokumentasi asli kegiatan PERIKLINDO—bukan ilustrasi. Setiap gambar dilengkapi
-            nama kegiatan, tanggal, dan lokasi. Kategori bertanda 0 menunggu unggahan aset resmi.
+          <p className="text-sm text-slate-600 max-w-2xl">
+            Dokumentasi foto resmi dikelompokkan berdasarkan agenda kegiatan. Pilih salah satu
+            album di bawah untuk menelusuri seluruh foto secara berurutan.
           </p>
         </div>
 
+        {/* 3 Main Album Cards */}
         <div
-          className="flex items-center gap-2 overflow-x-auto pb-4 mb-10 scrollbar-none"
+          className="grid grid-cols-1 md:grid-cols-3 gap-4 lg:gap-6 mb-10"
           role="tablist"
-          aria-label="Filter kategori galeri"
+          aria-label="Daftar album galeri kegiatan PERIKLINDO"
         >
-          {FILTERS.map((filter) => {
-            const isActive = activeFilter === filter;
-            const count = counts[filter] ?? 0;
+          {albums.map((album) => {
+            const isSelected = album.slug === activeAlbum.slug;
             return (
               <button
-                key={filter}
+                key={album.id}
+                id={`album-tab-${album.slug}`}
                 type="button"
                 role="tab"
-                aria-selected={isActive}
-                onClick={() => setActiveFilter(filter)}
+                aria-selected={isSelected}
+                aria-controls="album-photo-panel"
+                onClick={() => handleSelectAlbum(album.slug)}
                 className={cn(
-                  'relative isolate whitespace-nowrap px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold min-h-[44px] flex items-center gap-2 transition-colors duration-150',
-                  isActive
-                    ? 'text-white bg-navy border border-navy'
-                    : count === 0 && filter !== 'Semua'
-                      ? 'bg-white text-slate-400 border border-dashed border-slate-200 hover:text-navy'
-                      : 'bg-white text-slate-600 hover:text-navy border border-slate-200'
+                  'group text-left rounded-2xl overflow-hidden bg-white border transition-all duration-200 min-h-[44px] flex flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric focus-visible:ring-offset-2',
+                  isSelected
+                    ? 'border-electric ring-2 ring-electric/25 shadow-md'
+                    : 'border-slate-200/90 shadow-xs hover:border-slate-300 hover:shadow-md'
                 )}
               >
-                {isActive ? (
-                  <motion.span
-                    layoutId={shouldReduceMotion ? undefined : 'gallery-filter-active'}
-                    className="absolute inset-0 z-0 rounded-xl bg-navy"
-                    transition={{ type: 'spring', stiffness: 400, damping: 30 }}
-                    aria-hidden="true"
+                <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-100">
+                  <Image
+                    src={album.coverImageUrl}
+                    alt={`Sampul album ${album.title}`}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 33vw"
+                    className={cn(
+                      'object-cover object-center transition-transform duration-300 ease-out',
+                      !shouldReduceMotion && 'group-hover:scale-[1.03]'
+                    )}
+                    priority
                   />
-                ) : null}
-                <span className="relative z-10">{filter}</span>
-                <span
-                  className={cn(
-                    'relative z-10 text-[11px] px-2 py-0.5 rounded-full font-extrabold',
-                    isActive ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600'
-                  )}
-                >
-                  {count}
-                </span>
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy/15 via-transparent to-transparent" />
+
+                  {isSelected ? (
+                    <span className="absolute top-2.5 right-2.5 inline-flex items-center gap-1 text-[11px] font-bold bg-white/95 text-navy px-2.5 py-1 rounded-full shadow-sm border border-electric/30">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-electric" aria-hidden="true" />
+                      Aktif
+                    </span>
+                  ) : null}
+                </div>
+
+                <div className="p-4 flex-1 flex flex-col justify-between gap-2.5">
+                  <div>
+                    <h3
+                      className={cn(
+                        'text-base font-bold leading-snug mb-1.5 transition-colors line-clamp-2',
+                        isSelected ? 'text-electric' : 'text-navy group-hover:text-electric'
+                      )}
+                    >
+                      {album.title}
+                    </h3>
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+                      <span className="font-semibold text-navy">
+                        {album.photos.length} Foto
+                      </span>
+                      <span className="text-slate-300" aria-hidden="true">
+                        •
+                      </span>
+                      <span>{album.category}</span>
+                      {album.dateLabel ? (
+                        <>
+                          <span className="text-slate-300" aria-hidden="true">
+                            •
+                          </span>
+                          <span>{album.dateLabel}</span>
+                        </>
+                      ) : null}
+                      {album.location ? (
+                        <>
+                          <span className="text-slate-300" aria-hidden="true">
+                            •
+                          </span>
+                          <span className="truncate">{album.location}</span>
+                        </>
+                      ) : null}
+                    </div>
+                  </div>
+
+                  {album.subGroups && album.subGroups.length > 0 ? (
+                    <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+                      <span className="inline-flex items-center gap-1.5 font-medium">
+                        <FolderOpen className="w-3.5 h-3.5 text-slate-400" aria-hidden="true" />
+                        {album.subGroups.length} Hari Pameran
+                      </span>
+                      <span className="font-semibold text-navy">Day 1–Day 4</span>
+                    </div>
+                  ) : null}
+                </div>
               </button>
             );
           })}
         </div>
 
-        {filteredItems.length > 0 ? (
-          <motion.div
-            layout
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6"
-          >
-            <AnimatePresence mode="popLayout">
-              {filteredItems.map((item, index) => (
-                <motion.button
-                  key={item.id}
-                  type="button"
-                  layout
-                  initial={
-                    shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 16 }
-                  }
-                  animate={{ opacity: 1, scale: 1, y: 0 }}
-                  exit={
-                    shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 8 }
-                  }
-                  transition={
-                    shouldReduceMotion
-                      ? { duration: 0.12 }
-                      : {
-                          type: 'spring',
-                          stiffness: 260,
-                          damping: 25,
-                          delay: index * 0.04,
-                        }
-                  }
-                  whileHover={shouldReduceMotion ? undefined : { y: -6 }}
-                  onClick={() =>
-                    setActiveIndex(items.findIndex((entry) => entry.id === item.id))
-                  }
-                  className="group text-left bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl hover:border-electric/30 transition-shadow duration-200"
-                >
-                  <div className="relative aspect-[4/3] overflow-hidden bg-slate-100">
-                    <Image
-                      src={item.imageUrl}
-                      alt={`${item.title} — ${item.location ?? 'lokasi kegiatan'} (${formatDateId(item.date, 'short')})`}
-                      fill
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                      className="object-cover object-center transition-transform duration-300 ease-out group-hover:scale-105"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-navy/85 via-navy/20 to-transparent opacity-90" />
-                    <span className="absolute top-3 left-3 text-[10px] font-extrabold uppercase tracking-wider bg-electric text-white px-2.5 py-1 rounded-md">
-                      {item.category}
-                    </span>
-                    <span className="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/15 backdrop-blur-sm text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-                      <ZoomIn className="w-4 h-4" />
-                    </span>
-                    <div className="absolute bottom-3 left-3 right-3 text-white">
-                      <p className="text-sm font-bold leading-snug line-clamp-2">{item.title}</p>
-                      <div className="mt-1.5 flex flex-wrap items-center gap-3 text-[11px] text-slate-200">
-                        <span className="inline-flex items-center gap-1">
-                          <CalendarDays className="w-3 h-3" />
-                          {formatDateId(item.date, 'short')}
-                        </span>
-                        {item.location ? (
-                          <span className="inline-flex items-center gap-1">
-                            <MapPin className="w-3 h-3" />
-                            {item.location}
-                          </span>
-                        ) : null}
-                      </div>
-                    </div>
-                  </div>
-                </motion.button>
-              ))}
-            </AnimatePresence>
-          </motion.div>
-        ) : (
-          <div className="rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-16 text-center">
-            <Camera className="mx-auto mb-4 h-10 w-10 text-slate-300" aria-hidden="true" />
-            <p className="text-base font-bold text-navy mb-2">Dokumentasi segera diunggah</p>
-            <p className="text-sm text-slate-500 max-w-md mx-auto">
-              Arsip foto untuk kategori{' '}
-              <span className="font-semibold text-navy">{activeFilter}</span> belum tersedia.
-              Sekretariat akan mengunggah dokumentasi asli setelah aset resmi diterima—tanpa
-              memakai foto dari kegiatan lain.
-            </p>
+        {/* Active Album Panel */}
+        <div
+          id="album-photo-panel"
+          role="tabpanel"
+          aria-labelledby={`album-tab-${activeAlbum.slug}`}
+          className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 lg:p-8 shadow-sm"
+        >
+          {/* Active Album Header */}
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-6 border-b border-slate-200 mb-6">
+            <div className="max-w-3xl">
+              <div className="flex flex-wrap items-center gap-2 mb-2.5">
+                <span className="text-[11px] font-extrabold uppercase tracking-wider bg-electric/10 text-electric px-2.5 py-1 rounded-md">
+                  {activeAlbum.category}
+                </span>
+                {activeAlbum.dateLabel ? (
+                  <span className="inline-flex items-center gap-1 text-xs font-medium text-slate-500">
+                    <CalendarDays className="w-3.5 h-3.5 text-electric" aria-hidden="true" />
+                    {activeAlbum.dateLabel}
+                  </span>
+                ) : null}
+                {activeAlbum.location ? (
+                  <span className="inline-flex items-center gap-1 text-xs font-medium text-slate-500">
+                    <MapPin className="w-3.5 h-3.5 text-teal" aria-hidden="true" />
+                    {activeAlbum.location}
+                  </span>
+                ) : null}
+              </div>
+
+              <h3 className="text-xl sm:text-2xl font-extrabold text-navy mb-2">
+                {activeAlbum.title}
+              </h3>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                {activeAlbum.description}
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2.5 shrink-0 self-start lg:self-end">
+              <div className="inline-flex items-center gap-2 px-3.5 py-2 min-h-[44px] rounded-xl bg-slate-100 text-navy text-xs sm:text-sm font-bold">
+                <Camera className="w-4 h-4 text-electric" aria-hidden="true" />
+                <span>
+                  Menampilkan {visiblePhotos.length} dari {activePhotos.length} foto
+                </span>
+              </div>
+
+              <button
+                type="button"
+                onClick={handleCopyAlbumLink}
+                className={cn(
+                  'inline-flex items-center gap-2 px-3.5 py-2 min-h-[44px] rounded-xl border text-xs sm:text-sm font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric focus-visible:ring-offset-2',
+                  copiedLink
+                    ? 'bg-teal/10 border-teal/40 text-teal'
+                    : 'bg-white border-slate-200 text-navy hover:border-electric/50 hover:text-electric'
+                )}
+                aria-live="polite"
+              >
+                {copiedLink ? (
+                  <>
+                    <Check className="w-4 h-4 shrink-0" aria-hidden="true" />
+                    <span>Tautan tersalin</span>
+                  </>
+                ) : (
+                  <>
+                    <Link2 className="w-4 h-4 shrink-0 text-electric" aria-hidden="true" />
+                    <span>Salin Tautan Album</span>
+                  </>
+                )}
+              </button>
+            </div>
           </div>
-        )}
+
+          {/* Sub-Group Tabs (PEVS 2026: Semua Hari, Day 1 - Day 4) */}
+          {activeAlbum.subGroups && activeAlbum.subGroups.length > 0 ? (
+            <div
+              className="flex items-center gap-2 overflow-x-auto py-1 px-1 mb-6 scrollbar-none"
+              role="tablist"
+              aria-label={`Filter hari untuk ${activeAlbum.title}`}
+            >
+              <button
+                id="subgroup-tab-all"
+                type="button"
+                role="tab"
+                aria-selected={activeSubGroupId === ALL_SUBGROUP}
+                aria-controls="album-photo-grid"
+                onClick={() => handleSelectSubGroup(ALL_SUBGROUP)}
+                className={cn(
+                  'whitespace-nowrap px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold min-h-[44px] inline-flex items-center gap-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric focus-visible:ring-offset-2',
+                  activeSubGroupId === ALL_SUBGROUP
+                    ? 'bg-navy text-white border border-navy shadow-sm'
+                    : 'bg-slate-50 text-slate-600 border border-slate-200 hover:text-navy hover:bg-slate-100'
+                )}
+              >
+                <span>Semua Hari</span>
+                <span
+                  className={cn(
+                    'text-[11px] px-2 py-0.5 rounded-full font-extrabold',
+                    activeSubGroupId === ALL_SUBGROUP
+                      ? 'bg-white/20 text-white'
+                      : 'bg-slate-200/80 text-slate-700'
+                  )}
+                >
+                  {activeAlbum.photos.length}
+                </span>
+              </button>
+
+              {activeAlbum.subGroups.map((group) => {
+                const isActive = activeSubGroupId === group.id;
+                return (
+                  <button
+                    key={group.id}
+                    id={`subgroup-tab-${group.id}`}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    aria-controls="album-photo-grid"
+                    onClick={() => handleSelectSubGroup(group.id)}
+                    className={cn(
+                      'whitespace-nowrap px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold min-h-[44px] inline-flex items-center gap-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric focus-visible:ring-offset-2',
+                      isActive
+                        ? 'bg-navy text-white border border-navy shadow-sm'
+                        : 'bg-slate-50 text-slate-600 border border-slate-200 hover:text-navy hover:bg-slate-100'
+                    )}
+                  >
+                    <span>{group.label}</span>
+                    <span
+                      className={cn(
+                        'text-[11px] px-2 py-0.5 rounded-full font-extrabold',
+                        isActive
+                          ? 'bg-white/20 text-white'
+                          : 'bg-slate-200/80 text-slate-700'
+                      )}
+                    >
+                      {group.count}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          ) : null}
+
+          {/* Photo Grid */}
+          {visiblePhotos.length > 0 ? (
+            <div
+              id="album-photo-grid"
+              role="region"
+              aria-label={
+                activeSubGroupLabel !== ALL_SUBGROUP
+                  ? `${activeAlbum.title} — ${activeSubGroupLabel}`
+                  : activeAlbum.title
+              }
+            >
+              <JustifiedPhotoGrid
+                photos={visiblePhotos}
+                albumTitle={activeAlbum.title}
+                showSubGroupBadge={activeSubGroupLabel === ALL_SUBGROUP}
+                onPhotoClick={setActivePhotoIndex}
+              />
+
+              {/* Pagination / Load More Footer */}
+              <div className="mt-8 pt-6 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <p className="text-xs sm:text-sm font-medium text-slate-600">
+                  Menampilkan{' '}
+                  <strong className="font-bold text-navy">{visiblePhotos.length}</strong> dari{' '}
+                  <strong className="font-bold text-navy">{activePhotos.length}</strong> foto
+                  {activeSubGroupLabel !== ALL_SUBGROUP ? ` (${activeSubGroupLabel})` : ''}
+                </p>
+
+                {remainingCount > 0 ? (
+                  <button
+                    type="button"
+                    onClick={handleLoadMore}
+                    className="inline-flex items-center justify-center gap-2 px-6 py-3 min-h-[44px] rounded-xl bg-navy text-white text-sm font-bold hover:bg-electric transition-colors shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric focus-visible:ring-offset-2 w-full sm:w-auto"
+                  >
+                    <Plus className="w-4 h-4" aria-hidden="true" />
+                    <span>Muat {nextBatchCount} Foto Berikutnya</span>
+                  </button>
+                ) : (
+                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-teal bg-teal/10 px-3 py-1.5 rounded-full">
+                    <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
+                    Seluruh foto telah ditampilkan
+                  </span>
+                )}
+              </div>
+            </div>
+          ) : (
+            <div className="rounded-2xl border border-dashed border-slate-300 bg-slate-50 px-6 py-16 text-center">
+              <Camera className="mx-auto mb-4 h-10 w-10 text-slate-300" aria-hidden="true" />
+              <p className="text-base font-bold text-navy mb-2">Belum ada foto di kelompok ini</p>
+              <p className="text-sm text-slate-500 max-w-md mx-auto">
+                Pilih album atau sub-kelompok hari lainnya untuk melihat dokumentasi kegiatan.
+              </p>
+            </div>
+          )}
+        </div>
       </div>
 
       <GalleryLightboxModal
-        items={items}
-        activeIndex={activeIndex}
-        onClose={() => setActiveIndex(null)}
-        onNavigate={setActiveIndex}
+        photos={activePhotos}
+        activeIndex={activePhotoIndex}
+        albumTitle={activeAlbum.title}
+        category={activeAlbum.category}
+        location={activeAlbum.location}
+        dateLabel={activeAlbum.dateLabel}
+        onClose={() => setActivePhotoIndex(null)}
+        onNavigate={setActivePhotoIndex}
       />
     </section>
   );

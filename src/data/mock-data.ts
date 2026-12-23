@@ -3,7 +3,6 @@ import type {
   NewsPost,
   SocialMediaPost,
   OrgMember,
-  GalleryItem,
   FaqItem,
   ContactInfo,
 } from '@/types';
@@ -1175,51 +1174,6 @@ export const orgMembers: OrgMember[] = [
     order: 65,
     description:
       'Mendukung pelaksanaan program kerja dan koordinasi teknis pada Bidang VIII: Komunikasi Publik.',
-  },
-];
-
-// Hanya item dengan foto dokumentasi asli kategori tersebut.
-// Kategori non-PEVS sengaja kosong sampai client menyediakan aset di public/assets/gallery/.
-export const galleryItems: GalleryItem[] = [
-  {
-    id: 'gi-1',
-    title: 'PEVS 2026 Grand Opening',
-    category: 'PEVS (Pameran)',
-    imageUrl: '/assets/news/pevs-2026-game-changer.jpg',
-    date: '2026-10-29',
-    location: 'JIExpo Kemayoran, Jakarta',
-    description:
-      'Pembukaan resmi PERIKLINDO Electric Vehicle Show bersama Dyandra Promosindo di JIExpo Kemayoran. Ketua Umum Jenderal (Purn.) Dr. Moeldoko menegaskan kendaraan listrik sebagai game changer ekonomi nasional.',
-  },
-  {
-    id: 'gi-2',
-    title: 'Pidato Pembukaan Ketua Umum',
-    category: 'PEVS (Pameran)',
-    imageUrl: '/assets/news/pevs-2026-pidato-moeldoko.jpg',
-    date: '2026-10-29',
-    location: 'JIExpo Kemayoran, Jakarta',
-    description:
-      'Pidato pembukaan PEVS 2026 menyoroti efisiensi biaya rumah tangga, pengurangan subsidi BBM, kesiapan SPKLU, serta tantangan eVTOL dan SDM elektrifikasi.',
-  },
-  {
-    id: 'gi-3',
-    title: 'Booth MAB & Command Center',
-    category: 'PEVS (Pameran)',
-    imageUrl: '/assets/news/pevs-2026-mab-moeldoko.jpg',
-    date: '2026-10-29',
-    location: 'JIExpo Kemayoran, Jakarta',
-    description:
-      'PT Mobil Anak Bangsa (MAB) menampilkan solusi mobilitas bersih untuk angkutan ringan, perkebunan, dan tambang, lengkap dengan sistem Command Center.',
-  },
-  {
-    id: 'gi-4',
-    title: 'Wawancara Industri di Arena PEVS',
-    category: 'PEVS (Pameran)',
-    imageUrl: '/assets/news/pevs-2026-wawancara-moeldoko.jpg',
-    date: '2026-10-29',
-    location: 'JIExpo Kemayoran, Jakarta',
-    description:
-      'Dokumentasi wawancara Ketua Umum PERIKLINDO membahas prospek EV Indonesia, kualitas baterai, dan target TKDN di arena pameran.',
   },
 ];
 

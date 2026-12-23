@@ -19,6 +19,7 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   images: {
+    qualities: [70, 75, 85],
     remotePatterns: [
       // Temporary R2.dev public host (C03). Replace/add custom media domain when confirmed.
       {

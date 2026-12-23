@@ -3,12 +3,20 @@
 import Link from 'next/link';
 import { motion, useReducedMotion } from 'motion/react';
 import { Camera, MapPin, CalendarDays, Images } from 'lucide-react';
-import { galleryItems } from '@/data/mock-data';
+import type { GalleryAlbum } from '@/types';
 
-export default function GalleryHero() {
+interface GalleryHeroProps {
+  albums: GalleryAlbum[];
+}
+
+export default function GalleryHero({ albums }: GalleryHeroProps) {
   const shouldReduceMotion = useReducedMotion();
-  const total = galleryItems.length;
-  const categories = new Set(galleryItems.map((item) => item.category)).size;
+  const totalPhotos = albums.reduce((sum, album) => sum + album.photos.length, 0);
+  const totalAlbums = albums.length;
+  const primaryLocation =
+    albums.find((album) => Boolean(album.location))?.location ?? 'JIExpo Kemayoran, Jakarta';
+  const primaryYear =
+    albums.find((album) => album.dateLabel === '2026')?.dateLabel ?? '2026';
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -27,7 +35,7 @@ export default function GalleryHero() {
       y: 0,
       transition: shouldReduceMotion
         ? { duration: 0.1 }
-        : { duration: 0.5, ease: [0.16, 1, 0.3, 1] as const },
+        : { duration: 0.45, ease: [0.16, 1, 0.3, 1] as const },
     },
   };
 
@@ -76,8 +84,8 @@ export default function GalleryHero() {
 
           <motion.div variants={itemVariants} className="mb-5">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-electric/15 text-blue-300 border border-electric/35">
-              <Camera className="w-3.5 h-3.5 text-teal" />
-              <span>Arsip Visual Resmi • DOC-GAL/2026</span>
+              <Camera className="w-3.5 h-3.5 text-teal" aria-hidden="true" />
+              <span>Arsip Visual Resmi • DOC-GAL/{primaryYear}</span>
             </div>
           </motion.div>
 
@@ -92,45 +100,52 @@ export default function GalleryHero() {
             variants={itemVariants}
             className="text-base sm:text-lg text-slate-300 leading-relaxed mb-10 max-w-3xl"
           >
-            Arsip visual resmi PERIKLINDO. Saat ini dokumentasi PEVS di JIExpo
-            Kemayoran telah tersedia; kategori lain akan diunggah setelah aset
-            foto asli diterima—tanpa memakai ulang foto dari kegiatan berbeda.
+            Arsip dokumentasi foto resmi Perkumpulan Industri Kendaraan Listrik Indonesia
+            yang mencakup <strong className="font-semibold text-white">Audiensi Menteri Perindustrian Bersama 3 Asosiasi</strong>,{' '}
+            <strong className="font-semibold text-white">Pelantikan Pengurus 2026–2031</strong>,
+            serta rangkaian pameran <strong className="font-semibold text-white">PEVS 2026</strong>.
           </motion.p>
         </motion.div>
 
         <motion.div
           initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.28, ease: [0.16, 1, 0.3, 1] }}
+          transition={
+            shouldReduceMotion
+              ? { duration: 0.1 }
+              : { duration: 0.45, delay: 0.2, ease: [0.16, 1, 0.3, 1] }
+          }
           className="grid grid-cols-2 md:grid-cols-4 gap-4 pt-8 border-t border-slate-800"
         >
           <div className="bg-navy-light/70 border border-slate-800 rounded-xl p-4">
             <Images className="w-4 h-4 text-electric mb-2" aria-hidden="true" />
             <p className="font-[family-name:var(--font-heading)] text-2xl font-extrabold text-white">
-              {total}
+              {totalPhotos.toLocaleString('id-ID')}
             </p>
-            <p className="text-xs text-slate-400 font-medium">Dokumentasi terkurasi</p>
+            <p className="text-xs text-slate-400 font-medium">Total dokumentasi foto</p>
           </div>
           <div className="bg-navy-light/70 border border-slate-800 rounded-xl p-4">
             <Camera className="w-4 h-4 text-teal mb-2" aria-hidden="true" />
             <p className="font-[family-name:var(--font-heading)] text-2xl font-extrabold text-teal">
-              {categories}
+              {totalAlbums}
             </p>
-            <p className="text-xs text-slate-400 font-medium">Kategori kegiatan</p>
+            <p className="text-xs text-slate-400 font-medium">Album kegiatan resmi</p>
           </div>
           <div className="bg-navy-light/70 border border-slate-800 rounded-xl p-4">
             <MapPin className="w-4 h-4 text-blue-300 mb-2" aria-hidden="true" />
-            <p className="font-[family-name:var(--font-heading)] text-lg font-extrabold text-white">
-              JIExpo
+            <p className="font-[family-name:var(--font-heading)] text-base sm:text-lg font-extrabold text-white leading-snug">
+              JIExpo Kemayoran
             </p>
-            <p className="text-xs text-slate-400 font-medium">Panggung utama PEVS</p>
+            <p className="text-xs text-slate-400 font-medium" title={primaryLocation}>
+              Lokasi utama PEVS {primaryYear}
+            </p>
           </div>
           <div className="bg-navy-light/70 border border-slate-800 rounded-xl p-4">
             <CalendarDays className="w-4 h-4 text-amber-300 mb-2" aria-hidden="true" />
             <p className="font-[family-name:var(--font-heading)] text-lg font-extrabold text-white">
-              2026
+              {primaryYear}
             </p>
-            <p className="text-xs text-slate-400 font-medium">Arsip tahun berjalan</p>
+            <p className="text-xs text-slate-400 font-medium">Periode arsip terkonfirmasi</p>
           </div>
         </motion.div>
       </div>

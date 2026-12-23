@@ -2,18 +2,16 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { motion } from 'motion/react';
 import {
   Sparkles,
   Calendar,
   MapPin,
-  CheckCircle2,
-  ExternalLink,
   ShieldCheck,
   Zap,
   Users,
   Coins,
   ArrowRight,
+  Images,
 } from 'lucide-react';
 import ScrollReveal from '@/components/shared/ScrollReveal';
 
@@ -162,13 +160,20 @@ export default function PevsSpotlight() {
                 </div>
               ))}
 
-              <div className="pt-2">
+              <div className="pt-2 flex flex-wrap items-center gap-3">
                 <Link
                   href="/berita?kategori=Kegiatan"
-                  className="group inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-navy text-white text-xs sm:text-sm font-bold hover:bg-navy-light active:scale-[0.98] transition-all min-h-[44px] shadow-sm shadow-navy/20"
+                  className="group inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-navy text-white text-xs sm:text-sm font-bold hover:bg-navy-light active:scale-[0.98] transition-all min-h-[44px] shadow-sm shadow-navy/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric focus-visible:ring-offset-2"
                 >
                   <span>Lihat Dokumentasi & Liputan PEVS</span>
-                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                </Link>
+                <Link
+                  href="/galeri?album=pevs-2026"
+                  className="group inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-white text-navy border border-slate-300 text-xs sm:text-sm font-bold hover:border-electric hover:text-electric active:scale-[0.98] transition-all min-h-[44px] shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric focus-visible:ring-offset-2"
+                >
+                  <Images className="w-4 h-4 text-electric" aria-hidden="true" />
+                  <span>Lihat 305 Foto PEVS 2026 di Galeri</span>
                 </Link>
               </div>
             </div>
