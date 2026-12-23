@@ -44,7 +44,7 @@ export default function NewsForm({ mode, initial }: NewsFormProps) {
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const previewSrc = localPreview || thumbnailUrl;
-  const showPreview = Boolean(previewSrc) && !previewBroken;
+  const showPreview = Boolean(previewSrc);
   const uploadSlugHint = slugifyTitle(title) || 'artikel';
 
   useEffect(() => {
@@ -120,7 +120,7 @@ export default function NewsForm({ mode, initial }: NewsFormProps) {
         }
 
         setThumbnailUrl(data.url);
-        clearLocalPreview();
+        setPreviewBroken(false);
         setUploadMessage('Foto berhasil diunggah.');
       } catch {
         setUploadError('Tidak dapat mengunggah foto. Coba lagi.');
@@ -177,6 +177,7 @@ export default function NewsForm({ mode, initial }: NewsFormProps) {
           <AdminMediaPicker
             previewSrc={previewSrc}
             showPreview={showPreview}
+            previewBroken={previewBroken}
             previewAlt="Pratinjau foto berita"
             variant="photo"
             uploading={uploading}

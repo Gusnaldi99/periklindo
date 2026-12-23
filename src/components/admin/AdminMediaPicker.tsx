@@ -6,6 +6,7 @@ import { cn } from '@/lib/utils';
 type AdminMediaPickerProps = {
   previewSrc: string;
   showPreview: boolean;
+  previewBroken?: boolean;
   previewAlt: string;
   variant: 'photo' | 'logo';
   uploading: boolean;
@@ -26,6 +27,7 @@ const iconButtonClass =
 export default function AdminMediaPicker({
   previewSrc,
   showPreview,
+  previewBroken = false,
   previewAlt,
   variant,
   uploading,
@@ -72,16 +74,25 @@ export default function AdminMediaPicker({
             frameClass
           )}
         >
-          {/* eslint-disable-next-line @next/next/no-img-element -- preview lokal + URL unggahan */}
-          <img
-            src={previewSrc}
-            alt={previewAlt}
-            className={cn(
-              'size-full',
-              variant === 'photo' ? 'object-cover' : 'object-contain p-3'
-            )}
-            onError={onPreviewError}
-          />
+          {previewBroken ? (
+            <div className="flex size-full flex-col items-center justify-center gap-1.5 bg-slate-50 px-4 text-center text-slate-500">
+              <ImagePlus className="size-6" aria-hidden />
+              <span className="text-xs font-medium">
+                Pratinjau tidak dapat dimuat
+              </span>
+            </div>
+          ) : (
+            /* eslint-disable-next-line @next/next/no-img-element -- preview lokal + URL unggahan */
+            <img
+              src={previewSrc}
+              alt={previewAlt}
+              className={cn(
+                'size-full',
+                variant === 'photo' ? 'object-cover' : 'object-contain p-3'
+              )}
+              onError={onPreviewError}
+            />
+          )}
 
           {uploading ? (
             <div className="absolute inset-0 flex items-center justify-center bg-navy/45">

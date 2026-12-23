@@ -45,7 +45,7 @@ export default function MemberForm({ mode, initial }: MemberFormProps) {
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const previewSrc = localPreview || logoUrl;
-  const showPreview = Boolean(previewSrc) && !previewBroken;
+  const showPreview = Boolean(previewSrc);
   const uploadSlugHint = slugifyTitle(name) || 'anggota';
 
   useEffect(() => {
@@ -121,7 +121,7 @@ export default function MemberForm({ mode, initial }: MemberFormProps) {
         }
 
         setLogoUrl(data.url);
-        clearLocalPreview();
+        setPreviewBroken(false);
         setUploadMessage('Logo berhasil diunggah.');
       } catch {
         setUploadError('Tidak dapat mengunggah logo. Coba lagi.');
@@ -163,6 +163,7 @@ export default function MemberForm({ mode, initial }: MemberFormProps) {
           <AdminMediaPicker
             previewSrc={previewSrc}
             showPreview={showPreview}
+            previewBroken={previewBroken}
             previewAlt="Pratinjau logo anggota"
             variant="logo"
             uploading={uploading}
