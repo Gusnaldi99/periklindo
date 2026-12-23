@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useState, useTransition } from 'react';
@@ -8,6 +9,7 @@ import {
   deleteNewsAction,
   togglePublishAction,
 } from '@/app/admin/berita/actions';
+import { canOptimizeWithNextImage } from '@/lib/media-url';
 import { isNewsPublished } from '@/lib/news';
 import type { NewsPost } from '@/types';
 
@@ -30,16 +32,27 @@ function AdminThumb({
       className="relative size-12 shrink-0 overflow-hidden rounded-md bg-slate-200 sm:size-14"
       aria-hidden={!showImage}
     >
-      {showImage ? (
-        // eslint-disable-next-line @next/next/no-img-element -- admin: URL R2 / tempel bebas; fallback onError
-        <img
-          src={src}
-          alt={title}
-          width={56}
-          height={56}
-          className="size-full object-cover"
-          onError={() => setBroken(true)}
-        />
+      {showImage && src ? (
+        canOptimizeWithNextImage(src) ? (
+          <Image
+            src={src}
+            alt={title}
+            width={56}
+            height={56}
+            className="size-full object-cover"
+            onError={() => setBroken(true)}
+          />
+        ) : (
+          // eslint-disable-next-line @next/next/no-img-element -- admin: URL tempel bebas; fallback onError
+          <img
+            src={src}
+            alt={title}
+            width={56}
+            height={56}
+            className="size-full object-cover"
+            onError={() => setBroken(true)}
+          />
+        )
       ) : (
         <span className="flex size-full items-center justify-center text-slate-400">
           <ImageIcon className="size-5" aria-hidden />
