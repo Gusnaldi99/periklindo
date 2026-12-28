@@ -46,12 +46,12 @@ export default function LegalAndContactSection() {
       code: 'REG-03',
       icon: Scale,
       iconBg: 'bg-amber-50 text-amber-600 border-amber-200',
-      title: skKemenkumham.label,
+      title: skKemenkumham.number ? skKemenkumham.label : 'SK Kemenkumham RI',
       subtitle: 'Pengesahan Badan Hukum Resmi',
       desc: berbadanHukum,
       detail: skKemenkumham.number
         ? `Nomor: ${skKemenkumham.number}${skKemenkumham.date ? ` · ${skKemenkumham.date}` : ''}`
-        : skKemenkumham.status,
+        : null,
     },
     {
       code: 'REG-04',
@@ -59,10 +59,10 @@ export default function LegalAndContactSection() {
       iconBg: 'bg-emerald-50 text-emerald-600 border-emerald-200',
       title: aktaNotaris.label,
       subtitle: 'Anggaran Dasar & Rumah Tangga',
-      desc: 'AD/ART dibuat di hadapan notaris sebagai dasar tata kelola perkumpulan. Nomor akta dan nama notaris dipublikasikan setelah dokumen resmi tersedia dari sekretariat.',
+      desc: 'AD/ART dibuat di hadapan notaris sebagai dasar tata kelola dan penyelenggaraan perkumpulan.',
       detail: aktaNotaris.number
         ? `Nomor: ${aktaNotaris.number}${aktaNotaris.notaryName ? ` · ${aktaNotaris.notaryName}` : ''}${aktaNotaris.date ? ` · ${aktaNotaris.date}` : ''}`
-        : aktaNotaris.status,
+        : null,
     },
     {
       code: 'REG-05',
@@ -70,7 +70,7 @@ export default function LegalAndContactSection() {
       iconBg: 'bg-slate-100 text-slate-600 border-slate-200',
       title: 'Mitra Kerja Lintas Kementerian',
       subtitle: 'Audiensi & Perumusan Kebijakan',
-      desc: 'PERIKLINDO berkoordinasi dengan Kementerian Perindustrian, Kementerian Perhubungan, dan Kementerian ESDM dalam harmonisasi regulasi EV — tanpa mengklaim endorsement visual logo kementerian.',
+      desc: 'PERIKLINDO berkoordinasi dengan Kementerian Perindustrian, Kementerian Perhubungan, dan Kementerian ESDM dalam harmonisasi regulasi kendaraan listrik nasional.',
       detail: null as string | null,
     },
   ];
@@ -148,14 +148,7 @@ export default function LegalAndContactSection() {
                       <p className="text-[11px] font-semibold text-slate-500 mb-1">{doc.subtitle}</p>
                       <p className="text-xs text-slate-600 leading-relaxed">{doc.desc}</p>
                       {doc.detail && (
-                        <p
-                          className={cn(
-                            'mt-1.5 text-[11px] font-semibold inline-flex items-center gap-1.5',
-                            doc.detail === 'Belum dipublikasikan'
-                              ? 'text-amber-700'
-                              : 'text-emerald-700'
-                          )}
-                        >
+                        <p className="mt-1.5 text-[11px] font-semibold inline-flex items-center gap-1.5 text-emerald-700">
                           <Info className="w-3 h-3 shrink-0" aria-hidden="true" />
                           {doc.detail}
                         </p>
@@ -164,16 +157,6 @@ export default function LegalAndContactSection() {
                   </motion.div>
                 );
               })}
-            </div>
-
-            {/* Status publikasi nomor resmi */}
-            <div className="mt-5 pt-4 border-t border-slate-100 flex items-start gap-2 text-xs text-slate-500">
-              <Info className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
-              <span className="font-medium leading-relaxed">
-                PERIKLINDO berbadan hukum berdasarkan SK Kemenkumham RI sejak pendirian
-                2021. Nomor SK dan akta notaris akan dipublikasikan setelah dokumen resmi
-                diterima sekretariat — tidak diisi dengan data fiktif.
-              </span>
             </div>
           </motion.div>
 

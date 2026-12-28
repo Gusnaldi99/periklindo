@@ -56,11 +56,6 @@ export default function StrategicPartnersSection() {
             title="Mitra Kementerian & Lembaga"
             subtitle="PERIKLINDO bersinergi dengan kementerian dan lembaga mitra untuk mengawal kebijakan KBLBB, infrastruktur, serta riset industri kendaraan listrik nasional."
           />
-          <p className="mt-3 text-xs text-slate-500 leading-relaxed max-w-2xl">
-            Nama lembaga memakai nomenklatur terkini. Logo resmi mitra belum dipasang
-            sampai aset dan izin penggunaan diterima — daftar ini tidak mengklaim
-            endorsement visual.
-          </p>
         </motion.div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">

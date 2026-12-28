@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import OrgHero from '@/components/organization/OrgHero';
 import OrgChartInteractive from '@/components/organization/OrgChartInteractive';
-import OrgOfficialDiagramModal from '@/components/organization/OrgOfficialDiagramModal';
 import OrgDutiesAccordion from '@/components/organization/OrgDutiesAccordion';
 import OrgCta from '@/components/organization/OrgCta';
 
@@ -38,7 +37,6 @@ export default function StrukturOrganisasiPage() {
     <>
       <OrgHero />
       <OrgChartInteractive />
-      <OrgOfficialDiagramModal />
       <OrgDutiesAccordion />
       <OrgCta />
     </>

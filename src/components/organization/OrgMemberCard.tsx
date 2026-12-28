@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
-import { ShieldCheck, Sparkles, X, BadgeCheck, UserRound } from 'lucide-react';
+import { ShieldCheck, Sparkles, X, BadgeCheck } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import type { OrgMember } from '@/types';
 
@@ -11,20 +11,6 @@ interface OrgMemberCardProps {
   member: OrgMember;
   featured?: boolean;
   compact?: boolean;
-}
-
-function getInitials(fullName: string): string {
-  const cleaned = fullName
-    .replace(
-      /\b(Jenderal|TNI|Purn\.|Dr\.|Ir\.?|Prof\.|Asst\.|Capt\.|H\.C\.|H\.|R\.B\.)\s*/gi,
-      ''
-    )
-    .split(',')[0]
-    .trim();
-  const parts = cleaned.split(/\s+/).filter(Boolean);
-  if (parts.length === 0) return 'PR';
-  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
-  return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
 }
 
 export default function OrgMemberCard({
@@ -74,47 +60,7 @@ export default function OrgMemberCard({
     }
   };
 
-  const initials = getInitials(member.fullName);
-
-  const renderPlaceholderPortrait = (size: 'compact' | 'normal' | 'modal') => {
-    if (size === 'compact') {
-      return (
-        <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-slate-100 to-blue-50 border border-slate-200 flex items-center justify-center shrink-0 text-navy font-extrabold text-xs tracking-wide">
-          {initials}
-        </div>
-      );
-    }
-
-    return (
-      <div className="flex flex-col items-center justify-center gap-2.5 text-center select-none">
-        <div
-          className={cn(
-            'rounded-2xl bg-gradient-to-br from-[#06152F] to-[#0D2754] border border-white/15 shadow-md flex items-center justify-center relative',
-            size === 'modal' ? 'w-28 h-28' : 'w-24 h-24'
-          )}
-        >
-          <UserRound
-            className={cn(
-              'text-white/15 absolute',
-              size === 'modal' ? 'w-16 h-16' : 'w-14 h-14'
-            )}
-            aria-hidden="true"
-          />
-          <span
-            className={cn(
-              'relative z-10 font-[family-name:var(--font-heading)] font-extrabold tracking-wider text-white',
-              size === 'modal' ? 'text-3xl' : 'text-2xl'
-            )}
-          >
-            {initials}
-          </span>
-        </div>
-        <span className="text-[11px] font-medium text-slate-400">
-          Foto resmi belum tersedia
-        </span>
-      </div>
-    );
-  };
+  const hasPhoto = Boolean(member.photoUrl);
 
   return (
     <>
@@ -125,7 +71,7 @@ export default function OrgMemberCard({
           className="group w-full h-full text-left bg-white border border-slate-200 rounded-xl p-4 hover:border-[#087BEB]/50 hover:shadow-md hover:shadow-[#087BEB]/10 transition-all duration-200 flex items-start gap-3.5 cursor-pointer"
           aria-label={`Lihat profil ${member.fullName}`}
         >
-          {member.photoUrl ? (
+          {hasPhoto && member.photoUrl && (
             <div className="w-11 h-11 rounded-xl bg-slate-100 border border-slate-200 overflow-hidden flex items-center justify-center shrink-0 p-1">
               <Image
                 src={member.photoUrl}
@@ -135,8 +81,6 @@ export default function OrgMemberCard({
                 className="w-full h-full object-contain"
               />
             </div>
-          ) : (
-            renderPlaceholderPortrait('compact')
           )}
 
           <div className="min-w-0 flex-1">
@@ -167,36 +111,26 @@ export default function OrgMemberCard({
           )}
           aria-label={`Lihat profil ${member.fullName}`}
         >
-          <div>
+          <div className="w-full">
             <div
               className={cn(
-                'relative w-full overflow-hidden flex items-center justify-center p-4 select-none',
+                'h-1 w-full transition-colors duration-300',
                 featured
-                  ? 'bg-gradient-to-b from-slate-100 via-blue-50/40 to-slate-200/90 h-64 sm:h-72'
-                  : 'bg-gradient-to-b from-slate-50 to-slate-100/90 h-52 sm:h-56'
+                  ? 'bg-gradient-to-r from-[#087BEB] via-emerald-400 to-indigo-600'
+                  : 'bg-gradient-to-r from-transparent via-slate-300 to-transparent group-hover:via-[#087BEB]'
               )}
-            >
-              <div
-                className="absolute inset-0 opacity-[0.05] pointer-events-none"
-                style={{
-                  backgroundImage:
-                    'radial-gradient(circle at 1px 1px, #0A192F 1px, transparent 0)',
-                  backgroundSize: '16px 16px',
-                }}
-                aria-hidden="true"
-              />
+            />
 
+            {hasPhoto && member.photoUrl && (
               <div
                 className={cn(
-                  'absolute top-0 inset-x-0 h-1 transition-colors duration-300',
+                  'relative w-full overflow-hidden flex items-center justify-center p-4 select-none',
                   featured
-                    ? 'bg-gradient-to-r from-[#087BEB] via-emerald-400 to-indigo-600'
-                    : 'bg-gradient-to-r from-transparent via-slate-300 to-transparent group-hover:via-[#087BEB]'
+                    ? 'bg-gradient-to-b from-slate-100 via-blue-50/40 to-slate-200/90 h-64 sm:h-72'
+                    : 'bg-gradient-to-b from-slate-50 to-slate-100/90 h-52 sm:h-56'
                 )}
-              />
-
-              <div className="relative z-10 w-full h-full flex items-center justify-center">
-                {member.photoUrl ? (
+              >
+                <div className="relative z-10 w-full h-full flex items-center justify-center">
                   <Image
                     src={member.photoUrl}
                     alt={member.fullName}
@@ -208,26 +142,23 @@ export default function OrgMemberCard({
                     )}
                     priority={featured}
                   />
-                ) : (
-                  renderPlaceholderPortrait('normal')
-                )}
+                </div>
               </div>
+            )}
 
-              <div className="absolute top-3 left-3 z-20 flex items-center gap-1.5">
-                <span className="text-[11px] font-bold uppercase tracking-wider bg-white/95 backdrop-blur-sm text-navy px-2.5 py-1 rounded-md border border-slate-200 shadow-xs flex items-center gap-1">
-                  {featured && <Sparkles className="w-3 h-3 text-amber-500 fill-amber-500" />}
+            <div className="p-5 sm:p-6">
+              <div className="flex items-center justify-between gap-2 mb-4">
+                <span className="text-[11px] font-bold uppercase tracking-wider bg-slate-50 text-navy px-2.5 py-1 rounded-md border border-slate-200 inline-flex items-center gap-1">
+                  {featured && (
+                    <Sparkles className="w-3 h-3 text-amber-500 fill-amber-500" />
+                  )}
                   {member.divisionCode ? `Bidang ${member.divisionCode}` : member.level}
                 </span>
-              </div>
-
-              <div className="absolute top-3 right-3 z-20">
-                <span className="text-xs font-black tracking-tight text-slate-400/80 bg-white/80 px-2 py-0.5 rounded-md border border-slate-200/60">
+                <span className="text-xs font-black tracking-tight text-slate-400/90 bg-slate-50 px-2 py-0.5 rounded-md border border-slate-200/70 shrink-0">
                   #{String(member.order).padStart(2, '0')}
                 </span>
               </div>
-            </div>
 
-            <div className="p-5 sm:p-6">
               <div className="mb-3">
                 <span
                   className={cn(
@@ -241,7 +172,7 @@ export default function OrgMemberCard({
 
               <h3
                 className={cn(
-                  'font-bold text-navy group-hover:text-[#087BEB] transition-colors duration-150 leading-snug mb-3 break-words',
+                  'font-bold text-navy group-hover:text-[#087BEB] transition-colors duration-150 leading-snug mb-2.5 break-words',
                   featured ? 'text-xl sm:text-2xl' : 'text-base sm:text-lg'
                 )}
               >
@@ -292,7 +223,10 @@ export default function OrgMemberCard({
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 16, scale: 0.98 }}
               transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-              className="relative z-10 w-full sm:max-w-2xl max-h-[92vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl bg-white border border-slate-200 shadow-2xl"
+              className={cn(
+                'relative z-10 w-full max-h-[92vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl bg-white border border-slate-200 shadow-2xl',
+                hasPhoto ? 'sm:max-w-2xl' : 'sm:max-w-lg'
+              )}
             >
               <div className="sticky top-0 z-20 flex items-center justify-between gap-3 px-5 py-4 bg-white/95 backdrop-blur-md border-b border-slate-100">
                 <div className="flex items-center gap-2 text-xs font-bold text-emerald-700">
@@ -309,9 +243,9 @@ export default function OrgMemberCard({
                 </button>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-5 gap-0">
-                <div className="sm:col-span-2 bg-gradient-to-b from-slate-50 to-slate-100 flex items-center justify-center p-6 min-h-[220px]">
-                  {member.photoUrl ? (
+              <div className={cn(hasPhoto && 'grid grid-cols-1 sm:grid-cols-5 gap-0')}>
+                {hasPhoto && member.photoUrl && (
+                  <div className="sm:col-span-2 bg-gradient-to-b from-slate-50 to-slate-100 flex items-center justify-center p-6 min-h-[220px]">
                     <Image
                       src={member.photoUrl}
                       alt={member.fullName}
@@ -319,12 +253,10 @@ export default function OrgMemberCard({
                       height={320}
                       className="max-h-72 w-auto object-contain drop-shadow-lg"
                     />
-                  ) : (
-                    renderPlaceholderPortrait('modal')
-                  )}
-                </div>
+                  </div>
+                )}
 
-                <div className="sm:col-span-3 p-6 sm:p-8">
+                <div className={cn('p-6 sm:p-8', hasPhoto && 'sm:col-span-3')}>
                   <span
                     className={cn(
                       'inline-flex text-[11px] font-extrabold tracking-wide px-3 py-1.5 rounded-lg mb-3 leading-snug',

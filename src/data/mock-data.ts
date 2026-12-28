@@ -471,7 +471,6 @@ export const orgMembers: OrgMember[] = [
     position: 'Ketua Umum',
     level: 'Pimpinan Inti',
     category: 'ketua-umum',
-    photoUrl: '/assets/org/moeldoko.png',
     order: 6,
     description:
       'Memimpin arah strategis, koordinasi seluruh jajaran kepengurusan, serta representasi resmi PERIKLINDO di tingkat nasional dan internasional.',
@@ -598,7 +597,6 @@ export const orgMembers: OrgMember[] = [
     position: 'Wakil Ketua Umum',
     level: 'Wakil Ketua Umum',
     category: 'wakil-ketua-umum',
-    photoUrl: '/assets/org/kelik-irwantono.png',
     order: 18,
     description:
       'Mendampingi Ketua Umum dalam memperkuat koordinasi kelembagaan dan pelaksanaan agenda prioritas perkumpulan.',
@@ -641,7 +639,6 @@ export const orgMembers: OrgMember[] = [
     position: 'Sekretaris Jenderal',
     level: 'Kesekjenan & Bendahara',
     category: 'kesekjenan',
-    photoUrl: '/assets/org/tenggono.png',
     order: 22,
     description:
       'Memimpin pengelolaan operasional kesekjenan, koordinasi eksekutif antar bidang, serta tata kelola administrasi perkumpulan.',
@@ -652,7 +649,6 @@ export const orgMembers: OrgMember[] = [
     position: 'Wasekjen I',
     level: 'Kesekjenan & Bendahara',
     category: 'kesekjenan',
-    photoUrl: '/assets/org/eddy-soepadmo.png',
     order: 23,
     description:
       'Membantu Sekretaris Jenderal dalam koordinasi operasional harian, administrasi kelembagaan, dan sinkronisasi program kerja.',
@@ -673,7 +669,6 @@ export const orgMembers: OrgMember[] = [
     position: 'Bendahara Umum',
     level: 'Kesekjenan & Bendahara',
     category: 'bendahara',
-    photoUrl: '/assets/org/cing-hok.png',
     order: 25,
     description:
       'Bertanggung jawab atas pengelolaan keuangan, perencanaan anggaran, serta akuntabilitas dan kepatuhan fiskal perkumpulan.',
@@ -844,7 +839,6 @@ export const orgMembers: OrgMember[] = [
     category: 'ketua-bidang',
     divisionCode: 'III',
     divisionName: 'Pengembangan Ekosistem EV',
-    photoUrl: '/assets/org/winarto.png',
     order: 39,
     description:
       'Memimpin inisiatif pengembangan ekosistem kendaraan listrik dan sinergi infrastruktur pendukung pada Bidang III PERIKLINDO.',
@@ -943,7 +937,6 @@ export const orgMembers: OrgMember[] = [
     category: 'ketua-bidang',
     divisionCode: 'IV',
     divisionName: 'Teknologi, Penelitian & Pengembangan EV',
-    photoUrl: '/assets/org/prabowo-kartoleksono.png',
     order: 47,
     description:
       'Memimpin kajian teknologi, riset, serta pengembangan inovasi kendaraan listrik pada Bidang IV PERIKLINDO.',
@@ -1020,7 +1013,6 @@ export const orgMembers: OrgMember[] = [
     category: 'ketua-bidang',
     divisionCode: 'VI',
     divisionName: 'Hukum, Standarisasi, Sertifikasi & Regulasi',
-    photoUrl: '/assets/org/puryanto.png',
     order: 53,
     description:
       'Memimpin kajian hukum, standarisasi, sertifikasi, dan advokasi regulasi kendaraan listrik pada Bidang VI PERIKLINDO.',
@@ -1095,7 +1087,6 @@ export const orgMembers: OrgMember[] = [
     category: 'ketua-bidang',
     divisionCode: 'VII',
     divisionName: 'Data Statistik',
-    photoUrl: '/assets/org/adrianto-gani.png',
     order: 59,
     description:
       'Memimpin pengelolaan data dan statistik industri kendaraan listrik nasional pada Bidang VII PERIKLINDO.',
@@ -1134,7 +1125,6 @@ export const orgMembers: OrgMember[] = [
     category: 'ketua-bidang',
     divisionCode: 'VIII',
     divisionName: 'Komunikasi Publik',
-    photoUrl: '/assets/org/hendra-noer-saleh.png',
     order: 62,
     description:
       'Memimpin strategi komunikasi publik, relasi media, dan penyampaian informasi kelembagaan pada Bidang VIII PERIKLINDO.',

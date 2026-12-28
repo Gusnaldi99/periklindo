@@ -10,7 +10,6 @@ import {
   Briefcase,
   Layers,
   Sparkles,
-  Info,
 } from 'lucide-react';
 import ScrollReveal from '@/components/shared/ScrollReveal';
 import SectionHeader from '@/components/shared/SectionHeader';
@@ -447,13 +446,6 @@ export default function OrgChartInteractive() {
                     </motion.div>
                   ))}
                 </motion.div>
-
-                <p className="mt-4 max-w-md mx-auto text-center text-xs text-slate-500 flex items-center justify-center gap-1.5">
-                  <Info className="w-3.5 h-3.5 text-sky-600 shrink-0" />
-                  <span>
-                    Bagan kepengurusan Periode 2026–2031 mencantumkan Ketua Dewan Pengawas.
-                  </span>
-                </p>
 
                 {activeFilter === 'all' && (
                   <OrgConnectorBeam
