@@ -87,7 +87,7 @@ export default function FoundersSection() {
   };
 
   return (
-    <section id="inisiator-pendiri" className="py-16 md:py-20 lg:py-24 bg-slate-50 border-b border-slate-200 scroll-mt-20">
+    <section id="inisiator-pendiri" className="py-16 md:py-20 lg:py-24 bg-surface-sky border-b border-surface-border scroll-mt-20">
       <div className="container-main">
         {/* Section Header */}
         <motion.div
@@ -120,14 +120,14 @@ export default function FoundersSection() {
               key={founder.name}
               variants={cardVariants}
               whileHover={shouldReduceMotion ? {} : { y: -6 }}
-              className="group h-full bg-white border border-slate-200/90 rounded-2xl p-6 lg:p-8 flex flex-col justify-between shadow-sm hover:shadow-xl hover:border-electric/50 transition-all duration-300 relative overflow-hidden"
+              className="group h-full bg-white/95 border border-sky-200/80 rounded-2xl p-6 lg:p-8 flex flex-col justify-between shadow-sm shadow-navy/[0.04] hover:shadow-xl hover:border-electric/50 transition-all duration-300 relative overflow-hidden"
             >
               {/* Subtle top reflective border highlight */}
               <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-electric/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
 
               <div>
                 {/* Logo Container with crisp white padding & subtle inner shadow */}
-                <div className="h-24 w-full flex items-center justify-center p-4 mb-6 bg-slate-50/90 rounded-xl border border-slate-100 group-hover:bg-blue-50/40 group-hover:border-blue-100 transition-colors duration-200">
+                <div className="h-24 w-full flex items-center justify-center p-4 mb-6 bg-surface-ice/80 rounded-xl border border-sky-100 group-hover:bg-blue-50/40 group-hover:border-blue-100 transition-colors duration-200">
                   <Image
                     src={founder.logoUrl}
                     alt={founder.name}
@@ -190,7 +190,7 @@ export default function FoundersSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-40px' }}
           transition={{ duration: 0.55, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-12 p-6 lg:p-8 bg-white border border-slate-200 rounded-2xl shadow-sm"
+          className="mt-12 p-6 lg:p-8 bg-white/95 border border-sky-200/80 rounded-2xl shadow-sm shadow-navy/[0.04]"
         >
           <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
             <div className="max-w-3xl">
@@ -205,7 +205,7 @@ export default function FoundersSection() {
                 Para pendiri menyadari bahwa revolusi elektrifikasi transportasi tidak dapat berjalan sendiri secara parsial oleh masing-masing pabrikan. Dibutuhkan sebuah perkumpulan berbadan hukum yang mampu menyuarakan kepentingan bersama, memberikan rekomendasi kebijakan solutif kepada regulator kementerian, serta mengawal standardisasi keselamatan dan kesiapan infrastruktur dari hulu hingga hilir secara berkelanjutan.
               </p>
             </div>
-            <div className="shrink-0 bg-slate-50 px-6 py-4 rounded-xl border border-slate-200 text-center w-full lg:w-auto">
+            <div className="shrink-0 bg-surface-ice/80 px-6 py-4 rounded-xl border border-sky-100 text-center w-full lg:w-auto">
               <span className="block text-[11px] uppercase tracking-wider font-semibold text-slate-500 mb-1">
                 Status Keabsahan Kelembagaan
               </span>

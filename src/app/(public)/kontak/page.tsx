@@ -27,7 +27,7 @@ export const metadata: Metadata = {
 
 function ContactFormFallback() {
   return (
-    <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 h-[32rem] animate-pulse">
+    <div className="bg-white/95 border border-sky-200/80 rounded-2xl p-6 sm:p-8 h-[32rem] animate-pulse">
       <div className="h-4 w-28 bg-slate-200 rounded mb-4" />
       <div className="h-8 w-64 bg-slate-200 rounded mb-8" />
       <div className="grid grid-cols-2 gap-3 mb-6">
@@ -45,7 +45,7 @@ export default function KontakPage() {
   return (
     <>
       <ContactHero />
-      <section className="py-16 md:py-20 bg-slate-50">
+      <section className="py-16 md:py-20 bg-surface-sky">
         <div className="container-main grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
           <Suspense fallback={<ContactFormFallback />}>
             <ContactForm />

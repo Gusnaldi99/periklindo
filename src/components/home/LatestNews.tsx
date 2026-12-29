@@ -17,7 +17,7 @@ export default function LatestNews({ posts }: LatestNewsProps) {
   }
 
   return (
-    <section className="py-16 md:py-24 bg-white border-b border-slate-200">
+    <section className="py-16 md:py-24 bg-surface-sky border-b border-surface-border">
       <div className="container-main">
         <ScrollReveal>
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12">

@@ -38,7 +38,7 @@ export default function StrategicPartnersSection() {
   return (
     <section
       id="mitra-strategis"
-      className="py-16 md:py-20 lg:py-24 bg-slate-50 border-b border-slate-200 scroll-mt-20"
+      className="py-16 md:py-20 lg:py-24 bg-surface-sky border-b border-surface-border scroll-mt-20"
     >
       <div className="container-main">
         <motion.div
@@ -70,7 +70,7 @@ export default function StrategicPartnersSection() {
                 delay: shouldReduceMotion ? 0 : index * 0.05,
                 ease: [0.16, 1, 0.3, 1],
               }}
-              className="bg-white border border-slate-200 rounded-2xl p-5 hover:border-electric/40 hover:shadow-lg transition-all duration-200"
+              className="bg-white/95 border border-sky-200/80 shadow-sm shadow-navy/[0.04] rounded-2xl p-5 hover:border-electric/40 hover:shadow-lg transition-all duration-200"
             >
               <div className="w-10 h-10 rounded-xl bg-navy/5 text-navy flex items-center justify-center mb-4">
                 <Building2 className="w-5 h-5" />

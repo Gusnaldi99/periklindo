@@ -76,7 +76,7 @@ export default function LegalAndContactSection() {
   ];
 
   return (
-    <section id="legalitas" className="py-16 md:py-20 lg:py-24 bg-slate-50 border-b border-slate-200 scroll-mt-20">
+    <section id="legalitas" className="py-16 md:py-20 lg:py-24 bg-surface-ice border-b border-surface-border scroll-mt-20">
       <div className="container-main">
         {/* Section Header */}
         <motion.div
@@ -105,7 +105,7 @@ export default function LegalAndContactSection() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, margin: '-40px' }}
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-            className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm flex flex-col"
+            className="bg-white/95 border border-sky-200/80 rounded-2xl p-6 sm:p-8 shadow-sm shadow-navy/[0.04] flex flex-col"
           >
             {/* Card Header */}
             <div className="flex items-center gap-3 mb-7">
@@ -133,7 +133,7 @@ export default function LegalAndContactSection() {
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true, margin: '-20px' }}
                     transition={{ duration: 0.4 }}
-                    className="flex items-start gap-4 p-4 rounded-xl bg-slate-50 border border-slate-100 hover:border-slate-200 hover:bg-white transition-colors duration-150 group"
+                    className="flex items-start gap-4 p-4 rounded-xl bg-surface-ice/70 border border-sky-100 hover:border-sky-200 hover:bg-white transition-colors duration-150 group"
                   >
                     <div className={cn('w-9 h-9 rounded-lg flex items-center justify-center shrink-0 border mt-0.5', doc.iconBg)}>
                       <Icon className="w-4 h-4" />

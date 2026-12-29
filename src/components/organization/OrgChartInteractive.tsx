@@ -329,7 +329,7 @@ export default function OrgChartInteractive() {
   return (
     <section
       id="struktur-hirarki"
-      className="relative py-16 md:py-20 lg:py-24 bg-slate-50 border-b border-slate-200"
+      className="relative py-16 md:py-20 lg:py-24 bg-surface-sky border-b border-surface-border"
     >
       <OrgTierStepper
         tiers={stepperTiers}
@@ -352,7 +352,7 @@ export default function OrgChartInteractive() {
         </ScrollReveal>
 
         <ScrollReveal delay={100}>
-          <div className="flex flex-wrap items-center gap-2 mb-14 p-1.5 bg-slate-200/80 rounded-xl max-w-max border border-slate-300/70">
+          <div className="flex flex-wrap items-center gap-2 mb-14 p-1.5 bg-white/75 backdrop-blur-sm rounded-xl max-w-max border border-sky-200/90 shadow-xs">
             {filterTabs.map((tab) => (
               <button
                 key={tab.id}
@@ -362,7 +362,7 @@ export default function OrgChartInteractive() {
                   'px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all duration-150 min-h-[40px] flex items-center gap-2',
                   activeFilter === tab.id
                     ? 'bg-navy text-white shadow-sm'
-                    : 'text-slate-600 hover:text-navy hover:bg-white/50'
+                    : 'text-slate-600 hover:text-navy hover:bg-surface-ice/80'
                 )}
               >
                 <span>{tab.label}</span>
@@ -371,7 +371,7 @@ export default function OrgChartInteractive() {
                     'text-[11px] px-1.5 py-0.5 rounded-full',
                     activeFilter === tab.id
                       ? 'bg-white/20 text-white'
-                      : 'bg-slate-300 text-slate-700'
+                      : 'bg-surface-sky text-slate-700'
                   )}
                 >
                   {tab.count}
@@ -534,7 +534,7 @@ export default function OrgChartInteractive() {
                 )}
 
                 <div className="mb-4 text-center">
-                  <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-slate-200/80 text-navy">
+                  <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-white/85 border border-sky-200/80 text-navy shadow-2xs">
                     Wakil Ketua Umum
                   </span>
                 </div>
@@ -609,7 +609,7 @@ export default function OrgChartInteractive() {
                   ))}
                 </motion.div>
 
-                <div className="max-w-3xl mx-auto rounded-2xl border border-slate-200 bg-white/80 p-5 sm:p-6">
+                <div className="max-w-3xl mx-auto rounded-2xl border border-sky-200/80 bg-white/95 shadow-sm shadow-navy/[0.04] p-5 sm:p-6">
                   <div className="mb-4">
                     <span className="text-xs font-extrabold uppercase tracking-wider text-navy">
                       Sekretariat
@@ -652,7 +652,7 @@ export default function OrgChartInteractive() {
                   {divisions.map((div) => (
                     <div
                       key={div.code}
-                      className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 lg:p-8 shadow-xs"
+                      className="rounded-2xl border border-sky-200/80 bg-white/95 p-5 sm:p-6 lg:p-8 shadow-sm shadow-navy/[0.04]"
                     >
                       <div className="flex flex-wrap items-center gap-3 pb-5 mb-6 border-b border-slate-100">
                         <span className="inline-flex items-center justify-center px-3 py-1 rounded-lg bg-[#087BEB]/10 text-[#087BEB] border border-[#087BEB]/20 text-xs font-extrabold uppercase tracking-wider shrink-0">

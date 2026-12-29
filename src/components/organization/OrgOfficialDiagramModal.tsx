@@ -7,7 +7,7 @@ import { orgMembers } from '@/data/mock-data';
 
 export default function OrgOfficialDiagramModal() {
   return (
-    <section id="bagan-resmi" className="py-16 md:py-20 bg-white border-b border-slate-200">
+    <section id="bagan-resmi" className="py-16 md:py-20 bg-surface-ice border-b border-surface-border">
       <div className="container-main">
         <ScrollReveal>
           <div className="max-w-3xl mb-8">
@@ -23,7 +23,7 @@ export default function OrgOfficialDiagramModal() {
         </ScrollReveal>
 
         <ScrollReveal delay={100}>
-          <div className="rounded-2xl border border-slate-200 bg-slate-50 p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div className="rounded-2xl border border-sky-200/80 bg-white/95 shadow-sm shadow-navy/[0.04] p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div className="flex items-start gap-4 max-w-2xl">
               <div className="w-11 h-11 rounded-xl bg-blue-50 border border-blue-200 text-[#087BEB] flex items-center justify-center shrink-0">
                 <Info className="w-5 h-5" />

@@ -79,7 +79,7 @@ export default function CoreValuesSection() {
   };
 
   return (
-    <section id="nilai-inti" className="py-16 md:py-20 lg:py-24 bg-slate-50 border-b border-slate-200 scroll-mt-20">
+    <section id="nilai-inti" className="py-16 md:py-20 lg:py-24 bg-surface-sky border-b border-surface-border scroll-mt-20">
       <div className="container-main">
         {/* Section Header */}
         <motion.div
@@ -114,7 +114,7 @@ export default function CoreValuesSection() {
                 key={val.code}
                 variants={cardVariants}
                 whileHover={shouldReduceMotion ? {} : { y: -5 }}
-                className="group h-full bg-white border border-slate-200/90 rounded-2xl p-6 hover:shadow-xl hover:border-electric/50 transition-all duration-300 ease-out flex flex-col justify-between relative overflow-hidden"
+                className="group h-full bg-white/95 border border-sky-200/80 shadow-sm shadow-navy/[0.04] rounded-2xl p-6 hover:shadow-xl hover:border-electric/50 transition-all duration-300 ease-out flex flex-col justify-between relative overflow-hidden"
               >
                 {/* Geometric technical border corner mark */}
                 <div className="absolute top-2 right-2 font-mono text-[10px] text-slate-300 group-hover:text-electric transition-colors">

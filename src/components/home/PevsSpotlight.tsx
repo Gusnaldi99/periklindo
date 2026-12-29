@@ -32,7 +32,7 @@ export default function PevsSpotlight() {
   ];
 
   return (
-    <section id="pevs" className="py-16 md:py-24 bg-white border-b border-slate-200 overflow-hidden">
+    <section id="pevs" className="py-16 md:py-24 bg-surface-ice border-b border-surface-border overflow-hidden">
       <div className="container-main">
         {/* Top Header */}
         <ScrollReveal>
@@ -53,11 +53,11 @@ export default function PevsSpotlight() {
             </div>
 
             <div className="flex flex-wrap items-center gap-3">
-              <div className="flex items-center gap-2 px-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-700">
+              <div className="flex items-center gap-2 px-4 py-2 bg-white/95 border border-sky-200/80 shadow-xs rounded-xl text-xs font-bold text-slate-700">
                 <MapPin className="w-4 h-4 text-electric" />
                 <span>JIExpo Kemayoran, Jakarta</span>
               </div>
-              <div className="flex items-center gap-2 px-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-700">
+              <div className="flex items-center gap-2 px-4 py-2 bg-white/95 border border-sky-200/80 shadow-xs rounded-xl text-xs font-bold text-slate-700">
                 <Calendar className="w-4 h-4 text-emerald-600" />
                 <span>Penyelenggaraan Tahunan</span>
               </div>
@@ -142,7 +142,7 @@ export default function PevsSpotlight() {
               {highlights.map((item, idx) => (
                 <div
                   key={idx}
-                  className="p-5 bg-slate-50 rounded-2xl border border-slate-200 hover:border-electric/40 hover:shadow-md transition-all duration-200"
+                  className="p-5 bg-white/95 rounded-2xl border border-sky-200/80 shadow-sm shadow-navy/[0.04] hover:border-electric/40 hover:shadow-md transition-all duration-200"
                 >
                   <div className="flex items-start gap-3.5">
                     <div className="w-8 h-8 rounded-xl bg-electric/10 text-electric flex items-center justify-center shrink-0 mt-0.5">
@@ -170,7 +170,7 @@ export default function PevsSpotlight() {
                 </Link>
                 <Link
                   href="/galeri?album=pevs-2026"
-                  className="group inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-white text-navy border border-slate-300 text-xs sm:text-sm font-bold hover:border-electric hover:text-electric active:scale-[0.98] transition-all min-h-[44px] shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric focus-visible:ring-offset-2"
+                  className="group inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-white/95 text-navy border border-sky-200/80 text-xs sm:text-sm font-bold hover:border-electric hover:text-electric active:scale-[0.98] transition-all min-h-[44px] shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric focus-visible:ring-offset-2"
                 >
                   <Images className="w-4 h-4 text-electric" aria-hidden="true" />
                   <span>Lihat 305 Foto PEVS 2026 di Galeri</span>

@@ -8,7 +8,7 @@ export default function FaqContactPrompt() {
   const shouldReduceMotion = useReducedMotion();
 
   return (
-    <section className="py-16 md:py-20 bg-white border-t border-slate-200">
+    <section className="py-16 md:py-20 bg-surface-ice border-t border-surface-border">
       <div className="container-main">
         <motion.div
           initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 16 }}

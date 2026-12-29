@@ -36,7 +36,7 @@ export default function SocialMediaFeed({ posts }: SocialMediaFeedProps) {
   const activePosts = posts.filter((p) => p.isActive).slice(0, 4);
 
   return (
-    <section className="py-16 md:py-24 bg-white border-b border-slate-200">
+    <section className="py-16 md:py-24 bg-surface-ice border-b border-surface-border">
       <div className="container-main">
         {/* Header */}
         <ScrollReveal>
@@ -57,7 +57,7 @@ export default function SocialMediaFeed({ posts }: SocialMediaFeedProps) {
                 href="https://www.instagram.com/periklindo"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-700 hover:text-pink-600 hover:border-pink-300 transition-all shadow-2xs"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-white/95 border border-sky-200/80 rounded-xl text-xs font-bold text-slate-700 hover:text-pink-600 hover:border-pink-300 transition-all shadow-2xs"
               >
                 <InstagramIcon className="w-3.5 h-3.5 text-pink-500" />
                 <span>Instagram</span>

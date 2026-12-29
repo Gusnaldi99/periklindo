@@ -39,7 +39,7 @@ export default function NewsFilterBar({ posts, featuredId }: NewsFilterBarProps)
   );
 
   return (
-    <section id="arsip-berita" className="py-16 md:py-20 bg-slate-50">
+    <section id="arsip-berita" className="py-16 md:py-20 bg-surface-sky">
       <div className="container-main">
         <div className="mb-8">
           <h2 className="text-2xl md:text-3xl font-bold text-navy mb-2">Arsip Berita</h2>
@@ -61,7 +61,7 @@ export default function NewsFilterBar({ posts, featuredId }: NewsFilterBarProps)
                 setPage(1);
               }}
               placeholder="Cari judul atau deskripsi…"
-              className="w-full h-12 pl-11 pr-11 rounded-xl border border-slate-200 bg-white text-sm text-navy placeholder:text-slate-400 shadow-sm focus:border-electric focus:ring-4 focus:ring-electric/15 outline-none transition-[box-shadow,border-color] duration-200"
+              className="w-full h-12 pl-11 pr-11 rounded-xl border border-sky-200/80 bg-white/95 text-sm text-navy placeholder:text-slate-400 shadow-sm shadow-navy/[0.04] focus:border-electric focus:ring-4 focus:ring-electric/15 outline-none transition-[box-shadow,border-color] duration-200"
             />
             {query ? (
               <button
@@ -99,7 +99,7 @@ export default function NewsFilterBar({ posts, featuredId }: NewsFilterBarProps)
                 ))}
               </div>
             ) : (
-              <div className="rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-16 text-center">
+              <div className="rounded-2xl border border-dashed border-sky-200/90 bg-white/95 px-6 py-16 text-center">
                 <p className="text-sm font-semibold text-navy mb-1">
                   Tidak ada artikel yang cocok
                 </p>

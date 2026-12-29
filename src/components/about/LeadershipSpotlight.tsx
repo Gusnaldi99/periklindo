@@ -48,7 +48,7 @@ export default function LeadershipSpotlight() {
   };
 
   return (
-    <section id="pimpinan" className="py-16 md:py-20 lg:py-24 bg-white border-b border-slate-200 scroll-mt-20">
+    <section id="pimpinan" className="py-16 md:py-20 lg:py-24 bg-surface-ice border-b border-surface-border scroll-mt-20">
       <div className="container-main">
         {/* Header Row */}
         <motion.div
@@ -98,10 +98,10 @@ export default function LeadershipSpotlight() {
                 key={leader.id}
                 variants={cardVariants}
                 whileHover={shouldReduceMotion ? {} : { y: -6 }}
-                className="group h-full bg-slate-50 border border-slate-200/90 rounded-2xl overflow-hidden hover:shadow-xl hover:border-electric/50 transition-all duration-300 ease-out flex flex-col"
+                className="group h-full bg-white/95 border border-sky-200/80 shadow-sm shadow-navy/[0.04] rounded-2xl overflow-hidden hover:shadow-xl hover:border-electric/50 transition-all duration-300 ease-out flex flex-col"
               >
                 {leader.photoUrl && (
-                  <div className="relative w-full aspect-square bg-slate-100 flex items-center justify-center border-b border-slate-200/80 overflow-hidden">
+                  <div className="relative w-full aspect-square bg-surface-ice/70 flex items-center justify-center border-b border-sky-100 overflow-hidden">
                     <Image
                       src={leader.photoUrl}
                       alt={leader.fullName}

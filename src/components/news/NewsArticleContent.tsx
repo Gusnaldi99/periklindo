@@ -103,7 +103,7 @@ export default function NewsArticleContent({ post, related }: NewsArticleContent
     !(isVideo && !youtubeId);
 
   return (
-    <article id="artikel-utama" className="bg-white">
+    <article id="artikel-utama" className="bg-surface-ice">
       <header className="relative bg-navy text-white overflow-hidden border-b border-navy-light">
         <div
           className="absolute inset-0 opacity-[0.04] pointer-events-none"
@@ -159,7 +159,7 @@ export default function NewsArticleContent({ post, related }: NewsArticleContent
           <ArticleMedia post={post} />
         </div>
 
-        <div className="max-w-3xl mx-auto">
+        <div className="max-w-3xl mx-auto bg-white/95 border border-sky-200/80 rounded-2xl p-6 sm:p-8 lg:p-10 shadow-sm shadow-navy/[0.04]">
           {renderContent(post.content)}
 
           {showExternalLink && post.externalUrl ? (
@@ -186,7 +186,7 @@ export default function NewsArticleContent({ post, related }: NewsArticleContent
         </div>
 
         {related.length > 0 ? (
-          <section className="mt-16 pt-12 border-t border-slate-200">
+          <section className="mt-16 pt-12 border-t border-surface-border">
             <h2 className="text-2xl font-extrabold text-navy mb-2">Berita terkait</h2>
             <span className="block h-0.5 w-12 rounded-full bg-gradient-to-r from-electric to-teal mb-8" />
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">

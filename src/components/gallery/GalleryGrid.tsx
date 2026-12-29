@@ -229,7 +229,7 @@ export default function GalleryGrid({ albums }: GalleryGridProps) {
   }
 
   return (
-    <section id="arsip-galeri" className="py-14 md:py-20 lg:py-24 bg-slate-50">
+    <section id="arsip-galeri" className="py-14 md:py-20 lg:py-24 bg-surface-sky">
       <div className="container-main">
         {/* Section Heading */}
         <div className="mb-8">
@@ -261,10 +261,10 @@ export default function GalleryGrid({ albums }: GalleryGridProps) {
                 aria-controls="album-photo-panel"
                 onClick={() => handleSelectAlbum(album.slug)}
                 className={cn(
-                  'group text-left rounded-2xl overflow-hidden bg-white border transition-all duration-200 min-h-[44px] flex flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric focus-visible:ring-offset-2',
+                  'group text-left rounded-2xl overflow-hidden bg-white/95 border transition-all duration-200 min-h-[44px] flex flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric focus-visible:ring-offset-2',
                   isSelected
                     ? 'border-electric ring-2 ring-electric/25 shadow-md'
-                    : 'border-slate-200/90 shadow-xs hover:border-slate-300 hover:shadow-md'
+                    : 'border-sky-200/80 shadow-sm shadow-navy/[0.04] hover:border-sky-300 hover:shadow-md'
                 )}
               >
                 <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-100">
@@ -346,7 +346,7 @@ export default function GalleryGrid({ albums }: GalleryGridProps) {
           id="album-photo-panel"
           role="tabpanel"
           aria-labelledby={`album-tab-${activeAlbum.slug}`}
-          className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 lg:p-8 shadow-sm"
+          className="bg-white/95 border border-sky-200/80 rounded-2xl p-5 sm:p-6 lg:p-8 shadow-sm shadow-navy/[0.04]"
         >
           {/* Active Album Header */}
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-6 border-b border-slate-200 mb-6">

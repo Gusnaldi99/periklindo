@@ -30,7 +30,7 @@ const hierarchyChips = [
 
 export default function LeadershipMessage() {
   return (
-    <section className="relative py-16 md:py-24 bg-slate-50 border-b border-slate-200 overflow-hidden">
+    <section className="relative py-16 md:py-24 bg-surface-sky border-b border-surface-border overflow-hidden">
       <div
         className="pointer-events-none absolute inset-0 opacity-[0.35]"
         style={{

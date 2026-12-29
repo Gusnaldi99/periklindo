@@ -17,8 +17,12 @@
  */
 
 @theme inline {
-  --color-background: #ffffff;
+  --color-background: #EEF5FD;
   --color-foreground: #1e293b;
+
+  --color-surface-sky: #E3EEFA;
+  --color-surface-ice: #EEF5FD;
+  --color-surface-border: #C9DDF2;
 
   --color-navy: #0A192F;
   --color-navy-light: #112240;
@@ -91,6 +95,15 @@ a:focus-visible,
 button:focus-visible {
   outline: 2px solid var(--color-electric);
   outline-offset: 2px;
+}
+
+/* Soft sky-blue section surfaces (CR03) */
+.section-sky {
+  background: linear-gradient(180deg, #E2EEFA 0%, #EAF3FC 100%);
+}
+
+.section-ice {
+  background: linear-gradient(180deg, #EDF4FC 0%, #E6F0FA 100%);
 }
 
 /* Utility: container with side padding for mobile comfort */

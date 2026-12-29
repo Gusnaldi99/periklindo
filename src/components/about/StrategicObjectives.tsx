@@ -99,7 +99,7 @@ export default function StrategicObjectives() {
   };
 
   return (
-    <section id="tujuan-strategis" className="py-16 md:py-20 lg:py-24 bg-slate-50 border-b border-slate-200 scroll-mt-20">
+    <section id="tujuan-strategis" className="py-16 md:py-20 lg:py-24 bg-surface-ice border-b border-surface-border scroll-mt-20">
       <div className="container-main">
         {/* Section Header */}
         <motion.div
@@ -134,7 +134,7 @@ export default function StrategicObjectives() {
                 key={obj.code}
                 variants={cardVariants}
                 whileHover={shouldReduceMotion ? {} : { y: -5 }}
-                className="group h-full bg-white border border-slate-200/90 rounded-2xl p-6 sm:p-8 hover:border-electric/60 hover:shadow-xl transition-all duration-300 ease-out flex flex-col justify-between relative overflow-hidden"
+                className="group h-full bg-white/95 border border-sky-200/80 shadow-sm shadow-navy/[0.04] rounded-2xl p-6 sm:p-8 hover:border-electric/60 hover:shadow-xl transition-all duration-300 ease-out flex flex-col justify-between relative overflow-hidden"
               >
                 {/* Engineering corner crosshairs */}
                 <span className="absolute top-3 left-3 text-[10px] font-mono text-slate-300 group-hover:text-electric transition-colors">
@@ -170,7 +170,7 @@ export default function StrategicObjectives() {
                   </p>
 
                   {/* Progress / National Metric Telemetry Box */}
-                  <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-100 mb-6">
+                  <div className="p-3.5 rounded-xl bg-surface-ice/80 border border-sky-100 mb-6">
                     <div className="flex items-center justify-between text-xs mb-1.5">
                       <span className="text-slate-500 font-medium flex items-center gap-1.5">
                         <Activity className="w-3.5 h-3.5 text-electric" />

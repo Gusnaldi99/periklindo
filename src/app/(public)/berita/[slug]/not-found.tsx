@@ -3,7 +3,7 @@ import { ArrowLeft, Newspaper } from 'lucide-react';
 
 export default function NewsNotFound() {
   return (
-    <section className="bg-slate-50 min-h-[70vh] flex items-center">
+    <section className="bg-surface-sky min-h-[70vh] flex items-center">
       <div className="container-main py-20 text-center max-w-xl mx-auto">
         <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-electric/10 text-electric mb-5">
           <Newspaper className="w-6 h-6" />
