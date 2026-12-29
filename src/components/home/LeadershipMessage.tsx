@@ -112,7 +112,7 @@ export default function LeadershipMessage() {
                   </p>
                   <p className="text-xs text-slate-400 mt-0.5 leading-relaxed max-w-xl">
                     PERIKLINDO dipimpin kolektif melalui Dewan Pembina, Dewan Pengawas,
-                    Dewan Penasihat, serta jajaran pimpinan dan delapan bidang kepengurusan —
+                    Dewan Penasihat, serta jajaran pimpinan dan delapan bidang kepengurusan,
                     bukan satu figur saja.
                   </p>
                 </div>

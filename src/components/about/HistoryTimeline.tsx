@@ -43,7 +43,7 @@ export default function HistoryTimeline() {
       badgeColor: 'text-electric bg-blue-50 border-blue-200',
       icon: Award,
       description:
-        'PERIKLINDO bersama Dyandra Promosindo menggelar PERIKLINDO Electric Vehicle Show (PEVS) perdana di JIExpo Kemayoran—pameran yang fokus pada ekosistem kendaraan listrik sebagai ruang edukasi publik dan transaksi industri.',
+        'PERIKLINDO bersama Dyandra Promosindo menggelar PERIKLINDO Electric Vehicle Show (PEVS) perdana di JIExpo Kemayoran, yaitu pameran yang berfokus pada ekosistem kendaraan listrik sebagai ruang edukasi publik dan transaksi industri.',
       achievements: [
         'Pameran EV murni berskala nasional di JIExpo Kemayoran',
         'Kehadiran pabrikan, pemasok baterai, dan infrastruktur',

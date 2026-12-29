@@ -52,7 +52,7 @@ export const visionMissionAdArt = {
 
 /** Target TKDN — sebutkan hanya sebagai target regulasi, bukan capaian PERIKLINDO. */
 export const tkdnRegulatoryContext =
-  'Target TKDN 60% (2027) merujuk kerangka Perpres No. 55 Tahun 2019 jo. Perpres No. 79 Tahun 2023 dan ketentuan Permenperin terkait — bukan capaian yang sudah dinyatakan tercapai oleh PERIKLINDO.';
+  'Target TKDN 60% (2027) merujuk kerangka Perpres No. 55 Tahun 2019 jo. Perpres No. 79 Tahun 2023 dan ketentuan Permenperin terkait, bukan capaian yang sudah dinyatakan tercapai oleh PERIKLINDO.';
 
 export const partnerLogoPolicy = {
   /** Jangan pasang logo kementerian tanpa file + izin resmi. */

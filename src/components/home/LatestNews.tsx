@@ -28,7 +28,7 @@ export default function LatestNews({ posts }: LatestNewsProps) {
               </div>
               <SectionHeader
                 title="Warta Terkini & Analisis Regulasi Industri"
-                subtitle="Sorotan berita terbaru PERIKLINDO — agenda asosiasi, kebijakan, dan liputan industri EV."
+                subtitle="Sorotan berita terbaru PERIKLINDO seputar agenda asosiasi, kebijakan, dan liputan industri EV."
               />
             </div>
 

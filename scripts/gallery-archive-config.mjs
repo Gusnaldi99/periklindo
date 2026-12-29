@@ -347,7 +347,7 @@ export const ARCHIVE_ALBUMS = [
   },
   {
     slug: 'ev-synergies-asean-bangkok-2023',
-    title: 'EV Synergies Within ASEAN — Bangkok, Thailand',
+    title: 'EV Synergies Within ASEAN, Bangkok, Thailand',
     category: 'Kerja Sama Nasional/Internasional',
     year: 2023,
     dateLabel: '2023',

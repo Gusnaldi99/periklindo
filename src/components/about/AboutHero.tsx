@@ -107,8 +107,8 @@ export default function AboutHero({ activeMemberCount }: AboutHeroProps) {
             className="text-base sm:text-lg md:text-xl text-slate-300 leading-relaxed mb-8"
           >
             <strong className="text-white font-semibold">PERIKLINDO</strong> berdiri pada
-            April 2021 atas prakarsa prinsipal EV nasional—PT Mobil Anak Bangsa (MAB), PT
-            SGMW Motor Indonesia (Wuling), dan PT Sokonindo Automobile (DFSK)—untuk mengawal
+            April 2021 atas prakarsa prinsipal EV nasional, yaitu PT Mobil Anak Bangsa (MAB), PT
+            SGMW Motor Indonesia (Wuling), dan PT Sokonindo Automobile (DFSK), untuk mengawal
             akselerasi Perpres No. 55 Tahun 2019.
           </motion.p>
 

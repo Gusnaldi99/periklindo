@@ -25,7 +25,7 @@ export default function CoreValuesSection() {
       title: 'Kolaborasi Inklusif',
       tag: 'Ekosistem Terpadu',
       description:
-        'Merangkul seluruh pemangku kepentingan dalam ekosistem KBLBB tanpa sekat—mulai dari pabrikan roda 4, roda 2, manufaktur baterai, startup teknologi, hingga institusi pendidikan tinggi.',
+        'Merangkul seluruh pemangku kepentingan dalam ekosistem KBLBB tanpa sekat, mulai dari pabrikan roda 4, roda 2, manufaktur baterai, startup teknologi, hingga institusi pendidikan tinggi.',
       icon: Users,
       color: 'text-emerald-600 bg-emerald-50 border-emerald-200',
       pillColor: 'text-emerald-800 bg-emerald-50 border-emerald-200',

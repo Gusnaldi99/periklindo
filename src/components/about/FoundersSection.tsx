@@ -127,13 +127,13 @@ export default function FoundersSection() {
 
               <div>
                 {/* Logo Container with crisp white padding & subtle inner shadow */}
-                <div className="h-24 w-full flex items-center justify-center p-4 mb-6 bg-surface-ice/80 rounded-xl border border-sky-100 group-hover:bg-blue-50/40 group-hover:border-blue-100 transition-colors duration-200">
+                <div className="h-32 sm:h-36 w-full flex items-center justify-center px-5 py-4 mb-6 bg-surface-ice/80 rounded-xl border border-sky-100 group-hover:bg-blue-50/40 group-hover:border-blue-100 transition-colors duration-200">
                   <Image
                     src={founder.logoUrl}
                     alt={founder.name}
-                    width={170}
-                    height={65}
-                    className="max-h-14 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+                    width={260}
+                    height={120}
+                    className="max-h-24 sm:max-h-28 max-w-[85%] w-auto object-contain transition-transform duration-300 group-hover:scale-105"
                   />
                 </div>
 

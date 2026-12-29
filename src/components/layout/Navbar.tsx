@@ -73,7 +73,7 @@ export default function Navbar() {
           'bg-[#06152F] shadow-[0_4px_30px_rgba(0,0,0,0.5)] py-2.5 lg:py-3'
         )}
       >
-        <div className="container-main relative flex items-center justify-between">
+        <div className="container-main relative flex items-center justify-between gap-3 lg:gap-4">
           {/* Logo on Left */}
           <Link
             href="/"
@@ -90,9 +90,9 @@ export default function Navbar() {
             />
           </Link>
 
-          {/* Floating Pill Capsule Navigation (Centered & matches user reference image) */}
+          {/* Floating Pill Capsule Navigation (Centered on xl+, normal flex flow on lg to prevent overlap) */}
           <nav
-            className="hidden lg:flex items-center absolute left-1/2 -translate-x-1/2 z-20"
+            className="hidden lg:flex items-center justify-center min-w-0 xl:absolute xl:left-1/2 xl:-translate-x-1/2 z-20"
             aria-label="Navigasi utama"
           >
             <div className="relative flex items-center p-1 rounded-full bg-gradient-to-b from-[#0a2044] via-[#06152F] to-[#030d1d] border border-sky-400/35 shadow-[0_0_20px_rgba(56,189,248,0.18),0_8px_32px_rgba(0,0,0,0.6)]">
@@ -106,11 +106,11 @@ export default function Navbar() {
                 {navLinks.map((link) => {
                   const isActive = isActivePath(pathname, link.href);
                   return (
-                    <li key={link.href} className="relative">
+                    <li key={link.href} className="relative shrink-0">
                       <Link
                         href={link.href}
                         className={cn(
-                          'relative inline-flex items-center justify-center px-3 xl:px-4 py-2 text-[13px] xl:text-sm font-medium transition-colors duration-200 rounded-full',
+                          'relative inline-flex items-center justify-center whitespace-nowrap px-2.5 xl:px-3.5 py-2 text-xs xl:text-sm font-medium transition-colors duration-200 rounded-full',
                           'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400',
                           isActive
                             ? 'text-white font-semibold'
@@ -118,11 +118,11 @@ export default function Navbar() {
                         )}
                         aria-current={isActive ? 'page' : undefined}
                       >
-                        <span className="relative z-10">{link.label}</span>
+                        <span className="relative z-10 whitespace-nowrap">{link.label}</span>
                         {isActive && (
                           <motion.span
                             layoutId={shouldReduceMotion ? undefined : 'nav-active-indicator'}
-                            className="absolute bottom-0 inset-x-3 h-[2.5px] bg-cyan-400 rounded-full shadow-[0_0_10px_#38bdf8,0_0_18px_#38bdf8]"
+                            className="absolute bottom-0 inset-x-2.5 xl:inset-x-3 h-[2.5px] bg-cyan-400 rounded-full shadow-[0_0_10px_#38bdf8,0_0_18px_#38bdf8]"
                             transition={springTransition}
                           />
                         )}
@@ -138,11 +138,11 @@ export default function Navbar() {
           <div className="hidden lg:flex items-center gap-3 shrink-0 z-20">
             <Link
               href="/kontak?kategori=keanggotaan"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold text-white bg-gradient-to-r from-blue-600 to-sky-500 hover:from-blue-500 hover:to-sky-400 shadow-[0_0_20px_rgba(0,102,255,0.4)] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 min-h-[40px]"
+              className="inline-flex items-center gap-2 whitespace-nowrap px-3.5 xl:px-4 py-2 rounded-full text-xs font-semibold text-white bg-gradient-to-r from-blue-600 to-sky-500 hover:from-blue-500 hover:to-sky-400 shadow-[0_0_20px_rgba(0,102,255,0.4)] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 min-h-[40px]"
             >
-              <UserPlus className="w-3.5 h-3.5" aria-hidden="true" />
-              <span className="hidden xl:inline">Gabung Anggota</span>
-              <span className="xl:hidden">Gabung</span>
+              <UserPlus className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              <span className="hidden xl:inline whitespace-nowrap">Gabung Anggota</span>
+              <span className="xl:hidden whitespace-nowrap">Gabung</span>
             </Link>
           </div>
 

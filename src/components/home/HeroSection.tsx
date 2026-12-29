@@ -54,7 +54,7 @@ const statsPills = [
 // ─── Dual Highlight Cards Data ───────────────────────────────────────────────
 const highlightCards = [
   {
-    tag: '— PERIKLINDO',
+    tag: 'PERIKLINDO',
     title: 'Electric Vehicle Show (PEVS)',
     description:
       'Pameran kendaraan listrik, booth industri, dan test drive untuk akselerasi adopsi mobilitas bersih.',
@@ -66,15 +66,15 @@ const highlightCards = [
     objectPosition: 'object-center',
   },
   {
-    tag: '— PERIKLINDO',
+    tag: 'PERIKLINDO',
     title: 'EV Conference (PEVC)',
     description:
-      'Forum strategis di panggung konferensi — dialog kebijakan, pembicara, dan audiens industri EV.',
+      'Forum strategis di panggung konferensi untuk dialog kebijakan, pembicara, dan audiens industri EV.',
     cta: 'Pelajari Lebih Lanjut',
     href: '/berita?kategori=Kegiatan',
     image: '/assets/home/hero-pevc.webp',
     imageAlt:
-      'Panggung PERIKLINDO Electric Vehicle Conference (PEVC) — pembicara dan panelis berdialog dengan layar LED lebar',
+      'Panggung PERIKLINDO Electric Vehicle Conference (PEVC): pembicara dan panelis berdialog dengan layar LED lebar',
     objectPosition: 'object-center',
   },
 ];
@@ -90,7 +90,7 @@ export default function HeroSection() {
         <div className="absolute inset-0 z-0">
           <Image
             src="/assets/hero/hero-ev.jpg"
-            alt="Ekosistem kendaraan listrik Indonesia — mobil EV, bus listrik 100% Electric, motor listrik, SPKLU, siluet Monas"
+            alt="Ekosistem kendaraan listrik Indonesia: mobil EV, bus listrik 100% Electric, motor listrik, SPKLU, dan siluet Monas"
             fill
             priority
             sizes="100vw"

@@ -30,7 +30,7 @@ export default function LegalAndContactSection() {
       iconBg: 'bg-blue-50 text-electric border-blue-200',
       title: 'Perpres No. 55 Tahun 2019',
       subtitle: 'Landasan Hukum Utama KBLBB',
-      desc: 'Peraturan Presiden tentang Percepatan Program Kendaraan Bermotor Listrik Berbasis Baterai untuk Transportasi Jalan — payung hukum fundamental elektrifikasi otomotif nasional.',
+      desc: 'Peraturan Presiden tentang Percepatan Program Kendaraan Bermotor Listrik Berbasis Baterai untuk Transportasi Jalan, yang menjadi payung hukum fundamental elektrifikasi otomotif nasional.',
       detail: null as string | null,
     },
     {

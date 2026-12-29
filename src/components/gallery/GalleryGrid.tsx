@@ -905,7 +905,7 @@ export default function GalleryGrid({
               role="region"
               aria-label={
                 activeSubGroupLabel !== ALL_SUBGROUP
-                  ? `${activeAlbum.title} — ${activeSubGroupLabel}`
+                  ? `${activeAlbum.title} • ${activeSubGroupLabel}`
                   : activeAlbum.title
               }
             >

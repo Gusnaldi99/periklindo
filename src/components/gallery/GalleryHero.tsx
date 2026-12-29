@@ -105,7 +105,7 @@ export default function GalleryHero({ albums }: GalleryHeroProps) {
             className="text-base sm:text-lg text-slate-300 leading-relaxed mb-10 max-w-3xl"
           >
             Arsip dokumentasi foto resmi Perkumpulan Industri Kendaraan Listrik Indonesia
-            periode <strong className="font-semibold text-white">{yearRange}</strong> —
+            periode <strong className="font-semibold text-white">{yearRange}</strong>, yang
             mencakup rangkaian pameran{' '}
             <strong className="font-semibold text-white">PEVS</strong>, konferensi{' '}
             <strong className="font-semibold text-white">PEVC</strong>, audiensi pemerintah,

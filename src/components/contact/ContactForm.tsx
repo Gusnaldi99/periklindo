@@ -307,7 +307,7 @@ export default function ContactForm() {
 
         <div className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-xs text-slate-600">
           Tindak lanjut WhatsApp:{' '}
-          <strong className="text-navy">{whatsappTarget.label}</strong> —{' '}
+          <strong className="text-navy">{whatsappTarget.label}</strong> •{' '}
           <a
             href={whatsappTarget.waUrl}
             target="_blank"

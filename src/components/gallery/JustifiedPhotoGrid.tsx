@@ -161,8 +161,8 @@ export default function JustifiedPhotoGrid({
         {photos.map((photo, index) => {
           const ratio = getSafeAspectRatio(photo);
           const photoLabel = photo.subGroup
-            ? `${albumTitle} — ${photo.subGroup} — Foto ${index + 1}`
-            : `${albumTitle} — Foto ${index + 1}`;
+            ? `${albumTitle} • ${photo.subGroup} • Foto ${index + 1}`
+            : `${albumTitle} • Foto ${index + 1}`;
 
           return (
             <button
@@ -211,8 +211,8 @@ export default function JustifiedPhotoGrid({
         >
           {row.items.map(({ photo, index, width }) => {
             const photoLabel = photo.subGroup
-              ? `${albumTitle} — ${photo.subGroup} — Foto ${index + 1}`
-              : `${albumTitle} — Foto ${index + 1}`;
+              ? `${albumTitle} • ${photo.subGroup} • Foto ${index + 1}`
+              : `${albumTitle} • Foto ${index + 1}`;
             const roundedWidth = Math.max(1, Math.round(width));
             const roundedHeight = Math.max(1, Math.round(row.height));
 

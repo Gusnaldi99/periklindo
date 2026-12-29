@@ -68,7 +68,7 @@ export default function GalleryLightboxModal({
     };
   }, [isOpen, activeIndex, photos.length, onClose, onNavigate]);
 
-  const contextLabel = photo?.subGroup ? `${albumTitle} — ${photo.subGroup}` : albumTitle;
+  const contextLabel = photo?.subGroup ? `${albumTitle} • ${photo.subGroup}` : albumTitle;
 
   return (
     <AnimatePresence>
@@ -128,7 +128,7 @@ export default function GalleryLightboxModal({
               <Image
                 key={photo.id}
                 src={photo.src}
-                alt={`${contextLabel} — Foto ${activeIndex + 1} dari ${photos.length}`}
+                alt={`${contextLabel} • Foto ${activeIndex + 1} dari ${photos.length}`}
                 fill
                 quality={85}
                 decoding="async"

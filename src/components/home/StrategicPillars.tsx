@@ -166,8 +166,8 @@ export default function StrategicPillars() {
             />
             <p className="text-slate-400 text-base md:text-lg max-w-2xl leading-relaxed">
               PERIKLINDO berperan sebagai fasilitator dan akselerator sinergi nasional
-              yang menghubungkan setiap mata rantai ekosistem kendaraan listrik—dari
-              material baterai hingga daur ulang—bukan sebagai penguasa sepihak seluruh
+              yang menghubungkan setiap mata rantai ekosistem kendaraan listrik, dari
+              material baterai hingga daur ulang, bukan sebagai penguasa sepihak seluruh
               rantai pasok.
             </p>
           </div>

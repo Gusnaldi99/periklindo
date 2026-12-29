@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Tentang Kami | PERIKLINDO',
     description:
-      'Mengenal Perkumpulan Industri Kendaraan Listrik Indonesia—didirikan April 2021, berbadan hukum SK Kemenkumham RI.',
+      'Mengenal Perkumpulan Industri Kendaraan Listrik Indonesia, didirikan April 2021 dan berbadan hukum SK Kemenkumham RI.',
     type: 'website',
     locale: 'id_ID',
   },
