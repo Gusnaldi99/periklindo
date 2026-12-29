@@ -1,701 +1,425 @@
-'use client';
-
-import { useState, useEffect, useRef, useMemo } from 'react';
-import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
-import {
-  Landmark,
-  Shield,
-  Compass,
-  Crown,
-  Briefcase,
-  Layers,
-  Sparkles,
-} from 'lucide-react';
+import Image from 'next/image';
+import { ArrowDown, FileDown } from 'lucide-react';
 import ScrollReveal from '@/components/shared/ScrollReveal';
 import SectionHeader from '@/components/shared/SectionHeader';
-import OrgMemberCard from './OrgMemberCard';
-import OrgConnectorBeam from './OrgConnectorBeam';
-import OrgTierStepper, { type OrgTierItem } from './OrgTierStepper';
 import { orgMembers } from '@/data/mock-data';
 import { cn } from '@/lib/utils';
-import type { OrgDivisionCode } from '@/types';
+import type { OrgDivisionCode, OrgMember } from '@/types';
 
-type FilterId = 'all' | 'dewan' | 'pimpinan' | 'bidang';
+const PDF_URL = '/assets/documents/struktur-organisasi-periklindo-2026-2031.pdf';
 
-const DIVISION_CODES: OrgDivisionCode[] = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'];
+const DIVISION_CODES: OrgDivisionCode[] = [
+  'I',
+  'II',
+  'III',
+  'IV',
+  'V',
+  'VI',
+  'VII',
+  'VIII',
+];
+
+const DESKTOP_DIVISION_COLUMNS: [OrgDivisionCode, OrgDivisionCode][] = [
+  ['I', 'V'],
+  ['II', 'VI'],
+  ['III', 'VII'],
+  ['IV', 'VIII'],
+];
+
+interface DivisionGroup {
+  code: OrgDivisionCode;
+  name: string;
+  head?: OrgMember;
+  staff: OrgMember[];
+}
+
+function DivisionBox({
+  division,
+  className,
+}: {
+  division: DivisionGroup;
+  className?: string;
+}) {
+  return (
+    <div
+      className={cn(
+        'rounded-xl border border-sky-400/35 bg-white/[0.04] overflow-hidden flex flex-col',
+        className
+      )}
+    >
+      <div className="bg-sky-500/20 border-b border-sky-400/25 px-3.5 py-2.5">
+        <h4 className="text-xs font-extrabold uppercase tracking-wide text-white leading-snug">
+          {division.code}. {division.name.toUpperCase()}
+        </h4>
+      </div>
+
+      <div className="p-3.5 space-y-2.5 flex-1">
+        {division.head && (
+          <p className="text-sky-300 font-bold text-xs sm:text-sm leading-snug">
+            Ketua: {division.head.fullName}
+          </p>
+        )}
+
+        {division.staff.length > 0 && (
+          <ol className="space-y-1 text-slate-200 text-xs sm:text-sm">
+            {division.staff.map((member, index) => (
+              <li key={member.id} className="flex items-start gap-1.5 leading-snug">
+                <span className="text-sky-300/80 font-semibold tabular-nums shrink-0">
+                  {index + 1}.
+                </span>
+                <span>{member.fullName}</span>
+              </li>
+            ))}
+          </ol>
+        )}
+      </div>
+    </div>
+  );
+}
 
 export default function OrgChartInteractive() {
-  const shouldReduceMotion = useReducedMotion();
-  const [activeFilter, setActiveFilter] = useState<FilterId>('all');
-  const [activeTier, setActiveTier] = useState<number>(1);
+  const pembina = orgMembers
+    .filter((m) => m.level === 'Dewan Pembina')
+    .sort((a, b) => a.order - b.order);
+  const pembinaHead = pembina[0];
+  const pembinaMembers = pembina.slice(1);
 
-  const tier1Ref = useRef<HTMLDivElement>(null);
-  const tier2Ref = useRef<HTMLDivElement>(null);
-  const tier3Ref = useRef<HTMLDivElement>(null);
-  const tier4Ref = useRef<HTMLDivElement>(null);
-  const tier5Ref = useRef<HTMLDivElement>(null);
-  const tier6Ref = useRef<HTMLDivElement>(null);
+  const ketuaUmum = orgMembers.find((m) => m.category === 'ketua-umum');
+  const ketuaDewanPengawas = orgMembers.find((m) => m.level === 'Dewan Pengawas');
 
-  const pembina = useMemo(
-    () =>
-      orgMembers
-        .filter((m) => m.level === 'Dewan Pembina')
-        .sort((a, b) => a.order - b.order),
-    []
-  );
-  const pengawas = useMemo(
-    () =>
-      orgMembers
-        .filter((m) => m.level === 'Dewan Pengawas')
-        .sort((a, b) => a.order - b.order),
-    []
-  );
-  const penasihat = useMemo(
-    () =>
-      orgMembers
-        .filter((m) => m.level === 'Dewan Penasihat')
-        .sort((a, b) => a.order - b.order),
-    []
-  );
-  const ketuaUmum = useMemo(
-    () => orgMembers.find((m) => m.category === 'ketua-umum'),
-    []
-  );
-  const wakilKetuaUmum = useMemo(
-    () =>
-      orgMembers
-        .filter((m) => m.level === 'Wakil Ketua Umum')
-        .sort((a, b) => a.order - b.order),
-    []
-  );
-  const kesekjenanBendahara = useMemo(
-    () =>
-      orgMembers
-        .filter((m) => m.level === 'Kesekjenan & Bendahara')
-        .sort((a, b) => a.order - b.order),
-    []
-  );
-  const sekjenBendum = useMemo(
-    () =>
-      ['om-sekjen', 'om-bendum']
-        .map((id) => kesekjenanBendahara.find((m) => m.id === id))
-        .filter((m): m is NonNullable<typeof m> => Boolean(m)),
-    [kesekjenanBendahara]
-  );
-  const pendampingKesekjenan = useMemo(
-    () =>
-      kesekjenanBendahara.filter(
-        (m) => m.id !== 'om-sekjen' && m.id !== 'om-bendum'
-      ),
-    [kesekjenanBendahara]
-  );
-  const sekretariat = useMemo(
-    () =>
-      orgMembers
-        .filter((m) => m.level === 'Sekretariat')
-        .sort((a, b) => a.order - b.order),
-    []
-  );
-  const divisions = useMemo(
-    () =>
-      DIVISION_CODES.map((code) => {
-        const members = orgMembers
-          .filter((m) => m.divisionCode === code)
-          .sort((a, b) => a.order - b.order);
-        const head = members.find((m) => m.category === 'ketua-bidang');
-        const staff = members.filter((m) => m.category === 'anggota-bidang');
-        const name = head?.divisionName ?? members[0]?.divisionName ?? `Bidang ${code}`;
-        return { code, name, head, staff, total: members.length };
-      }),
-    []
-  );
+  const penasihat = orgMembers
+    .filter((m) => m.level === 'Dewan Penasihat')
+    .sort((a, b) => a.order - b.order);
+  const penasihatHead = penasihat[0];
+  const penasihatMembers = penasihat.slice(1);
 
-  const totalDewan = pengawas.length + pembina.length + penasihat.length;
-  const totalPimpinan =
-    (ketuaUmum ? 1 : 0) +
-    wakilKetuaUmum.length +
-    kesekjenanBendahara.length +
-    sekretariat.length;
-  const totalBidang = divisions.reduce((sum, d) => sum + d.total, 0);
+  const wakilKetuaUmum = orgMembers
+    .filter((m) => m.level === 'Wakil Ketua Umum')
+    .sort((a, b) => a.order - b.order);
 
-  const stepperTiers: OrgTierItem[] = useMemo(
-    () => [
-      {
-        tier: 1,
-        id: 'tier-1',
-        roman: 'I',
-        label: 'Dewan Pengawas',
-        role: 'Pengawas',
-        icon: Shield,
-        count: pengawas.length,
-      },
-      {
-        tier: 2,
-        id: 'tier-2',
-        roman: 'II',
-        label: 'Dewan Pembina',
-        role: 'Pembina',
-        icon: Landmark,
-        count: pembina.length,
-      },
-      {
-        tier: 3,
-        id: 'tier-3',
-        roman: 'III',
-        label: 'Dewan Penasihat',
-        role: 'Penasihat',
-        icon: Compass,
-        count: penasihat.length,
-      },
-      {
-        tier: 4,
-        id: 'tier-4',
-        roman: 'IV',
-        label: 'Ketua Umum & Waketum',
-        role: 'Pimpinan Utama',
-        icon: Crown,
-        count: (ketuaUmum ? 1 : 0) + wakilKetuaUmum.length,
-      },
-      {
-        tier: 5,
-        id: 'tier-5',
-        roman: 'V',
-        label: 'Kesekjenan & Sekretariat',
-        role: 'Kesekjenan, Bendahara',
-        icon: Briefcase,
-        count: kesekjenanBendahara.length + sekretariat.length,
-      },
-      {
-        tier: 6,
-        id: 'tier-6',
-        roman: 'VI',
-        label: 'Bidang I–VIII',
-        role: 'Bidang Kepengurusan',
-        icon: Layers,
-        count: totalBidang,
-      },
-    ],
-    [
-      pengawas.length,
-      pembina.length,
-      penasihat.length,
-      ketuaUmum,
-      wakilKetuaUmum.length,
-      kesekjenanBendahara.length,
-      sekretariat.length,
-      totalBidang,
-    ]
-  );
+  const kesekjenanBendahara = orgMembers
+    .filter((m) => m.level === 'Kesekjenan & Bendahara')
+    .sort((a, b) => a.order - b.order);
 
-  const tierContainerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: shouldReduceMotion
-        ? { duration: 0 }
-        : { staggerChildren: 0.06, delayChildren: 0.04 },
-    },
-  };
+  const sekretariat = orgMembers
+    .filter((m) => m.level === 'Sekretariat')
+    .sort((a, b) => a.order - b.order);
 
-  const cardCascadeVariants = {
-    hidden: shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 18, scale: 0.98 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      scale: 1,
-      transition: shouldReduceMotion
-        ? { duration: 0.1 }
-        : { duration: 0.4, ease: [0.16, 1, 0.3, 1] as const },
-    },
-  };
+  const divisions: DivisionGroup[] = DIVISION_CODES.map((code) => {
+    const members = orgMembers
+      .filter((m) => m.divisionCode === code)
+      .sort((a, b) => a.order - b.order);
+    const head = members.find((m) => m.category === 'ketua-bidang');
+    const staff = members.filter((m) => m.category === 'anggota-bidang');
+    const name = head?.divisionName ?? members[0]?.divisionName ?? `Bidang ${code}`;
+    return { code, name, head, staff };
+  });
 
-  useEffect(() => {
-    const tierRefs = [
-      { tier: 1, ref: tier1Ref },
-      { tier: 2, ref: tier2Ref },
-      { tier: 3, ref: tier3Ref },
-      { tier: 4, ref: tier4Ref },
-      { tier: 5, ref: tier5Ref },
-      { tier: 6, ref: tier6Ref },
-    ];
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visibleEntries = entries.filter((e) => e.isIntersecting);
-        if (visibleEntries.length > 0) {
-          visibleEntries.sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-          const id = visibleEntries[0].target.id;
-          const match = tierRefs.find((t) => `tier-${t.tier}` === id);
-          if (match) setActiveTier(match.tier);
-        }
-      },
-      {
-        rootMargin: '-20% 0px -30% 0px',
-        threshold: [0.1, 0.25, 0.5, 0.75],
-      }
-    );
-
-    tierRefs.forEach(({ ref }) => {
-      if (ref.current) observer.observe(ref.current);
-    });
-
-    return () => observer.disconnect();
-  }, [activeFilter]);
-
-  const handleSelectTierFromStepper = (tierNum: number) => {
-    setActiveTier(tierNum);
-    if (activeFilter !== 'all') {
-      if (tierNum <= 3 && activeFilter !== 'dewan') setActiveFilter('all');
-      if ((tierNum === 4 || tierNum === 5) && activeFilter !== 'pimpinan') setActiveFilter('all');
-      if (tierNum === 6 && activeFilter !== 'bidang') setActiveFilter('all');
-    }
-  };
-
-  const filterTabs = [
-    {
-      id: 'all' as const,
-      label: 'Seluruh Hierarki',
-      count: orgMembers.length,
-    },
-    {
-      id: 'dewan' as const,
-      label: 'Dewan',
-      count: totalDewan,
-    },
-    {
-      id: 'pimpinan' as const,
-      label: 'Pimpinan & Kesekjenan',
-      count: totalPimpinan,
-    },
-    {
-      id: 'bidang' as const,
-      label: 'Bidang I–VIII',
-      count: totalBidang,
-    },
-  ];
-
-  const renderTierBadge = ({
-    active,
-    icon: Icon,
-    label,
-    tone,
-  }: {
-    active: boolean;
-    icon: typeof Landmark;
-    label: string;
-    tone: 'amber' | 'sky' | 'violet' | 'navy' | 'teal' | 'blue';
-  }) => {
-    const tones = {
-      amber: active
-        ? 'bg-amber-100 text-amber-950 border-2 border-amber-400 ring-2 ring-amber-400/40 shadow-xl shadow-amber-500/20 scale-[1.02]'
-        : 'bg-amber-50 text-amber-950 border border-amber-300 shadow-sm',
-      sky: active
-        ? 'bg-sky-100 text-sky-950 border-2 border-sky-400 ring-2 ring-sky-400/40 shadow-xl shadow-sky-500/20 scale-[1.02]'
-        : 'bg-sky-50 text-sky-950 border border-sky-300 shadow-sm',
-      violet: active
-        ? 'bg-violet-100 text-indigo-950 border-2 border-violet-400 ring-2 ring-violet-400/40 shadow-xl shadow-violet-500/20 scale-[1.02]'
-        : 'bg-violet-50 text-indigo-950 border border-violet-300 shadow-sm',
-      navy: active
-        ? 'bg-navy text-white border border-amber-400/80 ring-2 ring-amber-400/50 shadow-xl shadow-amber-500/20 scale-[1.02]'
-        : 'bg-navy text-white border border-[#087BEB]/40 shadow-lg shadow-navy/25',
-      teal: active
-        ? 'bg-emerald-100 text-emerald-950 border-2 border-emerald-400 ring-2 ring-emerald-400/40 shadow-xl shadow-emerald-500/20 scale-[1.02]'
-        : 'bg-emerald-50 text-emerald-950 border border-emerald-300 shadow-sm',
-      blue: active
-        ? 'bg-blue-100 text-blue-950 border-2 border-[#087BEB] ring-2 ring-cyan-400/40 shadow-xl shadow-[#087BEB]/25 scale-[1.02]'
-        : 'bg-blue-50 text-blue-950 border border-blue-300 shadow-sm',
-    };
-
-    return (
-      <div className="flex items-center justify-center gap-3 mb-8">
-        <span className="h-px bg-gradient-to-r from-transparent via-slate-300 to-slate-400 w-8 sm:w-24" />
-        <div
-          className={cn(
-            'inline-flex items-center gap-2 px-4 sm:px-5 py-2 rounded-full transition-all duration-300',
-            tones[tone]
-          )}
-        >
-          <Icon className="w-4 h-4 shrink-0" />
-          <span className="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-center">
-            {label}
-          </span>
-          {active && <Sparkles className="w-3.5 h-3.5 text-amber-500 animate-pulse shrink-0" />}
-        </div>
-        <span className="h-px bg-gradient-to-l from-transparent via-slate-300 to-slate-400 w-8 sm:w-24" />
-      </div>
-    );
-  };
+  const divisionByCode = Object.fromEntries(
+    divisions.map((div) => [div.code, div])
+  ) as Record<OrgDivisionCode, DivisionGroup>;
 
   return (
     <section
       id="struktur-hirarki"
-      className="relative py-16 md:py-20 lg:py-24 bg-surface-sky border-b border-surface-border"
+      className="py-14 md:py-20 bg-surface-sky border-b border-surface-border scroll-mt-20"
     >
-      <OrgTierStepper
-        tiers={stepperTiers}
-        activeTier={activeTier}
-        onSelectTier={handleSelectTierFromStepper}
-      />
-
       <div className="container-main">
         <ScrollReveal>
-          <div className="max-w-3xl mb-10">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-md text-xs font-bold bg-blue-100 text-[#087BEB] mb-3 border border-blue-200">
-              <Sparkles className="w-3.5 h-3.5" />
-              Kepengurusan PERIKLINDO Periode 2026–2031
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8 md:mb-10">
+            <div className="max-w-3xl">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md text-xs font-bold bg-blue-100 text-[#087BEB] mb-3 border border-blue-200">
+                Bagan Resmi Periode 2026–2031
+              </div>
+              <SectionHeader
+                title="Bagan Struktur Organisasi Resmi"
+                subtitle={`Susunan lengkap ${orgMembers.length} pengurus PERIKLINDO Periode 2026–2031 sesuai dokumen resmi organisasi, dilengkapi berkas PDF siap unduh.`}
+              />
             </div>
-            <SectionHeader
-              title="Bagan Struktur Organisasi Resmi"
-              subtitle="Susunan hierarki kepengurusan PERIKLINDO Periode 2026–2031 meliputi Dewan Pengawas, Dewan Pembina, Dewan Penasihat, Ketua Umum, Wakil Ketua Umum, Kesekjenan, Bendahara, Sekretariat, dan delapan bidang kepengurusan (Bidang I–VIII)."
-            />
+
+            <a
+              href={PDF_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-navy text-white text-xs sm:text-sm font-bold hover:bg-navy-light active:scale-[0.98] transition-all duration-150 min-h-[44px] whitespace-nowrap shadow-md shadow-navy/15 self-start md:self-end"
+            >
+              <FileDown className="w-4 h-4 text-sky-300 shrink-0" />
+              <span>Unduh Bagan Resmi (PDF)</span>
+            </a>
           </div>
         </ScrollReveal>
 
-        <ScrollReveal delay={100}>
-          <div className="flex flex-wrap items-center gap-2 mb-14 p-1.5 bg-white/75 backdrop-blur-sm rounded-xl max-w-max border border-sky-200/90 shadow-xs">
-            {filterTabs.map((tab) => (
-              <button
-                key={tab.id}
-                type="button"
-                onClick={() => setActiveFilter(tab.id)}
-                className={cn(
-                  'px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all duration-150 min-h-[40px] flex items-center gap-2',
-                  activeFilter === tab.id
-                    ? 'bg-navy text-white shadow-sm'
-                    : 'text-slate-600 hover:text-navy hover:bg-surface-ice/80'
-                )}
-              >
-                <span>{tab.label}</span>
-                <span
-                  className={cn(
-                    'text-[11px] px-1.5 py-0.5 rounded-full',
-                    activeFilter === tab.id
-                      ? 'bg-white/20 text-white'
-                      : 'bg-surface-sky text-slate-700'
+        <ScrollReveal delay={80}>
+          <div className="bg-[#06152F] text-white rounded-3xl border border-sky-400/25 shadow-2xl p-5 sm:p-8 lg:p-10">
+            {/* Header Papan Bagan */}
+            <header className="text-center pb-6 sm:pb-8 mb-6 sm:mb-8 border-b border-sky-400/25">
+              <div className="flex justify-center mb-3">
+                <Image
+                  src="/assets/logo/logo-periklindo-putih.png"
+                  alt="Logo PERIKLINDO"
+                  width={120}
+                  height={48}
+                  className="h-11 sm:h-12 w-auto object-contain"
+                />
+              </div>
+              <p className="text-sky-300 text-xs sm:text-sm font-bold tracking-widest uppercase mb-1.5">
+                PERKUMPULAN INDUSTRI KENDARAAN LISTRIK INDONESIA
+              </p>
+              <h3 className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-white tracking-tight font-[family-name:var(--font-heading)]">
+                STRUKTUR ORGANISASI &amp; SUSUNAN PENGURUS PERIODE 2026–2031
+              </h3>
+            </header>
+
+            {/* Bagian A: Pimpinan Organisasi & Dewan */}
+            <div className="mb-6">
+              <h4 className="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-sky-300 mb-3">
+                A. PIMPINAN ORGANISASI &amp; DEWAN
+              </h4>
+
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+                {/* Kiri: Dewan Pembina */}
+                <div className="lg:col-span-4 rounded-2xl border border-sky-400/35 bg-white/[0.04] overflow-hidden flex flex-col order-2 lg:order-1">
+                  <div className="bg-sky-500/20 border-b border-sky-400/25 text-white text-xs sm:text-sm uppercase font-bold tracking-wider text-center py-2.5 px-3">
+                    DEWAN PEMBINA
+                  </div>
+                  <div className="p-4 space-y-2 text-xs sm:text-sm flex-1">
+                    {pembinaHead && (
+                      <p className="text-sky-300 font-bold leading-snug">
+                        Ketua: {pembinaHead.fullName}
+                      </p>
+                    )}
+                    <ul className="space-y-1.5 text-slate-200">
+                      {pembinaMembers.map((member) => (
+                        <li key={member.id} className="flex items-start gap-2 leading-snug">
+                          <span className="text-sky-300 shrink-0" aria-hidden="true">
+                            •
+                          </span>
+                          <span>{member.fullName}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+
+                {/* Tengah: Ketua Umum -> Ketua Dewan Pengawas */}
+                <div className="lg:col-span-4 flex flex-col justify-between gap-3 order-1 lg:order-2">
+                  {ketuaUmum && (
+                    <div className="bg-sky-500/15 border-2 border-sky-400/60 rounded-2xl p-5 text-center shadow-lg shadow-sky-500/10">
+                      <p className="text-xs font-extrabold uppercase tracking-widest text-sky-300 mb-2">
+                        KETUA UMUM
+                      </p>
+                      <p className="text-lg sm:text-xl lg:text-2xl font-extrabold text-white leading-snug font-[family-name:var(--font-heading)]">
+                        {ketuaUmum.fullName}
+                      </p>
+                    </div>
                   )}
-                >
-                  {tab.count}
-                </span>
-              </button>
-            ))}
-          </div>
-        </ScrollReveal>
 
-        <AnimatePresence mode="wait">
-          <div key={activeFilter} className="space-y-4">
-            {/* Tingkat I — Dewan Pengawas (1) */}
-            {(activeFilter === 'all' || activeFilter === 'dewan') && (
-              <div id="tier-1" ref={tier1Ref} className="scroll-mt-24 pt-4">
-                <motion.div
-                  initial={{ opacity: 0, y: 15 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: '-40px' }}
-                  transition={{ duration: 0.4 }}
-                >
-                  {renderTierBadge({
-                    active: activeTier === 1,
-                    icon: Shield,
-                    label: 'Dewan Pengawas',
-                    tone: 'sky',
-                  })}
-                </motion.div>
-
-                <motion.div
-                  initial="hidden"
-                  whileInView="visible"
-                  viewport={{ once: true, margin: '-40px' }}
-                  variants={tierContainerVariants}
-                  className="max-w-md mx-auto"
-                >
-                  {pengawas.map((member) => (
-                    <motion.div key={member.id} variants={cardCascadeVariants} className="h-full">
-                      <OrgMemberCard member={member} />
-                    </motion.div>
-                  ))}
-                </motion.div>
-
-                {activeFilter === 'all' && (
-                  <OrgConnectorBeam
-                    label="Arahan Strategis & Pembinaan Kelembagaan"
-                    isActive={activeTier >= 2}
-                  />
-                )}
-              </div>
-            )}
-
-            {/* Tingkat II — Dewan Pembina (5) */}
-            {(activeFilter === 'all' || activeFilter === 'dewan') && (
-              <div id="tier-2" ref={tier2Ref} className="scroll-mt-24 pt-4">
-                <motion.div
-                  initial={{ opacity: 0, y: 15 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: '-40px' }}
-                  transition={{ duration: 0.4 }}
-                >
-                  {renderTierBadge({
-                    active: activeTier === 2,
-                    icon: Landmark,
-                    label: 'Dewan Pembina',
-                    tone: 'amber',
-                  })}
-                </motion.div>
-
-                <motion.div
-                  initial="hidden"
-                  whileInView="visible"
-                  viewport={{ once: true, margin: '-40px' }}
-                  variants={tierContainerVariants}
-                  className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto"
-                >
-                  {pembina.map((member) => (
-                    <motion.div key={member.id} variants={cardCascadeVariants} className="h-full">
-                      <OrgMemberCard member={member} />
-                    </motion.div>
-                  ))}
-                </motion.div>
-
-                {activeFilter === 'all' && (
-                  <OrgConnectorBeam
-                    label="Pertimbangan & Masukan Strategis"
-                    isActive={activeTier >= 3}
-                  />
-                )}
-              </div>
-            )}
-
-            {/* Tingkat III — Dewan Penasihat (8) */}
-            {(activeFilter === 'all' || activeFilter === 'dewan') && (
-              <div id="tier-3" ref={tier3Ref} className="scroll-mt-24 pt-4">
-                <motion.div
-                  initial={{ opacity: 0, y: 15 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: '-40px' }}
-                  transition={{ duration: 0.4 }}
-                >
-                  {renderTierBadge({
-                    active: activeTier === 3,
-                    icon: Compass,
-                    label: 'Dewan Penasihat',
-                    tone: 'violet',
-                  })}
-                </motion.div>
-
-                <motion.div
-                  initial="hidden"
-                  whileInView="visible"
-                  viewport={{ once: true, margin: '-40px' }}
-                  variants={tierContainerVariants}
-                  className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"
-                >
-                  {penasihat.map((member) => (
-                    <motion.div key={member.id} variants={cardCascadeVariants} className="h-full">
-                      <OrgMemberCard member={member} />
-                    </motion.div>
-                  ))}
-                </motion.div>
-
-                {activeFilter === 'all' && (
-                  <OrgConnectorBeam
-                    label="Garis Komando Pimpinan Organisasi"
-                    isActive={activeTier >= 4}
-                  />
-                )}
-              </div>
-            )}
-
-            {/* Tingkat IV — Ketua Umum & Wakil Ketua Umum (7) */}
-            {(activeFilter === 'all' || activeFilter === 'pimpinan') && (
-              <div id="tier-4" ref={tier4Ref} className="scroll-mt-24 pt-4">
-                <motion.div
-                  initial={{ opacity: 0, y: 15 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: '-40px' }}
-                  transition={{ duration: 0.4 }}
-                >
-                  {renderTierBadge({
-                    active: activeTier === 4,
-                    icon: Crown,
-                    label: 'Ketua Umum & Wakil Ketua Umum',
-                    tone: 'navy',
-                  })}
-                </motion.div>
-
-                {ketuaUmum && (
-                  <div className="max-w-md mx-auto mb-8">
-                    <motion.div
-                      initial="hidden"
-                      whileInView="visible"
-                      viewport={{ once: true, margin: '-40px' }}
-                      variants={cardCascadeVariants}
-                    >
-                      <OrgMemberCard member={ketuaUmum} featured />
-                    </motion.div>
+                  <div className="flex justify-center" aria-hidden="true">
+                    <ArrowDown className="w-5 h-5 text-sky-400" />
                   </div>
-                )}
 
-                <div className="mb-4 text-center">
-                  <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-white/85 border border-sky-200/80 text-navy shadow-2xs">
-                    Wakil Ketua Umum
-                  </span>
+                  {ketuaDewanPengawas && (
+                    <div className="bg-white/[0.05] border border-sky-400/35 rounded-2xl p-4 text-center">
+                      <p className="text-xs font-extrabold uppercase tracking-widest text-sky-300 mb-2">
+                        KETUA DEWAN PENGAWAS
+                      </p>
+                      <div
+                        className="h-0.5 w-full bg-gradient-to-r from-transparent via-sky-400/50 to-transparent mb-2.5"
+                        aria-hidden="true"
+                      />
+                      <p className="text-sm sm:text-base font-bold text-white leading-snug">
+                        {ketuaDewanPengawas.fullName}
+                      </p>
+                    </div>
+                  )}
                 </div>
 
-                <motion.div
-                  initial="hidden"
-                  whileInView="visible"
-                  viewport={{ once: true, margin: '-40px' }}
-                  variants={tierContainerVariants}
-                  className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto"
-                >
-                  {wakilKetuaUmum.map((member) => (
-                    <motion.div key={member.id} variants={cardCascadeVariants} className="h-full">
-                      <OrgMemberCard member={member} />
-                    </motion.div>
-                  ))}
-                </motion.div>
-
-                {activeFilter === 'all' && (
-                  <OrgConnectorBeam
-                    label="Koordinasi Kesekjenan, Bendahara & Sekretariat"
-                    isActive={activeTier >= 5}
-                  />
-                )}
-              </div>
-            )}
-
-            {/* Tingkat V — Kesekjenan, Bendahara & Sekretariat (7) */}
-            {(activeFilter === 'all' || activeFilter === 'pimpinan') && (
-              <div id="tier-5" ref={tier5Ref} className="scroll-mt-24 pt-4">
-                <motion.div
-                  initial={{ opacity: 0, y: 15 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: '-40px' }}
-                  transition={{ duration: 0.4 }}
-                >
-                  {renderTierBadge({
-                    active: activeTier === 5,
-                    icon: Briefcase,
-                    label: 'Kesekjenan, Bendahara & Sekretariat',
-                    tone: 'teal',
-                  })}
-                </motion.div>
-
-                {/* Baris Utama Sejajar: Sekretaris Jenderal & Bendahara Umum */}
-                <motion.div
-                  initial="hidden"
-                  whileInView="visible"
-                  viewport={{ once: true, margin: '-40px' }}
-                  variants={tierContainerVariants}
-                  className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto mb-6"
-                >
-                  {sekjenBendum.map((member) => (
-                    <motion.div key={member.id} variants={cardCascadeVariants} className="h-full">
-                      <OrgMemberCard member={member} />
-                    </motion.div>
-                  ))}
-                </motion.div>
-
-                {/* Baris Pendamping: Wasekjen I, Wasekjen II & Asisten Bendahara */}
-                <motion.div
-                  initial="hidden"
-                  whileInView="visible"
-                  viewport={{ once: true, margin: '-40px' }}
-                  variants={tierContainerVariants}
-                  className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 max-w-5xl mx-auto mb-8"
-                >
-                  {pendampingKesekjenan.map((member) => (
-                    <motion.div key={member.id} variants={cardCascadeVariants} className="h-full">
-                      <OrgMemberCard member={member} />
-                    </motion.div>
-                  ))}
-                </motion.div>
-
-                <div className="max-w-3xl mx-auto rounded-2xl border border-sky-200/80 bg-white/95 shadow-sm shadow-navy/[0.04] p-5 sm:p-6">
-                  <div className="mb-4">
-                    <span className="text-xs font-extrabold uppercase tracking-wider text-navy">
-                      Sekretariat
-                    </span>
+                {/* Kanan: Dewan Penasihat */}
+                <div className="lg:col-span-4 rounded-2xl border border-sky-400/35 bg-white/[0.04] overflow-hidden flex flex-col order-3">
+                  <div className="bg-sky-500/20 border-b border-sky-400/25 text-white text-xs sm:text-sm uppercase font-bold tracking-wider text-center py-2.5 px-3">
+                    DEWAN PENASIHAT
                   </div>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    {sekretariat.map((member) => (
-                      <OrgMemberCard key={member.id} member={member} compact />
-                    ))}
+                  <div className="p-4 space-y-2 text-xs sm:text-sm flex-1">
+                    {penasihatHead && (
+                      <p className="text-sky-300 font-bold leading-snug">
+                        Ketua: {penasihatHead.fullName}
+                      </p>
+                    )}
+                    <ul className="space-y-1.5 text-slate-200">
+                      {penasihatMembers.map((member) => (
+                        <li key={member.id} className="flex items-start gap-2 leading-snug">
+                          <span className="text-sky-300 shrink-0" aria-hidden="true">
+                            •
+                          </span>
+                          <span>{member.fullName}</span>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
                 </div>
-
-                {activeFilter === 'all' && (
-                  <OrgConnectorBeam
-                    label="Distribusi Bidang-Bidang Kepengurusan (I–VIII)"
-                    isActive={activeTier >= 6}
-                  />
-                )}
               </div>
-            )}
 
-            {/* Tingkat VI — Bidang-Bidang Kepengurusan I–VIII (37) */}
-            {(activeFilter === 'all' || activeFilter === 'bidang') && (
-              <div id="tier-6" ref={tier6Ref} className="scroll-mt-24 pt-4">
-                <motion.div
-                  initial={{ opacity: 0, y: 15 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: '-40px' }}
-                  transition={{ duration: 0.4 }}
-                >
-                  {renderTierBadge({
-                    active: activeTier === 6,
-                    icon: Layers,
-                    label: 'Bidang-Bidang Kepengurusan (I–VIII)',
-                    tone: 'blue',
-                  })}
-                </motion.div>
+              {/* Garis konektor horizontal putus-putus di bawah Bagian A (lg+) */}
+              <div className="hidden lg:block mt-4 px-16" aria-hidden="true">
+                <div className="relative h-4">
+                  <div className="absolute inset-x-0 bottom-0 border-t-2 border-dashed border-sky-400/40" />
+                  <div className="absolute left-0 top-0 bottom-0 border-l-2 border-dashed border-sky-400/40" />
+                  <div className="absolute left-1/2 -translate-x-1/2 top-0 bottom-0 border-l-2 border-dashed border-sky-400/40" />
+                  <div className="absolute right-0 top-0 bottom-0 border-l-2 border-dashed border-sky-400/40" />
+                </div>
+              </div>
+            </div>
 
-                <div className="space-y-8">
-                  {divisions.map((div) => (
+            {/* Bagian B: Wakil Ketua Umum */}
+            <div className="mb-6">
+              <h4 className="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-sky-300 mb-3">
+                B. WAKIL KETUA UMUM
+              </h4>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
+                {wakilKetuaUmum.map((member) => (
+                  <div
+                    key={member.id}
+                    className="rounded-xl border border-sky-400/35 bg-white/[0.04] px-3 py-3 text-center flex flex-col justify-center min-h-[74px]"
+                  >
+                    <p className="text-[10px] text-sky-300 uppercase font-bold tracking-wider mb-1">
+                      WAKIL KETUA UMUM
+                    </p>
+                    <p className="text-sm font-bold text-white leading-snug">
+                      {member.fullName}
+                    </p>
+                  </div>
+                ))}
+              </div>
+
+              {/* Konektor halus menuju Bagian C */}
+              <div className="hidden lg:flex items-center justify-between px-12 mt-3" aria-hidden="true">
+                <ArrowDown className="w-4 h-4 text-sky-400/80" />
+                <div className="flex-1 mx-3 border-t border-sky-400/40" />
+                <ArrowDown className="w-4 h-4 text-sky-400/80" />
+              </div>
+              <div className="flex lg:hidden justify-center mt-3" aria-hidden="true">
+                <ArrowDown className="w-4 h-4 text-sky-400/80" />
+              </div>
+            </div>
+
+            {/* Bagian C: Kesekjenan, Bendahara & Kesekretariatan */}
+            <div className="mb-6">
+              <h4 className="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-sky-300 mb-3">
+                C. KESEKJENAN, BENDAHARA &amp; KESEKRETARIATAN
+              </h4>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+                {kesekjenanBendahara.map((member) => {
+                  const isPrimary =
+                    member.id === 'om-sekjen' || member.id === 'om-bendum';
+
+                  return (
                     <div
-                      key={div.code}
-                      className="rounded-2xl border border-sky-200/80 bg-white/95 p-5 sm:p-6 lg:p-8 shadow-sm shadow-navy/[0.04]"
-                    >
-                      <div className="flex flex-wrap items-center gap-3 pb-5 mb-6 border-b border-slate-100">
-                        <span className="inline-flex items-center justify-center px-3 py-1 rounded-lg bg-[#087BEB]/10 text-[#087BEB] border border-[#087BEB]/20 text-xs font-extrabold uppercase tracking-wider shrink-0">
-                          Bidang {div.code}
-                        </span>
-                        <h3 className="text-base sm:text-lg font-bold text-navy leading-snug">
-                          {div.name}
-                        </h3>
-                      </div>
-
-                      {div.head && (
-                        <div className="mb-6">
-                          <OrgMemberCard member={div.head} horizontal />
-                        </div>
+                      key={member.id}
+                      className={cn(
+                        'rounded-xl overflow-hidden flex flex-col text-center',
+                        isPrimary
+                          ? 'border border-sky-400/55 bg-sky-500/10'
+                          : 'border border-sky-400/35 bg-white/[0.04]'
                       )}
-
-                      <div>
-                        <p className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">
-                          Anggota Bidang {div.code}
-                        </p>
-                        <div
-                          className={cn(
-                            'grid grid-cols-1 sm:grid-cols-2 gap-3.5',
-                            div.staff.length >= 3 && 'lg:grid-cols-3'
-                          )}
-                        >
-                          {div.staff.map((member) => (
-                            <OrgMemberCard
-                              key={member.id}
-                              member={member}
-                              compact
-                              hidePosition
-                            />
-                          ))}
-                        </div>
+                    >
+                      <div
+                        className={cn(
+                          'px-3 py-2 text-[11px] font-extrabold uppercase tracking-wider',
+                          isPrimary
+                            ? 'bg-sky-500/20 text-white border-b border-sky-400/25'
+                            : 'text-sky-300 pt-3 pb-1'
+                        )}
+                      >
+                        {member.position.toUpperCase()}
                       </div>
+                      <div className="px-3 py-2.5 flex-1 flex items-center justify-center">
+                        <p className="text-sm font-bold text-white leading-snug">
+                          {member.fullName}
+                        </p>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              {/* Panah vertikal kecil menuju bar Sekretariat */}
+              <div className="flex justify-center lg:justify-start lg:pl-16 my-2.5" aria-hidden="true">
+                <ArrowDown className="w-4 h-4 text-sky-400/80" />
+              </div>
+
+              {/* Bar Full-Width Sekretariat */}
+              <div className="rounded-xl border border-sky-400/40 bg-sky-500/10 px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                <span className="font-extrabold text-sky-300 uppercase tracking-wider text-xs shrink-0">
+                  SEKRETARIAT
+                </span>
+                <div className="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-3 text-xs sm:text-sm text-slate-200">
+                  {sekretariat.map((member, index) => (
+                    <div key={member.id} className="flex items-center gap-2 sm:gap-3">
+                      {index > 0 && (
+                        <span
+                          className="hidden sm:inline text-sky-400 font-bold"
+                          aria-hidden="true"
+                        >
+                          •
+                        </span>
+                      )}
+                      <span>
+                        {member.position}:{' '}
+                        <strong className="text-sky-300 font-bold">
+                          {member.fullName}
+                        </strong>
+                      </span>
                     </div>
                   ))}
                 </div>
               </div>
-            )}
+
+              {/* Panah distribusi menuju Bagian D */}
+              <div
+                className="hidden xl:grid xl:grid-cols-4 gap-4 mt-3 text-center"
+                aria-hidden="true"
+              >
+                {[0, 1, 2, 3].map((col) => (
+                  <div key={col} className="flex justify-center">
+                    <ArrowDown className="w-4 h-4 text-sky-400/80" />
+                  </div>
+                ))}
+              </div>
+              <div className="flex xl:hidden justify-center mt-3" aria-hidden="true">
+                <ArrowDown className="w-4 h-4 text-sky-400/80" />
+              </div>
+            </div>
+
+            {/* Bagian D: Bidang-Bidang Kepengurusan (I-VIII) */}
+            <div>
+              <h4 className="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-sky-300 mb-3">
+                D. BIDANG–BIDANG KEPENGURUSAN (I–VIII)
+              </h4>
+
+              {/* Desktop xl+: 4 kolom berpasangan persis PDF (I/V, II/VI, III/VII, IV/VIII) */}
+              <div className="hidden xl:grid xl:grid-cols-4 gap-4 items-stretch">
+                {DESKTOP_DIVISION_COLUMNS.map(([topCode, bottomCode]) => (
+                  <div key={`${topCode}-${bottomCode}`} className="flex flex-col gap-4">
+                    <DivisionBox division={divisionByCode[topCode]} />
+                    <DivisionBox
+                      division={divisionByCode[bottomCode]}
+                      className="flex-1"
+                    />
+                  </div>
+                ))}
+              </div>
+
+              {/* Mobile & Tablet (< xl): urutan alami Bidang I sampai VIII */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 xl:hidden">
+                {divisions.map((division) => (
+                  <DivisionBox key={division.code} division={division} />
+                ))}
+              </div>
+            </div>
           </div>
-        </AnimatePresence>
+        </ScrollReveal>
       </div>
     </section>
   );

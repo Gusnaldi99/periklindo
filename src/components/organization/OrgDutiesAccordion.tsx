@@ -149,7 +149,7 @@ export default function OrgDutiesAccordion() {
   const collapseAll = () => setOpenIds({});
 
   return (
-    <section id="tupoksi" className="py-16 md:py-20 lg:py-24 bg-surface-sky border-b border-surface-border">
+    <section id="tupoksi" className="py-16 md:py-20 lg:py-24 bg-surface-ice border-b border-surface-border scroll-mt-20">
       <div className="container-main">
         <ScrollReveal>
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12">

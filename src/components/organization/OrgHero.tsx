@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowDown, Layers, ShieldCheck } from 'lucide-react';
+import { ArrowDown, FileDown, Layers, ShieldCheck } from 'lucide-react';
 import ScrollReveal from '@/components/shared/ScrollReveal';
 import { orgMembers } from '@/data/mock-data';
 
@@ -74,8 +74,8 @@ export default function OrgHero() {
 
           <ScrollReveal delay={260}>
             <p className="text-base sm:text-lg md:text-xl text-slate-300 leading-relaxed mb-8 max-w-3xl font-normal">
-              Susunan kepengurusan Dewan Pengawas, Dewan Pembina, Dewan Penasihat,
-              Ketua Umum, Wakil Ketua Umum, Kesekjenan, Bendahara, Sekretariat, serta
+              Susunan kepengurusan Dewan Pembina, Ketua Umum, Ketua Dewan Pengawas,
+              Dewan Penasihat, Wakil Ketua Umum, Kesekjenan, Bendahara, Sekretariat, serta
               delapan bidang kepengurusan (Bidang I–VIII) Perkumpulan Industri Kendaraan
               Listrik Indonesia.
             </p>
@@ -87,8 +87,18 @@ export default function OrgHero() {
                 href="#struktur-hirarki"
                 className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#087BEB] text-white font-semibold text-sm hover:bg-[#0669c9] active:scale-[0.98] transition-all duration-150 min-h-[44px] shadow-md shadow-[#087BEB]/25"
               >
-                <span>Jelajahi Hierarki Pengurus</span>
+                <span>Lihat Bagan Struktur</span>
                 <ArrowDown className="w-4 h-4" />
+              </a>
+
+              <a
+                href="/assets/documents/struktur-organisasi-periklindo-2026-2031.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full border border-sky-400/40 bg-sky-500/15 text-sky-100 font-semibold text-sm hover:bg-sky-500/25 active:scale-[0.98] transition-all duration-150 min-h-[44px]"
+              >
+                <FileDown className="w-4 h-4 text-sky-300" />
+                <span>Unduh PDF Resmi</span>
               </a>
 
               <a
@@ -96,7 +106,7 @@ export default function OrgHero() {
                 className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full border border-white/15 bg-white/5 text-slate-200 font-semibold text-sm hover:bg-white/10 active:scale-[0.98] transition-all duration-150 min-h-[44px]"
               >
                 <Layers className="w-4 h-4 text-slate-400" />
-                <span>Lihat Bidang I–VIII</span>
+                <span>Lihat Tugas Bidang I–VIII</span>
               </a>
             </div>
           </ScrollReveal>
@@ -105,17 +115,17 @@ export default function OrgHero() {
         <ScrollReveal delay={380}>
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 pt-8 border-t border-white/10">
             <div className="bg-white/5 border border-white/10 rounded-xl p-4 backdrop-blur-sm">
-              <p className="font-[family-name:var(--font-heading)] text-2xl font-extrabold text-sky-300 mb-0.5">
-                {pengawasCount}
-              </p>
-              <p className="text-xs text-slate-400 font-medium">Ketua Dewan Pengawas</p>
-            </div>
-
-            <div className="bg-white/5 border border-white/10 rounded-xl p-4 backdrop-blur-sm">
               <p className="font-[family-name:var(--font-heading)] text-2xl font-extrabold text-amber-300 mb-0.5">
                 {pembinaCount}
               </p>
               <p className="text-xs text-slate-400 font-medium">Dewan Pembina</p>
+            </div>
+
+            <div className="bg-white/5 border border-white/10 rounded-xl p-4 backdrop-blur-sm">
+              <p className="font-[family-name:var(--font-heading)] text-2xl font-extrabold text-sky-300 mb-0.5">
+                {pengawasCount}
+              </p>
+              <p className="text-xs text-slate-400 font-medium">Ketua Dewan Pengawas</p>
             </div>
 
             <div className="bg-white/5 border border-white/10 rounded-xl p-4 backdrop-blur-sm">

@@ -7,7 +7,7 @@ import OrgCta from '@/components/organization/OrgCta';
 export const metadata: Metadata = {
   title: 'Struktur Organisasi | PERIKLINDO - Perkumpulan Industri Kendaraan Listrik Indonesia',
   description:
-    'Kepengurusan PERIKLINDO Periode 2026–2031: Dewan Pengawas, Dewan Pembina, Dewan Penasihat, Ketua Umum Jenderal TNI (Purn.) Dr. Moeldoko, Wakil Ketua Umum, Kesekjenan, Bendahara, Sekretariat, dan Bidang I–VIII.',
+    'Kepengurusan PERIKLINDO Periode 2026–2031: Pimpinan Organisasi & Dewan (Dewan Pembina, Ketua Umum Jenderal TNI (Purn.) Dr. Moeldoko, Ketua Dewan Pengawas, Dewan Penasihat), Wakil Ketua Umum, Kesekjenan, Bendahara, Sekretariat, dan Bidang I–VIII.',
   keywords: [
     'Struktur Organisasi Periklindo',
     'Pengurus Periklindo',
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Kepengurusan PERIKLINDO Periode 2026–2031',
     description:
-      'Susunan kepengurusan resmi Perkumpulan Industri Kendaraan Listrik Indonesia Periode 2026–2031, meliputi Dewan Pengawas, Dewan Pembina, Dewan Penasihat, Pimpinan, dan Bidang I–VIII.',
+      'Susunan kepengurusan resmi Perkumpulan Industri Kendaraan Listrik Indonesia Periode 2026–2031, meliputi Pimpinan Organisasi & Dewan, Wakil Ketua Umum, Kesekjenan, Bendahara, Sekretariat, dan Bidang I–VIII.',
     type: 'website',
     locale: 'id_ID',
   },
