@@ -6,6 +6,7 @@ import { useReducedMotion } from 'motion/react';
 import { ZoomIn } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import type { GalleryPhoto } from '@/types';
+import { isRemoteGalleryImage } from './utils';
 
 interface JustifiedPhotoGridProps {
   photos: GalleryPhoto[];
@@ -186,6 +187,7 @@ export default function JustifiedPhotoGrid({
                 quality={70}
                 decoding="async"
                 loading={index < 6 ? 'eager' : 'lazy'}
+                unoptimized={isRemoteGalleryImage(photo.src)}
                 sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
                 className={cn(
                   'object-cover transition-transform duration-300 ease-out',
@@ -236,6 +238,7 @@ export default function JustifiedPhotoGrid({
                   quality={70}
                   decoding="async"
                   loading={index < 6 ? 'eager' : 'lazy'}
+                  unoptimized={isRemoteGalleryImage(photo.src)}
                   sizes={`${Math.max(160, Math.ceil(width))}px`}
                   className={cn(
                     'object-cover transition-transform duration-300 ease-out',

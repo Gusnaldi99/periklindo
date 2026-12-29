@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { CalendarDays, ChevronLeft, ChevronRight, MapPin, X } from 'lucide-react';
 import type { GalleryCategory, GalleryPhoto } from '@/types';
+import { isRemoteGalleryImage } from './utils';
 
 interface GalleryLightboxModalProps {
   photos: GalleryPhoto[];
@@ -131,6 +132,7 @@ export default function GalleryLightboxModal({
                 fill
                 quality={85}
                 decoding="async"
+                unoptimized={isRemoteGalleryImage(photo.src)}
                 sizes="(max-width: 1024px) 100vw, 1024px"
                 className="object-contain p-2 sm:p-4"
                 priority
