@@ -74,7 +74,7 @@ export default function OrgHero() {
 
           <ScrollReveal delay={260}>
             <p className="text-base sm:text-lg md:text-xl text-slate-300 leading-relaxed mb-8 max-w-3xl font-normal">
-              Susunan kepengurusan Dewan Pembina, Dewan Pengawas, Dewan Penasihat,
+              Susunan kepengurusan Dewan Pengawas, Dewan Pembina, Dewan Penasihat,
               Ketua Umum, Wakil Ketua Umum, Kesekjenan, Bendahara, Sekretariat, serta
               delapan bidang kepengurusan (Bidang I–VIII) Perkumpulan Industri Kendaraan
               Listrik Indonesia.
@@ -105,17 +105,17 @@ export default function OrgHero() {
         <ScrollReveal delay={380}>
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 pt-8 border-t border-white/10">
             <div className="bg-white/5 border border-white/10 rounded-xl p-4 backdrop-blur-sm">
-              <p className="font-[family-name:var(--font-heading)] text-2xl font-extrabold text-amber-300 mb-0.5">
-                {pembinaCount}
-              </p>
-              <p className="text-xs text-slate-400 font-medium">Dewan Pembina</p>
-            </div>
-
-            <div className="bg-white/5 border border-white/10 rounded-xl p-4 backdrop-blur-sm">
               <p className="font-[family-name:var(--font-heading)] text-2xl font-extrabold text-sky-300 mb-0.5">
                 {pengawasCount}
               </p>
               <p className="text-xs text-slate-400 font-medium">Ketua Dewan Pengawas</p>
+            </div>
+
+            <div className="bg-white/5 border border-white/10 rounded-xl p-4 backdrop-blur-sm">
+              <p className="font-[family-name:var(--font-heading)] text-2xl font-extrabold text-amber-300 mb-0.5">
+                {pembinaCount}
+              </p>
+              <p className="text-xs text-slate-400 font-medium">Dewan Pembina</p>
             </div>
 
             <div className="bg-white/5 border border-white/10 rounded-xl p-4 backdrop-blur-sm">

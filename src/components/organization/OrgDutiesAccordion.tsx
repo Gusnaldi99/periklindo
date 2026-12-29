@@ -120,12 +120,10 @@ export default function OrgDutiesAccordion() {
         const head = orgMembers.find(
           (m) => m.divisionCode === cfg.code && m.category === 'ketua-bidang'
         );
-        const memberCount = orgMembers.filter((m) => m.divisionCode === cfg.code).length;
         return {
           ...cfg,
           id: `bidang-${cfg.code.toLowerCase()}`,
           headName: head?.fullName ?? '-',
-          memberCount,
         };
       }),
     []
@@ -204,7 +202,7 @@ export default function OrgDutiesAccordion() {
                       </div>
                       <div className="min-w-0">
                         <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">
-                          Bidang {div.code} &bull; {div.memberCount} Pengurus
+                          Bidang {div.code}
                         </p>
                         <h3 className="text-base sm:text-lg font-bold text-navy leading-snug">
                           {div.name}

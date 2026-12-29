@@ -167,7 +167,7 @@ export default function LeadershipSpotlight() {
               Ingin melihat susunan lengkap seluruh dewan, Wakil Ketua Umum, dan Bidang I–VIII?
             </h4>
             <p className="text-sm text-slate-300">
-              Kunjungi halaman Struktur Organisasi untuk melihat susunan interaktif Dewan Pembina, Dewan Pengawas, Dewan Penasihat, Wakil Ketua Umum, Kesekjenan, Bendahara, Sekretariat, dan delapan bidang kepengurusan.
+              Kunjungi halaman Struktur Organisasi untuk melihat susunan interaktif Dewan Pengawas, Dewan Pembina, Dewan Penasihat, Wakil Ketua Umum, Kesekjenan, Bendahara, Sekretariat, dan delapan bidang kepengurusan.
             </p>
           </div>
           <Link

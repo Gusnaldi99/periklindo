@@ -98,7 +98,7 @@ export default function OrgTierStepper({
                     <div>
                       <p className="text-xs font-bold leading-tight text-white">{item.label}</p>
                       <p className="text-[10px] text-slate-400 font-medium">
-                        {item.role} • {item.count} Pengurus
+                        {item.role}
                       </p>
                     </div>
                   </div>

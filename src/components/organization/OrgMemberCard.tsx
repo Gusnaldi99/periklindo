@@ -11,12 +11,16 @@ interface OrgMemberCardProps {
   member: OrgMember;
   featured?: boolean;
   compact?: boolean;
+  hidePosition?: boolean;
+  horizontal?: boolean;
 }
 
 export default function OrgMemberCard({
   member,
   featured = false,
   compact = false,
+  hidePosition = false,
+  horizontal = false,
 }: OrgMemberCardProps) {
   const shouldReduceMotion = useReducedMotion();
   const [isOpen, setIsOpen] = useState(false);
@@ -68,10 +72,13 @@ export default function OrgMemberCard({
         <button
           type="button"
           onClick={() => setIsOpen(true)}
-          className="group w-full h-full text-left bg-white border border-slate-200 rounded-xl p-4 hover:border-[#087BEB]/50 hover:shadow-md hover:shadow-[#087BEB]/10 transition-all duration-200 flex items-start gap-3.5 cursor-pointer"
+          className={cn(
+            'group w-full h-full text-left bg-white border border-slate-200 rounded-xl hover:border-[#087BEB]/50 hover:bg-blue-50/25 hover:shadow-md hover:shadow-[#087BEB]/10 transition-all duration-200 flex gap-3 cursor-pointer',
+            hidePosition ? 'px-4 py-3.5 items-center' : 'p-4 items-start'
+          )}
           aria-label={`Lihat profil ${member.fullName}`}
         >
-          {hasPhoto && member.photoUrl && (
+          {hasPhoto && member.photoUrl ? (
             <div className="w-11 h-11 rounded-xl bg-slate-100 border border-slate-200 overflow-hidden flex items-center justify-center shrink-0 p-1">
               <Image
                 src={member.photoUrl}
@@ -81,22 +88,84 @@ export default function OrgMemberCard({
                 className="w-full h-full object-contain"
               />
             </div>
+          ) : (
+            hidePosition && (
+              <span
+                className="w-2 h-2 rounded-full bg-[#087BEB]/35 group-hover:bg-[#087BEB] group-hover:scale-125 transition-all duration-200 shrink-0"
+                aria-hidden="true"
+              />
+            )
           )}
 
           <div className="min-w-0 flex-1">
-            <div className="flex items-center justify-between gap-2 mb-1">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
-                {member.position}
-              </span>
-              <span className="text-[10px] font-bold text-slate-400 shrink-0">
-                #{String(member.order).padStart(2, '0')}
-              </span>
-            </div>
+            {!hidePosition && (
+              <div className="mb-1">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                  {member.position}
+                </span>
+              </div>
+            )}
             <h4 className="text-sm font-bold text-navy group-hover:text-[#087BEB] transition-colors leading-snug break-words">
               {member.fullName}
             </h4>
           </div>
         </button>
+      ) : horizontal ? (
+        <motion.button
+          type="button"
+          onClick={() => setIsOpen(true)}
+          whileHover={shouldReduceMotion ? undefined : { y: -3, scale: 1.005 }}
+          transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+          className="group relative w-full text-left bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl hover:shadow-[#087BEB]/10 hover:border-[#087BEB]/40 transition-all duration-300 cursor-pointer"
+          aria-label={`Lihat profil ${member.fullName}`}
+        >
+          <div className="h-1 w-full bg-gradient-to-r from-[#087BEB]/60 via-blue-400/50 to-transparent group-hover:from-[#087BEB] group-hover:via-cyan-400 transition-colors duration-300" />
+
+          <div className="p-5 sm:p-6 grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-8 md:items-center">
+            <div className="md:col-span-6 flex flex-col justify-between gap-3">
+              <div>
+                <div className="flex flex-wrap items-center gap-2 mb-3">
+                  <span className="text-[11px] font-bold uppercase tracking-wider bg-slate-50 text-navy px-2.5 py-1 rounded-md border border-slate-200 inline-flex items-center gap-1">
+                    {member.divisionCode ? `Bidang ${member.divisionCode}` : member.level}
+                  </span>
+                  <span
+                    className={cn(
+                      'inline-flex items-center gap-1.5 text-[11px] font-extrabold tracking-wide px-3 py-1 rounded-lg text-left leading-snug',
+                      getBadgeStyle()
+                    )}
+                  >
+                    {member.position}
+                  </span>
+                </div>
+
+                <h3 className="text-lg sm:text-xl font-bold text-navy group-hover:text-[#087BEB] transition-colors duration-150 leading-snug break-words">
+                  {member.fullName}
+                </h3>
+              </div>
+
+              <div className="flex items-center gap-2 text-xs text-slate-500 pt-1">
+                <span className="inline-flex items-center gap-1.5 font-medium text-emerald-700">
+                  <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
+                  <span>Pengurus Resmi</span>
+                </span>
+                <span className="text-slate-300" aria-hidden="true">
+                  &bull;
+                </span>
+                <span className="font-bold text-navy text-[11px] tracking-wider uppercase">
+                  2026–2031
+                </span>
+              </div>
+            </div>
+
+            {member.description && (
+              <div className="md:col-span-6 pt-4 md:pt-0 border-t md:border-t-0 md:border-l border-slate-200/80 md:pl-7">
+                <p className="text-sm text-slate-600 leading-relaxed">
+                  {member.description}
+                </p>
+              </div>
+            )}
+          </div>
+        </motion.button>
       ) : (
         <motion.button
           type="button"
@@ -147,15 +216,12 @@ export default function OrgMemberCard({
             )}
 
             <div className="p-5 sm:p-6">
-              <div className="flex items-center justify-between gap-2 mb-4">
+              <div className="flex items-center gap-2 mb-4">
                 <span className="text-[11px] font-bold uppercase tracking-wider bg-slate-50 text-navy px-2.5 py-1 rounded-md border border-slate-200 inline-flex items-center gap-1">
                   {featured && (
                     <Sparkles className="w-3 h-3 text-amber-500 fill-amber-500" />
                   )}
                   {member.divisionCode ? `Bidang ${member.divisionCode}` : member.level}
-                </span>
-                <span className="text-xs font-black tracking-tight text-slate-400/90 bg-slate-50 px-2 py-0.5 rounded-md border border-slate-200/70 shrink-0">
-                  #{String(member.order).padStart(2, '0')}
                 </span>
               </div>
 

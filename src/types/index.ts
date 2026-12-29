@@ -56,8 +56,8 @@ export interface SocialMediaPost {
 }
 
 export type OrgMemberLevel =
-  | 'Dewan Pembina'
   | 'Dewan Pengawas'
+  | 'Dewan Pembina'
   | 'Dewan Penasihat'
   | 'Pimpinan Inti'
   | 'Wakil Ketua Umum'
@@ -66,8 +66,8 @@ export type OrgMemberLevel =
   | 'Bidang Kepengurusan';
 
 export type OrgMemberCategory =
-  | 'pembina'
   | 'pengawas'
+  | 'pembina'
   | 'penasihat'
   | 'ketua-umum'
   | 'wakil-ketua-umum'

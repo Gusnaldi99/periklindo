@@ -75,6 +75,20 @@ export default function OrgChartInteractive() {
         .sort((a, b) => a.order - b.order),
     []
   );
+  const sekjenBendum = useMemo(
+    () =>
+      ['om-sekjen', 'om-bendum']
+        .map((id) => kesekjenanBendahara.find((m) => m.id === id))
+        .filter((m): m is NonNullable<typeof m> => Boolean(m)),
+    [kesekjenanBendahara]
+  );
+  const pendampingKesekjenan = useMemo(
+    () =>
+      kesekjenanBendahara.filter(
+        (m) => m.id !== 'om-sekjen' && m.id !== 'om-bendum'
+      ),
+    [kesekjenanBendahara]
+  );
   const sekretariat = useMemo(
     () =>
       orgMembers
@@ -96,7 +110,7 @@ export default function OrgChartInteractive() {
     []
   );
 
-  const totalDewan = pembina.length + pengawas.length + penasihat.length;
+  const totalDewan = pengawas.length + pembina.length + penasihat.length;
   const totalPimpinan =
     (ketuaUmum ? 1 : 0) +
     wakilKetuaUmum.length +
@@ -110,19 +124,19 @@ export default function OrgChartInteractive() {
         tier: 1,
         id: 'tier-1',
         roman: 'I',
-        label: 'Dewan Pembina',
-        role: 'Pembina',
-        icon: Landmark,
-        count: pembina.length,
+        label: 'Dewan Pengawas',
+        role: 'Pengawas',
+        icon: Shield,
+        count: pengawas.length,
       },
       {
         tier: 2,
         id: 'tier-2',
         roman: 'II',
-        label: 'Dewan Pengawas',
-        role: 'Pengawas',
-        icon: Shield,
-        count: pengawas.length,
+        label: 'Dewan Pembina',
+        role: 'Pembina',
+        icon: Landmark,
+        count: pembina.length,
       },
       {
         tier: 3,
@@ -162,8 +176,8 @@ export default function OrgChartInteractive() {
       },
     ],
     [
-      pembina.length,
       pengawas.length,
+      pembina.length,
       penasihat.length,
       ketuaUmum,
       wakilKetuaUmum.length,
@@ -264,13 +278,11 @@ export default function OrgChartInteractive() {
     active,
     icon: Icon,
     label,
-    count,
     tone,
   }: {
     active: boolean;
     icon: typeof Landmark;
     label: string;
-    count: number;
     tone: 'amber' | 'sky' | 'violet' | 'navy' | 'teal' | 'blue';
   }) => {
     const tones = {
@@ -307,9 +319,6 @@ export default function OrgChartInteractive() {
           <span className="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-center">
             {label}
           </span>
-          <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-black/10">
-            {count}
-          </span>
           {active && <Sparkles className="w-3.5 h-3.5 text-amber-500 animate-pulse shrink-0" />}
         </div>
         <span className="h-px bg-gradient-to-l from-transparent via-slate-300 to-slate-400 w-8 sm:w-24" />
@@ -337,7 +346,7 @@ export default function OrgChartInteractive() {
             </div>
             <SectionHeader
               title="Bagan Struktur Organisasi Resmi"
-              subtitle="Susunan hierarki kepengurusan PERIKLINDO Periode 2026–2031 meliputi Dewan Pembina, Dewan Pengawas, Dewan Penasihat, Ketua Umum, Wakil Ketua Umum, Kesekjenan, Bendahara, Sekretariat, dan delapan bidang kepengurusan (Bidang I–VIII)."
+              subtitle="Susunan hierarki kepengurusan PERIKLINDO Periode 2026–2031 meliputi Dewan Pengawas, Dewan Pembina, Dewan Penasihat, Ketua Umum, Wakil Ketua Umum, Kesekjenan, Bendahara, Sekretariat, dan delapan bidang kepengurusan (Bidang I–VIII)."
             />
           </div>
         </ScrollReveal>
@@ -374,7 +383,7 @@ export default function OrgChartInteractive() {
 
         <AnimatePresence mode="wait">
           <div key={activeFilter} className="space-y-4">
-            {/* Tingkat I — Dewan Pembina (5) */}
+            {/* Tingkat I — Dewan Pengawas (1) */}
             {(activeFilter === 'all' || activeFilter === 'dewan') && (
               <div id="tier-1" ref={tier1Ref} className="scroll-mt-24 pt-4">
                 <motion.div
@@ -385,50 +394,8 @@ export default function OrgChartInteractive() {
                 >
                   {renderTierBadge({
                     active: activeTier === 1,
-                    icon: Landmark,
-                    label: 'Dewan Pembina',
-                    count: pembina.length,
-                    tone: 'amber',
-                  })}
-                </motion.div>
-
-                <motion.div
-                  initial="hidden"
-                  whileInView="visible"
-                  viewport={{ once: true, margin: '-40px' }}
-                  variants={tierContainerVariants}
-                  className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto"
-                >
-                  {pembina.map((member) => (
-                    <motion.div key={member.id} variants={cardCascadeVariants} className="h-full">
-                      <OrgMemberCard member={member} />
-                    </motion.div>
-                  ))}
-                </motion.div>
-
-                {activeFilter === 'all' && (
-                  <OrgConnectorBeam
-                    label="Pengawasan Tata Kelola & Akuntabilitas"
-                    isActive={activeTier >= 2}
-                  />
-                )}
-              </div>
-            )}
-
-            {/* Tingkat II — Dewan Pengawas (1) */}
-            {(activeFilter === 'all' || activeFilter === 'dewan') && (
-              <div id="tier-2" ref={tier2Ref} className="scroll-mt-24 pt-4">
-                <motion.div
-                  initial={{ opacity: 0, y: 15 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: '-40px' }}
-                  transition={{ duration: 0.4 }}
-                >
-                  {renderTierBadge({
-                    active: activeTier === 2,
                     icon: Shield,
                     label: 'Dewan Pengawas',
-                    count: pengawas.length,
                     tone: 'sky',
                   })}
                 </motion.div>
@@ -441,6 +408,46 @@ export default function OrgChartInteractive() {
                   className="max-w-md mx-auto"
                 >
                   {pengawas.map((member) => (
+                    <motion.div key={member.id} variants={cardCascadeVariants} className="h-full">
+                      <OrgMemberCard member={member} />
+                    </motion.div>
+                  ))}
+                </motion.div>
+
+                {activeFilter === 'all' && (
+                  <OrgConnectorBeam
+                    label="Arahan Strategis & Pembinaan Kelembagaan"
+                    isActive={activeTier >= 2}
+                  />
+                )}
+              </div>
+            )}
+
+            {/* Tingkat II — Dewan Pembina (5) */}
+            {(activeFilter === 'all' || activeFilter === 'dewan') && (
+              <div id="tier-2" ref={tier2Ref} className="scroll-mt-24 pt-4">
+                <motion.div
+                  initial={{ opacity: 0, y: 15 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: '-40px' }}
+                  transition={{ duration: 0.4 }}
+                >
+                  {renderTierBadge({
+                    active: activeTier === 2,
+                    icon: Landmark,
+                    label: 'Dewan Pembina',
+                    tone: 'amber',
+                  })}
+                </motion.div>
+
+                <motion.div
+                  initial="hidden"
+                  whileInView="visible"
+                  viewport={{ once: true, margin: '-40px' }}
+                  variants={tierContainerVariants}
+                  className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto"
+                >
+                  {pembina.map((member) => (
                     <motion.div key={member.id} variants={cardCascadeVariants} className="h-full">
                       <OrgMemberCard member={member} />
                     </motion.div>
@@ -469,7 +476,6 @@ export default function OrgChartInteractive() {
                     active: activeTier === 3,
                     icon: Compass,
                     label: 'Dewan Penasihat',
-                    count: penasihat.length,
                     tone: 'violet',
                   })}
                 </motion.div>
@@ -510,7 +516,6 @@ export default function OrgChartInteractive() {
                     active: activeTier === 4,
                     icon: Crown,
                     label: 'Ketua Umum & Wakil Ketua Umum',
-                    count: (ketuaUmum ? 1 : 0) + wakilKetuaUmum.length,
                     tone: 'navy',
                   })}
                 </motion.div>
@@ -530,7 +535,7 @@ export default function OrgChartInteractive() {
 
                 <div className="mb-4 text-center">
                   <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-slate-200/80 text-navy">
-                    Wakil Ketua Umum ({wakilKetuaUmum.length})
+                    Wakil Ketua Umum
                   </span>
                 </div>
 
@@ -570,19 +575,34 @@ export default function OrgChartInteractive() {
                     active: activeTier === 5,
                     icon: Briefcase,
                     label: 'Kesekjenan, Bendahara & Sekretariat',
-                    count: kesekjenanBendahara.length + sekretariat.length,
                     tone: 'teal',
                   })}
                 </motion.div>
 
+                {/* Baris Utama Sejajar: Sekretaris Jenderal & Bendahara Umum */}
                 <motion.div
                   initial="hidden"
                   whileInView="visible"
                   viewport={{ once: true, margin: '-40px' }}
                   variants={tierContainerVariants}
-                  className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto mb-8"
+                  className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto mb-6"
                 >
-                  {kesekjenanBendahara.map((member) => (
+                  {sekjenBendum.map((member) => (
+                    <motion.div key={member.id} variants={cardCascadeVariants} className="h-full">
+                      <OrgMemberCard member={member} />
+                    </motion.div>
+                  ))}
+                </motion.div>
+
+                {/* Baris Pendamping: Wasekjen I, Wasekjen II & Asisten Bendahara */}
+                <motion.div
+                  initial="hidden"
+                  whileInView="visible"
+                  viewport={{ once: true, margin: '-40px' }}
+                  variants={tierContainerVariants}
+                  className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 max-w-5xl mx-auto mb-8"
+                >
+                  {pendampingKesekjenan.map((member) => (
                     <motion.div key={member.id} variants={cardCascadeVariants} className="h-full">
                       <OrgMemberCard member={member} />
                     </motion.div>
@@ -590,12 +610,9 @@ export default function OrgChartInteractive() {
                 </motion.div>
 
                 <div className="max-w-3xl mx-auto rounded-2xl border border-slate-200 bg-white/80 p-5 sm:p-6">
-                  <div className="flex items-center justify-between gap-2 mb-4">
+                  <div className="mb-4">
                     <span className="text-xs font-extrabold uppercase tracking-wider text-navy">
                       Sekretariat
-                    </span>
-                    <span className="text-xs font-semibold text-slate-500">
-                      {sekretariat.length} Pengurus
                     </span>
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -627,7 +644,6 @@ export default function OrgChartInteractive() {
                     active: activeTier === 6,
                     icon: Layers,
                     label: 'Bidang-Bidang Kepengurusan (I–VIII)',
-                    count: totalBidang,
                     tone: 'blue',
                   })}
                 </motion.div>
@@ -638,36 +654,39 @@ export default function OrgChartInteractive() {
                       key={div.code}
                       className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 lg:p-8 shadow-xs"
                     >
-                      <div className="flex flex-wrap items-center justify-between gap-3 pb-5 mb-6 border-b border-slate-100">
-                        <div className="flex items-center gap-3 min-w-0">
-                          <span className="inline-flex items-center justify-center px-3 py-1 rounded-lg bg-[#087BEB]/10 text-[#087BEB] border border-[#087BEB]/20 text-xs font-extrabold uppercase tracking-wider shrink-0">
-                            Bidang {div.code}
-                          </span>
-                          <h3 className="text-base sm:text-lg font-bold text-navy leading-snug">
-                            {div.name}
-                          </h3>
-                        </div>
-                        <span className="text-xs font-semibold text-slate-500 bg-slate-100 px-3 py-1 rounded-full">
-                          1 Ketua &bull; {div.staff.length} Anggota
+                      <div className="flex flex-wrap items-center gap-3 pb-5 mb-6 border-b border-slate-100">
+                        <span className="inline-flex items-center justify-center px-3 py-1 rounded-lg bg-[#087BEB]/10 text-[#087BEB] border border-[#087BEB]/20 text-xs font-extrabold uppercase tracking-wider shrink-0">
+                          Bidang {div.code}
                         </span>
+                        <h3 className="text-base sm:text-lg font-bold text-navy leading-snug">
+                          {div.name}
+                        </h3>
                       </div>
 
-                      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-                        {div.head && (
-                          <div className="lg:col-span-4">
-                            <OrgMemberCard member={div.head} />
-                          </div>
-                        )}
+                      {div.head && (
+                        <div className="mb-6">
+                          <OrgMemberCard member={div.head} horizontal />
+                        </div>
+                      )}
 
-                        <div className="lg:col-span-8">
-                          <p className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">
-                            Anggota Bidang {div.code} ({div.staff.length})
-                          </p>
-                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                            {div.staff.map((member) => (
-                              <OrgMemberCard key={member.id} member={member} compact />
-                            ))}
-                          </div>
+                      <div>
+                        <p className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">
+                          Anggota Bidang {div.code}
+                        </p>
+                        <div
+                          className={cn(
+                            'grid grid-cols-1 sm:grid-cols-2 gap-3.5',
+                            div.staff.length >= 3 && 'lg:grid-cols-3'
+                          )}
+                        >
+                          {div.staff.map((member) => (
+                            <OrgMemberCard
+                              key={member.id}
+                              member={member}
+                              compact
+                              hidePosition
+                            />
+                          ))}
                         </div>
                       </div>
                     </div>

@@ -35,7 +35,7 @@ export default function OrgOfficialDiagramModal() {
                 <p className="text-sm text-slate-600 leading-relaxed">
                   Seluruh {orgMembers.length} pengurus pada daftar interaktif di atas telah
                   diselaraskan dengan bagan kepengurusan PERIKLINDO Periode 2026–2031
-                  (Dewan Pembina, Dewan Pengawas, Dewan Penasihat, Ketua Umum, Wakil Ketua Umum,
+                  (Dewan Pengawas, Dewan Pembina, Dewan Penasihat, Ketua Umum, Wakil Ketua Umum,
                   Kesekjenan, Bendahara, Sekretariat, dan Bidang I–VIII). Pratinjau dan unduhan
                   gambar bagan visual serta nomor SK bernomor akan ditampilkan setelah dokumen
                   resmi diterima dari sekretariat.

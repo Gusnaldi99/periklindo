@@ -412,6 +412,18 @@ export const socialPosts: SocialMediaPost[] = [
 // Data Pengurus Resmi PERIKLINDO Periode 2026–2031
 // Sumber: prepare/client/struktur-organisasi-2026-2031.md (bagan website; nomor SK belum tercantum).
 export const orgMembers: OrgMember[] = [
+  // --- Dewan Pengawas (1) ---
+  {
+    id: 'om-pengawas-1',
+    fullName: 'Dr. H. Bambang Soesatyo, S.H., S.E., M.B.A.',
+    position: 'Ketua Dewan Pengawas',
+    level: 'Dewan Pengawas',
+    category: 'pengawas',
+    order: 1,
+    description:
+      'Memimpin fungsi pengawasan tata kelola, kepatuhan AD/ART, dan akuntabilitas penyelenggaraan organisasi PERIKLINDO.',
+  },
+
   // --- Dewan Pembina (5) ---
   {
     id: 'om-pembina-1',
@@ -419,7 +431,7 @@ export const orgMembers: OrgMember[] = [
     position: 'Ketua Dewan Pembina',
     level: 'Dewan Pembina',
     category: 'pembina',
-    order: 1,
+    order: 2,
     description:
       'Memimpin Dewan Pembina dalam memberikan arahan strategis dan pembinaan kelembagaan bagi arah kebijakan PERIKLINDO.',
   },
@@ -429,7 +441,7 @@ export const orgMembers: OrgMember[] = [
     position: 'Anggota Dewan Pembina',
     level: 'Dewan Pembina',
     category: 'pembina',
-    order: 2,
+    order: 3,
     description:
       'Memberikan arahan strategis dan pertimbangan pembinaan kebijakan organisasi dalam pengembangan ekosistem kendaraan listrik nasional.',
   },
@@ -439,7 +451,7 @@ export const orgMembers: OrgMember[] = [
     position: 'Anggota Dewan Pembina',
     level: 'Dewan Pembina',
     category: 'pembina',
-    order: 3,
+    order: 4,
     description:
       'Memberikan arahan strategis dan pertimbangan pembinaan kelembagaan bagi tata kelola serta program kerja PERIKLINDO.',
   },
@@ -449,7 +461,7 @@ export const orgMembers: OrgMember[] = [
     position: 'Anggota Dewan Pembina',
     level: 'Dewan Pembina',
     category: 'pembina',
-    order: 4,
+    order: 5,
     description:
       'Memberikan arahan strategis dan pertimbangan pembinaan organisasi dalam penguatan sinergi industri kendaraan listrik.',
   },
@@ -459,33 +471,9 @@ export const orgMembers: OrgMember[] = [
     position: 'Anggota Dewan Pembina',
     level: 'Dewan Pembina',
     category: 'pembina',
-    order: 5,
-    description:
-      'Memberikan arahan strategis dan pertimbangan pembinaan kelembagaan bagi keberlanjutan misi asosiasi.',
-  },
-
-  // --- Pimpinan Inti: Ketua Umum (1) ---
-  {
-    id: 'om-ketum',
-    fullName: 'Jenderal TNI (Purn.) Dr. Moeldoko',
-    position: 'Ketua Umum',
-    level: 'Pimpinan Inti',
-    category: 'ketua-umum',
     order: 6,
     description:
-      'Memimpin arah strategis, koordinasi seluruh jajaran kepengurusan, serta representasi resmi PERIKLINDO di tingkat nasional dan internasional.',
-  },
-
-  // --- Dewan Pengawas (1) ---
-  {
-    id: 'om-pengawas-1',
-    fullName: 'Dr. H. Bambang Soesatyo, S.H., S.E., M.B.A.',
-    position: 'Ketua Dewan Pengawas',
-    level: 'Dewan Pengawas',
-    category: 'pengawas',
-    order: 7,
-    description:
-      'Memimpin fungsi pengawasan tata kelola, kepatuhan AD/ART, dan akuntabilitas penyelenggaraan organisasi PERIKLINDO.',
+      'Memberikan arahan strategis dan pertimbangan pembinaan kelembagaan bagi keberlanjutan misi asosiasi.',
   },
 
   // --- Dewan Penasihat (8) ---
@@ -495,7 +483,7 @@ export const orgMembers: OrgMember[] = [
     position: 'Ketua Dewan Penasihat',
     level: 'Dewan Penasihat',
     category: 'penasihat',
-    order: 8,
+    order: 7,
     description:
       'Memimpin Dewan Penasihat dalam memberikan pandangan, masukan strategis, dan pertimbangan bagi pengurus PERIKLINDO.',
   },
@@ -505,7 +493,7 @@ export const orgMembers: OrgMember[] = [
     position: 'Anggota Dewan Penasihat',
     level: 'Dewan Penasihat',
     category: 'penasihat',
-    order: 9,
+    order: 8,
     description:
       'Memberikan masukan strategis dan pertimbangan keahlian bagi pengembangan visi industri kendaraan listrik PERIKLINDO.',
   },
@@ -515,7 +503,7 @@ export const orgMembers: OrgMember[] = [
     position: 'Anggota Dewan Penasihat',
     level: 'Dewan Penasihat',
     category: 'penasihat',
-    order: 10,
+    order: 9,
     description:
       'Memberikan pandangan dan nasihat strategis bagi penguatan kemitraan serta pertumbuhan ekosistem industri EV nasional.',
   },
@@ -525,7 +513,7 @@ export const orgMembers: OrgMember[] = [
     position: 'Anggota Dewan Penasihat',
     level: 'Dewan Penasihat',
     category: 'penasihat',
-    order: 11,
+    order: 10,
     description:
       'Memberikan pertimbangan strategis dan masukan bagi pengembangan kebijakan serta tata kelola perkumpulan.',
   },
@@ -535,7 +523,7 @@ export const orgMembers: OrgMember[] = [
     position: 'Anggota Dewan Penasihat',
     level: 'Dewan Penasihat',
     category: 'penasihat',
-    order: 12,
+    order: 11,
     description:
       'Memberikan nasihat dan masukan strategis bagi penguatan kapasitas organisasi dan kolaborasi industri anggota.',
   },
@@ -545,7 +533,7 @@ export const orgMembers: OrgMember[] = [
     position: 'Anggota Dewan Penasihat',
     level: 'Dewan Penasihat',
     category: 'penasihat',
-    order: 13,
+    order: 12,
     description:
       'Memberikan pandangan dan saran strategis untuk mendukung akselerasi program kerja PERIKLINDO.',
   },
@@ -555,7 +543,7 @@ export const orgMembers: OrgMember[] = [
     position: 'Anggota Dewan Penasihat',
     level: 'Dewan Penasihat',
     category: 'penasihat',
-    order: 14,
+    order: 13,
     description:
       'Memberikan masukan strategis dan pertimbangan pengembangan kelembagaan bagi pengurus PERIKLINDO.',
   },
@@ -565,9 +553,21 @@ export const orgMembers: OrgMember[] = [
     position: 'Anggota Dewan Penasihat',
     level: 'Dewan Penasihat',
     category: 'penasihat',
-    order: 15,
+    order: 14,
     description:
       'Memberikan nasihat strategis dan dukungan pertimbangan bagi penguatan sinergi pemangku kepentingan ekosistem EV.',
+  },
+
+  // --- Pimpinan Inti: Ketua Umum (1) ---
+  {
+    id: 'om-ketum',
+    fullName: 'Jenderal TNI (Purn.) Dr. Moeldoko',
+    position: 'Ketua Umum',
+    level: 'Pimpinan Inti',
+    category: 'ketua-umum',
+    order: 15,
+    description:
+      'Memimpin arah strategis, koordinasi seluruh jajaran kepengurusan, serta representasi resmi PERIKLINDO di tingkat nasional dan internasional.',
   },
 
   // --- Wakil Ketua Umum (6) ---
