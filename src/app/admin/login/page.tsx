@@ -3,7 +3,6 @@ import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import AdminPageLoader from '@/components/admin/AdminPageLoader';
 import LoginForm from '@/components/admin/LoginForm';
-import SetupStatusPanel from '@/components/admin/SetupStatusPanel';
 import { getAdminSession, getAdminSetupStatus } from '@/lib/admin-auth';
 
 export const instant = false;

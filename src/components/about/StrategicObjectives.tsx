@@ -1,9 +1,8 @@
 'use client';
 
 import { motion, useReducedMotion } from 'motion/react';
-import { Target, Scale, ShoppingBag, Cpu, Globe2, CheckCircle2, Sparkles, Activity } from 'lucide-react';
+import { Target, Scale, ShoppingBag, Cpu, Globe2, CheckCircle2, Activity } from 'lucide-react';
 import SectionHeader from '@/components/shared/SectionHeader';
-import { cn } from '@/lib/utils';
 
 export default function StrategicObjectives() {
   const shouldReduceMotion = useReducedMotion();

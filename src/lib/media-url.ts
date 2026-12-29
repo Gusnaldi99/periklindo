@@ -15,10 +15,44 @@ function readPublicR2Hostname(): string | null {
   }
 }
 
+const ALLOWED_R2_PROXY_PREFIXES = ['gallery/', 'news/', 'members/'] as const;
+
 /** Path lokal `/assets/...` atau relatif tanpa protokol. */
 export function isLocalMediaPath(src: string): boolean {
   const value = src.trim();
   return value.startsWith('/') && !value.startsWith('//');
+}
+
+/** Path media R2 yang disalurkan lewat route same-origin `/api/media/...`. */
+export function isProxiedMediaPath(src: string): boolean {
+  return src.trim().startsWith('/api/media/');
+}
+
+/**
+ * Mengalihkan URL publik sementara `*.r2.dev` ke proxy same-origin `/api/media/...`
+ * agar bebas blokir DNS/TLS ISP Indonesia (mis. Internet Baik) dan bebas isu CORS.
+ * Path lokal maupun custom domain R2 (mis. `media.periklindo.org`) diteruskan apa adanya.
+ */
+export function resolvePublicMediaUrl(src: string): string {
+  const value = src.trim();
+  if (!value || isLocalMediaPath(value)) return value;
+
+  try {
+    const url = new URL(value);
+    const host = url.hostname.toLowerCase();
+    if (host !== 'r2.dev' && !host.endsWith('.r2.dev')) {
+      return value;
+    }
+
+    const key = url.pathname.replace(/^\/+/, '');
+    if (ALLOWED_R2_PROXY_PREFIXES.some((prefix) => key.startsWith(prefix))) {
+      return `/api/media/${key}`;
+    }
+
+    return value;
+  } catch {
+    return value;
+  }
 }
 
 export function isAllowedRemoteMediaHost(hostname: string): boolean {

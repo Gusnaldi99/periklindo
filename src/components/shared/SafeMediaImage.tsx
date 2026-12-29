@@ -1,6 +1,10 @@
 import type { SyntheticEvent } from 'react';
 import Image from 'next/image';
-import { canOptimizeWithNextImage } from '@/lib/media-url';
+import {
+  canOptimizeWithNextImage,
+  isProxiedMediaPath,
+  resolvePublicMediaUrl,
+} from '@/lib/media-url';
 import { cn } from '@/lib/utils';
 
 type SafeMediaImageProps = {
@@ -29,7 +33,7 @@ export default function SafeMediaImage({
   onLoad,
   fallbackClassName,
 }: SafeMediaImageProps) {
-  const value = src?.trim() ?? '';
+  const value = resolvePublicMediaUrl(src?.trim() ?? '');
 
   if (!value) {
     return (
@@ -53,7 +57,10 @@ export default function SafeMediaImage({
         alt={alt}
         fill={fill}
         sizes={sizes}
-        priority={priority}
+        preload={priority}
+        loading={priority ? 'eager' : undefined}
+        fetchPriority={priority ? 'high' : undefined}
+        unoptimized={isProxiedMediaPath(value)}
         className={className}
         onLoad={onLoad}
       />

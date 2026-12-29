@@ -1,7 +1,6 @@
 'use client';
 
 import Link from 'next/link';
-import { motion } from 'motion/react';
 import {
   Building2,
   Mail,
@@ -10,7 +9,6 @@ import {
   CheckCircle2,
   ArrowRight,
   Headphones,
-  FileSpreadsheet,
 } from 'lucide-react';
 import ScrollReveal from '@/components/shared/ScrollReveal';
 

@@ -1,7 +1,16 @@
+import { isProxiedMediaPath, resolvePublicMediaUrl } from '@/lib/media-url';
 import type { GallerySubGroup } from '@/types';
 
+export function resolveGalleryImageSrc(src: string): string {
+  return resolvePublicMediaUrl(src);
+}
+
 export function isRemoteGalleryImage(src: string): boolean {
-  return src.startsWith('http://') || src.startsWith('https://');
+  return (
+    src.startsWith('http://') ||
+    src.startsWith('https://') ||
+    isProxiedMediaPath(src)
+  );
 }
 
 export function formatSubGroupRange(subGroups: GallerySubGroup[]): string {

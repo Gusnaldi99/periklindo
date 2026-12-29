@@ -1,4 +1,11 @@
-import { PutObjectCommand, S3Client } from '@aws-sdk/client-s3';
+import {
+  GetObjectCommand,
+  HeadObjectCommand,
+  PutObjectCommand,
+  S3Client,
+  type GetObjectCommandOutput,
+  type HeadObjectCommandOutput,
+} from '@aws-sdk/client-s3';
 
 export type R2Config = {
   endpoint: string;
@@ -47,8 +54,15 @@ export function getR2PublicHostname(): string | null {
   }
 }
 
+let cachedClient: { cacheKey: string; client: S3Client } | null = null;
+
 function createR2Client(config: R2Config): S3Client {
-  return new S3Client({
+  const cacheKey = `${config.endpoint}|${config.accessKeyId}|${config.bucketName}`;
+  if (cachedClient && cachedClient.cacheKey === cacheKey) {
+    return cachedClient.client;
+  }
+
+  const client = new S3Client({
     region: 'auto',
     endpoint: config.endpoint,
     credentials: {
@@ -56,6 +70,59 @@ function createR2Client(config: R2Config): S3Client {
       secretAccessKey: config.secretAccessKey,
     },
   });
+
+  cachedClient = { cacheKey, client };
+  return client;
+}
+
+export async function getR2Object(
+  key: string
+): Promise<GetObjectCommandOutput | null> {
+  const config = getR2Config();
+  if (!config) {
+    throw new Error('R2_NOT_CONFIGURED');
+  }
+
+  const client = createR2Client(config);
+  try {
+    return await client.send(
+      new GetObjectCommand({
+        Bucket: config.bucketName,
+        Key: key,
+      })
+    );
+  } catch (error: unknown) {
+    const err = error as { name?: string; $metadata?: { httpStatusCode?: number } };
+    if (err?.name === 'NoSuchKey' || err?.$metadata?.httpStatusCode === 404) {
+      return null;
+    }
+    throw error;
+  }
+}
+
+export async function headR2Object(
+  key: string
+): Promise<HeadObjectCommandOutput | null> {
+  const config = getR2Config();
+  if (!config) {
+    throw new Error('R2_NOT_CONFIGURED');
+  }
+
+  const client = createR2Client(config);
+  try {
+    return await client.send(
+      new HeadObjectCommand({
+        Bucket: config.bucketName,
+        Key: key,
+      })
+    );
+  } catch (error: unknown) {
+    const err = error as { name?: string; $metadata?: { httpStatusCode?: number } };
+    if (err?.name === 'NotFound' || err?.$metadata?.httpStatusCode === 404) {
+      return null;
+    }
+    throw error;
+  }
 }
 
 function slugifyFileBase(input: string): string {

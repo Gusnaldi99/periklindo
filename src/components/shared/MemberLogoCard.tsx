@@ -1,6 +1,11 @@
 'use client';
 
 import Image from 'next/image';
+import {
+  canOptimizeWithNextImage,
+  isProxiedMediaPath,
+  resolvePublicMediaUrl,
+} from '@/lib/media-url';
 import { cn } from '@/lib/utils';
 import type { MemberBrand } from '@/types';
 
@@ -19,6 +24,7 @@ export default function MemberLogoCard({
   member,
   compact = false,
 }: MemberLogoCardProps) {
+  const logoSrc = resolvePublicMediaUrl(member.logoUrl);
   const isMonochromeDark =
     member.id === 'mb-maka' ||
     member.id === 'mb-neta' ||
@@ -37,6 +43,13 @@ export default function MemberLogoCard({
       : 'p-3.5 sm:p-4'
   );
 
+  const logoImageClass = cn(
+    'object-contain transition-transform duration-300 group-hover:scale-105',
+    isMonochromeDark
+      ? 'brightness-0 invert opacity-95 drop-shadow-[0_2px_8px_rgba(0,0,0,0.35)]'
+      : 'drop-shadow-[0_0_10px_rgba(255,255,255,0.22)]'
+  );
+
   const inner = (
     <>
       <div
@@ -53,23 +66,31 @@ export default function MemberLogoCard({
         aria-hidden="true"
       />
       <div className="relative z-10 w-full h-full">
-        <Image
-          src={member.logoUrl}
-          alt={`Logo ${member.name}`}
-          fill
-          sizes={
-            compact
-              ? '(max-width: 640px) 176px, (max-width: 768px) 205px, 232px'
-              : '(max-width: 640px) 46vw, (max-width: 1024px) 30vw, 22vw'
-          }
-          className={cn(
-            'object-contain transition-transform duration-300 group-hover:scale-105',
-            isMonochromeDark
-              ? 'brightness-0 invert opacity-95 drop-shadow-[0_2px_8px_rgba(0,0,0,0.35)]'
-              : 'drop-shadow-[0_0_10px_rgba(255,255,255,0.22)]'
-          )}
-          draggable={false}
-        />
+        {canOptimizeWithNextImage(logoSrc) ? (
+          <Image
+            src={logoSrc}
+            alt={`Logo ${member.name}`}
+            fill
+            unoptimized={isProxiedMediaPath(logoSrc)}
+            sizes={
+              compact
+                ? '(max-width: 640px) 176px, (max-width: 768px) 205px, 232px'
+                : '(max-width: 640px) 46vw, (max-width: 1024px) 30vw, 22vw'
+            }
+            className={logoImageClass}
+            draggable={false}
+          />
+        ) : (
+          // eslint-disable-next-line @next/next/no-img-element -- fallback host eksternal agar beranda tidak crash
+          <img
+            src={logoSrc}
+            alt={`Logo ${member.name}`}
+            className={cn('h-full w-full', logoImageClass)}
+            loading="lazy"
+            decoding="async"
+            draggable={false}
+          />
+        )}
       </div>
     </>
   );

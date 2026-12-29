@@ -2,7 +2,11 @@
 
 import Image from 'next/image';
 import { ImagePlus, LoaderCircle, Pencil, Trash2 } from 'lucide-react';
-import { canOptimizeWithNextImage } from '@/lib/media-url';
+import {
+  canOptimizeWithNextImage,
+  isProxiedMediaPath,
+  resolvePublicMediaUrl,
+} from '@/lib/media-url';
 import { cn } from '@/lib/utils';
 
 type AdminMediaPickerProps = {
@@ -43,6 +47,7 @@ export default function AdminMediaPicker({
   onClear,
   onPreviewError,
 }: AdminMediaPickerProps) {
+  const resolvedPreviewSrc = resolvePublicMediaUrl(previewSrc);
   const frameClass =
     variant === 'photo'
       ? 'aspect-[16/9] w-full max-w-md'
@@ -83,11 +88,12 @@ export default function AdminMediaPicker({
                 Pratinjau tidak dapat dimuat
               </span>
             </div>
-          ) : canOptimizeWithNextImage(previewSrc) ? (
+          ) : canOptimizeWithNextImage(resolvedPreviewSrc) ? (
             <Image
-              src={previewSrc}
+              src={resolvedPreviewSrc}
               alt={previewAlt}
               fill
+              unoptimized={isProxiedMediaPath(resolvedPreviewSrc)}
               sizes={variant === 'photo' ? '(max-width: 640px) 100vw, 448px' : '144px'}
               className={cn(
                 variant === 'photo' ? 'object-cover' : 'object-contain p-3'
@@ -97,7 +103,7 @@ export default function AdminMediaPicker({
           ) : (
             /* eslint-disable-next-line @next/next/no-img-element -- preview lokal (blob:) atau host eksternal */
             <img
-              src={previewSrc}
+              src={resolvedPreviewSrc}
               alt={previewAlt}
               className={cn(
                 'size-full',

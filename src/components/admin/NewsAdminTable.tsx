@@ -9,7 +9,11 @@ import {
   deleteNewsAction,
   togglePublishAction,
 } from '@/app/admin/berita/actions';
-import { canOptimizeWithNextImage } from '@/lib/media-url';
+import {
+  canOptimizeWithNextImage,
+  isProxiedMediaPath,
+  resolvePublicMediaUrl,
+} from '@/lib/media-url';
 import { isNewsPublished } from '@/lib/news';
 import type { NewsPost } from '@/types';
 
@@ -25,27 +29,29 @@ function AdminThumb({
   title: string;
 }) {
   const [broken, setBroken] = useState(false);
-  const showImage = Boolean(src) && !broken;
+  const resolvedSrc = src ? resolvePublicMediaUrl(src) : '';
+  const showImage = Boolean(resolvedSrc) && !broken;
 
   return (
     <div
       className="relative size-12 shrink-0 overflow-hidden rounded-md bg-slate-200 sm:size-14"
       aria-hidden={!showImage}
     >
-      {showImage && src ? (
-        canOptimizeWithNextImage(src) ? (
+      {showImage ? (
+        canOptimizeWithNextImage(resolvedSrc) ? (
           <Image
-            src={src}
+            src={resolvedSrc}
             alt={title}
             width={56}
             height={56}
+            unoptimized={isProxiedMediaPath(resolvedSrc)}
             className="size-full object-cover"
             onError={() => setBroken(true)}
           />
         ) : (
           // eslint-disable-next-line @next/next/no-img-element -- admin: URL tempel bebas; fallback onError
           <img
-            src={src}
+            src={resolvedSrc}
             alt={title}
             width={56}
             height={56}

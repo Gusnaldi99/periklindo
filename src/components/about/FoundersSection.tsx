@@ -4,7 +4,6 @@ import Image from 'next/image';
 import { motion, useReducedMotion } from 'motion/react';
 import { Award, CheckCircle2, ShieldCheck, Sparkles, Building2 } from 'lucide-react';
 import SectionHeader from '@/components/shared/SectionHeader';
-import { cn } from '@/lib/utils';
 
 export default function FoundersSection() {
   const shouldReduceMotion = useReducedMotion();

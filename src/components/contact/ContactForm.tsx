@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState, type FormEvent } from 'react';
+import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { CheckCircle2, LoaderCircle, Send } from 'lucide-react';
@@ -69,36 +69,56 @@ function validate(values: FormState, tab: FormTab): FormErrors {
 export default function ContactForm() {
   const searchParams = useSearchParams();
   const shouldReduceMotion = useReducedMotion();
-  const initialTab: FormTab =
+  const queryTabParam = `${searchParams.get('tab') ?? ''}|${searchParams.get('kategori') ?? ''}`;
+  const queryTab: FormTab =
     searchParams.get('tab') === 'keanggotaan' ||
     searchParams.get('kategori') === 'keanggotaan'
       ? 'keanggotaan'
       : 'umum';
 
-  const [tab, setTab] = useState<FormTab>(initialTab);
+  const [syncedQueryTab, setSyncedQueryTab] = useState(queryTabParam);
+  const [tab, setTab] = useState<FormTab>(queryTab);
   const [values, setValues] = useState<FormState>(INITIAL_STATE);
-  const [errors, setErrors] = useState<FormErrors>({});
   const [touched, setTouched] = useState<Partial<Record<keyof FormState, boolean>>>({});
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const submitTimerRef = useRef<number | null>(null);
+
+  if (syncedQueryTab !== queryTabParam) {
+    setSyncedQueryTab(queryTabParam);
+    if (queryTab !== tab) {
+      setTab(queryTab);
+      setSubmitted(false);
+      setTouched({});
+    }
+  }
+
+  useEffect(() => {
+    return () => {
+      if (submitTimerRef.current !== null) {
+        window.clearTimeout(submitTimerRef.current);
+      }
+    };
+  }, []);
 
   const setField = <K extends keyof FormState>(key: K, value: FormState[K]) => {
     setValues((current) => ({ ...current, [key]: value }));
     setSubmitted(false);
   };
 
+  const allErrors = useMemo(() => validate(values, tab), [values, tab]);
+
   const visibleErrors = useMemo(() => {
     const next: FormErrors = {};
-    (Object.keys(errors) as (keyof FormState)[]).forEach((key) => {
-      if (touched[key]) next[key] = errors[key];
+    (Object.keys(allErrors) as (keyof FormState)[]).forEach((key) => {
+      if (touched[key]) next[key] = allErrors[key];
     });
     return next;
-  }, [errors, touched]);
+  }, [allErrors, touched]);
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const nextErrors = validate(values, tab);
-    setErrors(nextErrors);
     setTouched({
       name: true,
       email: true,
@@ -110,9 +130,13 @@ export default function ContactForm() {
     if (Object.keys(nextErrors).length > 0) return;
 
     setSubmitting(true);
-    window.setTimeout(() => {
+    if (submitTimerRef.current !== null) {
+      window.clearTimeout(submitTimerRef.current);
+    }
+    submitTimerRef.current = window.setTimeout(() => {
       setSubmitting(false);
       setSubmitted(true);
+      submitTimerRef.current = null;
     }, 650);
   };
 
@@ -174,7 +198,7 @@ export default function ContactForm() {
               onClick={() => {
                 setTab(id);
                 setSubmitted(false);
-                setErrors({});
+                setTouched({});
               }}
               className={cn(
                 'relative px-3 py-3 rounded-xl text-xs sm:text-sm font-bold min-h-[48px] transition-colors',
@@ -196,13 +220,16 @@ export default function ContactForm() {
 
       <form onSubmit={handleSubmit} noValidate className="space-y-5">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <label className="block">
+          <label htmlFor="contact-name" className="block">
             <span className="text-xs font-bold text-navy">
               {tab === 'keanggotaan' ? 'Nama PIC' : 'Nama lengkap'}
             </span>
             <input
+              id="contact-name"
+              name="name"
               type="text"
               value={values.name}
+              aria-invalid={Boolean(visibleErrors.name)}
               onBlur={() => setTouched((current) => ({ ...current, name: true }))}
               onChange={(event) => setField('name', event.target.value)}
               className={cn(fieldClass('name'), 'mt-1.5')}
@@ -212,11 +239,14 @@ export default function ContactForm() {
               <p className="text-xs text-red-600 mt-1.5">{visibleErrors.name}</p>
             ) : null}
           </label>
-          <label className="block">
+          <label htmlFor="contact-email" className="block">
             <span className="text-xs font-bold text-navy">Email</span>
             <input
+              id="contact-email"
+              name="email"
               type="email"
               value={values.email}
+              aria-invalid={Boolean(visibleErrors.email)}
               onBlur={() => setTouched((current) => ({ ...current, email: true }))}
               onChange={(event) => setField('email', event.target.value)}
               className={cn(fieldClass('email'), 'mt-1.5')}
@@ -226,13 +256,16 @@ export default function ContactForm() {
               <p className="text-xs text-red-600 mt-1.5">{visibleErrors.email}</p>
             ) : null}
           </label>
-          <label className="block">
+          <label htmlFor="contact-company" className="block">
             <span className="text-xs font-bold text-navy">
               {tab === 'keanggotaan' ? 'Nama perusahaan' : 'Instansi / lembaga'}
             </span>
             <input
+              id="contact-company"
+              name="company"
               type="text"
               value={values.company}
+              aria-invalid={Boolean(visibleErrors.company)}
               onBlur={() => setTouched((current) => ({ ...current, company: true }))}
               onChange={(event) => setField('company', event.target.value)}
               className={cn(fieldClass('company'), 'mt-1.5')}
@@ -242,11 +275,14 @@ export default function ContactForm() {
               <p className="text-xs text-red-600 mt-1.5">{visibleErrors.company}</p>
             ) : null}
           </label>
-          <label className="block">
+          <label htmlFor="contact-phone" className="block">
             <span className="text-xs font-bold text-navy">Nomor telepon / WhatsApp</span>
             <input
+              id="contact-phone"
+              name="phone"
               type="tel"
               value={values.phone}
+              aria-invalid={Boolean(visibleErrors.phone)}
               onBlur={() => setTouched((current) => ({ ...current, phone: true }))}
               onChange={(event) => setField('phone', event.target.value)}
               className={cn(fieldClass('phone'), 'mt-1.5')}
@@ -259,10 +295,13 @@ export default function ContactForm() {
         </div>
 
         {tab === 'keanggotaan' ? (
-          <label className="block">
+          <label htmlFor="contact-business-field" className="block">
             <span className="text-xs font-bold text-navy">Bidang usaha EV</span>
             <select
+              id="contact-business-field"
+              name="businessField"
               value={values.businessField}
+              aria-invalid={Boolean(visibleErrors.businessField)}
               onBlur={() =>
                 setTouched((current) => ({ ...current, businessField: true }))
               }
@@ -282,12 +321,15 @@ export default function ContactForm() {
           </label>
         ) : null}
 
-        <label className="block">
+        <label htmlFor="contact-message" className="block">
           <span className="text-xs font-bold text-navy">
             {tab === 'keanggotaan' ? 'Catatan pengajuan' : 'Uraian pertanyaan / audiensi'}
           </span>
           <textarea
+            id="contact-message"
+            name="message"
             value={values.message}
+            aria-invalid={Boolean(visibleErrors.message)}
             onBlur={() => setTouched((current) => ({ ...current, message: true }))}
             onChange={(event) => setField('message', event.target.value)}
             rows={5}

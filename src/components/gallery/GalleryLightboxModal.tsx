@@ -5,7 +5,7 @@ import Image from 'next/image';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { CalendarDays, ChevronLeft, ChevronRight, MapPin, X } from 'lucide-react';
 import type { GalleryCategory, GalleryPhoto } from '@/types';
-import { isRemoteGalleryImage } from './utils';
+import { isRemoteGalleryImage, resolveGalleryImageSrc } from './utils';
 
 interface GalleryLightboxModalProps {
   photos: GalleryPhoto[];
@@ -42,7 +42,9 @@ export default function GalleryLightboxModal({
     });
     return () => {
       cancelAnimationFrame(frame);
-      lastFocusedRef.current?.focus();
+      if (lastFocusedRef.current?.isConnected) {
+        lastFocusedRef.current.focus();
+      }
       lastFocusedRef.current = null;
     };
   }, [isOpen]);
@@ -60,10 +62,11 @@ export default function GalleryLightboxModal({
       }
     };
 
+    const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     window.addEventListener('keydown', onKeyDown);
     return () => {
-      document.body.style.overflow = '';
+      document.body.style.overflow = previousOverflow;
       window.removeEventListener('keydown', onKeyDown);
     };
   }, [isOpen, activeIndex, photos.length, onClose, onNavigate]);
@@ -78,7 +81,7 @@ export default function GalleryLightboxModal({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: shouldReduceMotion ? 0 : 0.2 }}
-          className="fixed inset-0 z-[80] bg-navy/95 backdrop-blur-md flex items-center justify-center p-3 sm:p-6"
+          className="fixed inset-0 z-[80] bg-navy/95 backdrop-blur-md flex items-center justify-center p-2 sm:p-4 md:p-6 overflow-hidden overscroll-contain"
           onClick={onClose}
           role="dialog"
           aria-modal="true"
@@ -93,10 +96,10 @@ export default function GalleryLightboxModal({
                 ? { duration: 0.1 }
                 : { type: 'spring', stiffness: 320, damping: 28 }
             }
-            className="relative w-full max-w-5xl max-h-[94vh] bg-navy-light rounded-2xl overflow-hidden shadow-2xl border border-white/10 flex flex-col"
+            className="relative w-full max-w-5xl h-[min(90dvh,780px)] max-h-[calc(100dvh-1rem)] sm:max-h-[calc(100dvh-2rem)] md:max-h-[calc(100dvh-3rem)] bg-navy-light rounded-2xl overflow-hidden shadow-2xl border border-white/10 flex flex-col"
             onClick={(event) => event.stopPropagation()}
           >
-            <div className="flex items-center justify-between gap-3 px-4 sm:px-5 py-3 border-b border-white/10">
+            <div className="shrink-0 flex items-center justify-between gap-3 px-4 sm:px-5 py-2.5 sm:py-3 border-b border-white/10">
               <div className="flex flex-wrap items-center gap-2 min-w-0">
                 <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-blue-300">
                   {category}
@@ -124,18 +127,18 @@ export default function GalleryLightboxModal({
               </button>
             </div>
 
-            <div className="relative bg-black flex-1 min-h-[280px] sm:min-h-[440px] md:min-h-[520px] w-full">
+            <div className="relative bg-black flex-1 min-h-0 w-full overflow-hidden">
               <Image
                 key={photo.id}
-                src={photo.src}
+                src={resolveGalleryImageSrc(photo.src)}
                 alt={`${contextLabel} • Foto ${activeIndex + 1} dari ${photos.length}`}
                 fill
                 quality={85}
                 decoding="async"
-                unoptimized={isRemoteGalleryImage(photo.src)}
+                loading="eager"
+                unoptimized={isRemoteGalleryImage(resolveGalleryImageSrc(photo.src))}
                 sizes="(max-width: 1024px) 100vw, 1024px"
                 className="object-contain p-2 sm:p-4"
-                priority
               />
 
               {photos.length > 1 ? (
@@ -162,7 +165,7 @@ export default function GalleryLightboxModal({
               ) : null}
             </div>
 
-            <div className="px-4 sm:px-6 py-4 bg-navy text-white border-t border-white/10">
+            <div className="shrink-0 max-h-[32dvh] overflow-y-auto px-4 sm:px-6 py-3 sm:py-4 bg-navy text-white border-t border-white/10">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="min-w-0">
                   <h2 className="text-base sm:text-lg font-extrabold text-white leading-snug">

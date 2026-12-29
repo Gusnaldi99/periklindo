@@ -27,27 +27,14 @@ const springTransition = { type: 'spring' as const, stiffness: 400, damping: 30 
 
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
   const [menuPath, setMenuPath] = useState(pathname);
   const shouldReduceMotion = useReducedMotion();
-
-  // Only use hero-transparent mode on the homepage
-  const isHomepage = pathname === '/';
-  // Solid navy glass on scrolled homepage + all other routes
-  const isSolidNav = scrolled || !isHomepage;
 
   if (menuPath !== pathname) {
     setMenuPath(pathname);
     if (mobileOpen) setMobileOpen(false);
   }
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
 
   useEffect(() => {
     if (!mobileOpen) return;
@@ -56,11 +43,12 @@ export default function Navbar() {
       if (event.key === 'Escape') setMobileOpen(false);
     };
 
+    const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     window.addEventListener('keydown', onKeyDown);
 
     return () => {
-      document.body.style.overflow = '';
+      document.body.style.overflow = previousOverflow;
       window.removeEventListener('keydown', onKeyDown);
     };
   }, [mobileOpen]);
@@ -195,9 +183,9 @@ export default function Navbar() {
                   ? { duration: 0.15 }
                   : { type: 'spring', stiffness: 380, damping: 36 }
               }
-              className="fixed top-0 right-0 z-[70] flex h-full w-[min(100%,22rem)] flex-col bg-[#06152F] border-l border-sky-900/40 shadow-2xl lg:hidden"
+              className="fixed top-0 right-0 z-[70] flex h-[100dvh] max-h-[100dvh] w-[min(100%,22rem)] flex-col bg-[#06152F] border-l border-sky-900/40 shadow-2xl lg:hidden"
             >
-              <div className="flex items-center justify-between px-5 h-16 border-b border-sky-900/40">
+              <div className="shrink-0 flex items-center justify-between px-5 h-16 border-b border-sky-900/40">
                 <p className="text-sm font-semibold text-white">Menu Utama</p>
                 <button
                   type="button"
@@ -210,7 +198,7 @@ export default function Navbar() {
                 </button>
               </div>
 
-              <ul className="flex-1 overflow-y-auto px-4 py-4 space-y-1">
+              <ul className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-4 py-4 space-y-1">
                 {navLinks.map((link, index) => {
                   const isActive = isActivePath(pathname, link.href);
                   return (
@@ -245,7 +233,7 @@ export default function Navbar() {
                 })}
               </ul>
 
-              <div className="px-4 pb-6 pt-3 border-t border-sky-900/40 space-y-2">
+              <div className="shrink-0 px-4 pb-6 pt-3 border-t border-sky-900/40 space-y-2">
                 <Link
                   href="/kontak"
                   onClick={() => setMobileOpen(false)}

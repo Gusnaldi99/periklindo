@@ -59,7 +59,7 @@ const highlightCards = [
     description:
       'Pameran kendaraan listrik, booth industri, dan test drive untuk akselerasi adopsi mobilitas bersih.',
     cta: 'Pelajari Lebih Lanjut',
-    href: '/berita?kategori=Kegiatan',
+    href: '/berita',
     image: '/assets/home/hero-pevs.webp',
     imageAlt:
       'Display kendaraan listrik roda dua dan roda empat di arena pameran PERIKLINDO Electric Vehicle Show (PEVS) JIExpo Kemayoran',
@@ -71,7 +71,7 @@ const highlightCards = [
     description:
       'Forum strategis di panggung konferensi untuk dialog kebijakan, pembicara, dan audiens industri EV.',
     cta: 'Pelajari Lebih Lanjut',
-    href: '/berita?kategori=Kegiatan',
+    href: '/berita',
     image: '/assets/home/hero-pevc.webp',
     imageAlt:
       'Panggung PERIKLINDO Electric Vehicle Conference (PEVC): pembicara dan panelis berdialog dengan layar LED lebar',

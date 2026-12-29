@@ -4,7 +4,11 @@ import Image from 'next/image';
 import { CheckCircle2, FolderOpen, MapPin } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import type { GalleryAlbumSummary } from '@/types';
-import { formatSubGroupRange, isRemoteGalleryImage } from './utils';
+import {
+  formatSubGroupRange,
+  isRemoteGalleryImage,
+  resolveGalleryImageSrc,
+} from './utils';
 
 interface AlbumCardProps {
   album: GalleryAlbumSummary;
@@ -23,6 +27,7 @@ export default function AlbumCard({
 }: AlbumCardProps) {
   const hasSubGroups = Boolean(album.subGroups && album.subGroups.length > 0);
   const subGroupRange = album.subGroups ? formatSubGroupRange(album.subGroups) : '';
+  const coverSrc = resolveGalleryImageSrc(album.coverImageUrl);
 
   return (
     <button
@@ -41,11 +46,11 @@ export default function AlbumCard({
     >
       <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-100">
         <Image
-          src={album.coverImageUrl}
+          src={coverSrc}
           alt={`Sampul album ${album.title}`}
           fill
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-          unoptimized={isRemoteGalleryImage(album.coverImageUrl)}
+          unoptimized={isRemoteGalleryImage(coverSrc)}
           priority={priority}
           className={cn(
             'object-cover object-center transition-transform duration-300 ease-out',

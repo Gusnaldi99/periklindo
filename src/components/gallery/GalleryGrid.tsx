@@ -200,6 +200,7 @@ export default function GalleryGrid({
 
       const haystack = [
         album.title,
+        album.slug.replace(/-/g, ' '),
         album.description,
         album.category,
         album.location ?? '',
@@ -548,6 +549,8 @@ export default function GalleryGrid({
                 aria-hidden="true"
               />
               <input
+                id="gallery-search"
+                name="q"
                 type="text"
                 value={searchQuery}
                 onChange={(event) => handleSearchChange(event.target.value)}

@@ -6,7 +6,11 @@ import { useRouter } from 'next/navigation';
 import { useState, useTransition } from 'react';
 import { ImageIcon, Pencil, Trash2 } from 'lucide-react';
 import { deleteMemberAction } from '@/app/admin/anggota/actions';
-import { canOptimizeWithNextImage } from '@/lib/media-url';
+import {
+  canOptimizeWithNextImage,
+  isProxiedMediaPath,
+  resolvePublicMediaUrl,
+} from '@/lib/media-url';
 import type { MemberBrand } from '@/types';
 
 type MemberAdminTableProps = {
@@ -21,27 +25,29 @@ function AdminThumb({
   name: string;
 }) {
   const [broken, setBroken] = useState(false);
-  const showImage = Boolean(src) && !broken;
+  const resolvedSrc = src ? resolvePublicMediaUrl(src) : '';
+  const showImage = Boolean(resolvedSrc) && !broken;
 
   return (
     <div
       className="relative flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-md border border-slate-200 bg-white sm:size-14"
       aria-hidden={!showImage}
     >
-      {showImage && src ? (
-        canOptimizeWithNextImage(src) ? (
+      {showImage ? (
+        canOptimizeWithNextImage(resolvedSrc) ? (
           <Image
-            src={src}
+            src={resolvedSrc}
             alt={name}
             width={56}
             height={56}
+            unoptimized={isProxiedMediaPath(resolvedSrc)}
             className="max-h-full max-w-full object-contain p-1"
             onError={() => setBroken(true)}
           />
         ) : (
           // eslint-disable-next-line @next/next/no-img-element -- admin: URL tempel bebas; fallback onError
           <img
-            src={src}
+            src={resolvedSrc}
             alt={name}
             width={56}
             height={56}

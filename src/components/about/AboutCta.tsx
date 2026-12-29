@@ -3,13 +3,12 @@
 import Link from 'next/link';
 import { motion, useReducedMotion } from 'motion/react';
 import { MessageCircle, Users2, ArrowRight, Zap, CheckCircle2 } from 'lucide-react';
-import { cn } from '@/lib/utils';
 
 export default function AboutCta() {
   const shouldReduceMotion = useReducedMotion();
 
   const perks = [
-    'Akses jaringan 25+ pabrikan anggota aktif',
+    'Akses jaringan pabrikan dan ekosistem EV anggota aktif',
     'Partisipasi eksklusif PEVS & PEVC tahunan',
     'Advokasi regulasi dan insentif fiskal bersama',
     'Forum koordinasi standardisasi komponen & baterai',

@@ -60,10 +60,12 @@ export default function FaqAccordionList({ items }: FaqAccordionListProps) {
         </div>
 
         <div className="mb-8">
-          <label className="relative block">
+          <label htmlFor="faq-search" className="relative block">
             <span className="sr-only">Cari pertanyaan</span>
             <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
             <input
+              id="faq-search"
+              name="q"
               type="search"
               value={query}
               onChange={(event) => setQuery(event.target.value)}

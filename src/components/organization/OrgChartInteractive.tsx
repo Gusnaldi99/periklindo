@@ -157,8 +157,8 @@ export default function OrgChartInteractive() {
                 <Image
                   src="/assets/logo/logo-periklindo-putih.png"
                   alt="Logo PERIKLINDO"
-                  width={120}
-                  height={48}
+                  width={116}
+                  height={72}
                   className="h-11 sm:h-12 w-auto object-contain"
                 />
               </div>
