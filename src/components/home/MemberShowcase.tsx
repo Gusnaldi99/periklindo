@@ -84,7 +84,7 @@ export default function MemberShowcase({ members }: MemberShowcaseProps) {
             <div className="hidden lg:flex items-center gap-2.5 px-4 py-3 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-md shrink-0">
               <ShieldCheck className="w-5 h-5 text-emerald-400" />
               <div className="text-xs">
-                <p className="font-extrabold text-white leading-none">25+ Anggota Resmi</p>
+                <p className="font-extrabold text-white leading-none">Anggota Industri Resmi</p>
                 <p className="text-[11px] text-slate-400 font-medium mt-1">
                   Terverifikasi Anggaran Dasar
                 </p>

@@ -73,11 +73,11 @@ export default function PevsSpotlight() {
               {/* Card 1: Main Stage & Leadership Opening */}
               <div className="group relative rounded-2xl overflow-hidden bg-slate-900 border border-slate-200 shadow-lg aspect-[4/3] sm:col-span-2">
                 <Image
-                  src="/assets/news/pevs-2026-game-changer.jpg"
-                  alt="Pidato Pembukaan PEVS 2026 oleh Ketua Umum Dr. Moeldoko"
+                  src="/assets/home/spotlight-pevs-1.webp"
+                  alt="Ketua Umum PERIKLINDO Dr. Moeldoko meninjau pameran dan teknologi kendaraan listrik di hari pertama PEVS 2026"
                   fill
                   sizes="(max-width: 1024px) 100vw, 55vw"
-                  className="object-cover group-hover:scale-105 transition-transform duration-500"
+                  className="object-cover object-[center_20%] group-hover:scale-105 transition-transform duration-500"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-navy/90 via-navy/30 to-transparent" />
                 <div className="absolute bottom-4 left-4 right-4 text-white">
@@ -97,11 +97,11 @@ export default function PevsSpotlight() {
               {/* Card 2: Innovation & Commercial Fleet */}
               <div className="group relative rounded-2xl overflow-hidden bg-slate-900 border border-slate-200 shadow-md aspect-[4/3]">
                 <Image
-                  src="/assets/news/pevs-2026-mab-moeldoko.jpg"
-                  alt="Pameran Kendaraan Listrik Komersial & Command Center MAB di PEVS"
+                  src="/assets/home/spotlight-pevs-2.webp"
+                  alt="Pameran Kendaraan Listrik Komersial Mobil Anak Bangsa (MAB) di PEVS 2026"
                   fill
                   sizes="(max-width: 1024px) 50vw, 30vw"
-                  className="object-cover group-hover:scale-105 transition-transform duration-500"
+                  className="object-cover object-[center_25%] group-hover:scale-105 transition-transform duration-500"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-navy/90 via-transparent to-transparent" />
                 <div className="absolute bottom-3 left-3 right-3 text-white">
@@ -117,11 +117,11 @@ export default function PevsSpotlight() {
               {/* Card 3: Keynote & Conference */}
               <div className="group relative rounded-2xl overflow-hidden bg-slate-900 border border-slate-200 shadow-md aspect-[4/3]">
                 <Image
-                  src="/assets/news/pevs-2026-pidato-moeldoko.jpg"
-                  alt="Konferensi PEVC dan Diskusi Ekosistem Elektrifikasi"
+                  src="/assets/home/spotlight-pevs-3.webp"
+                  alt="Konferensi PEVC dan diskusi strategis ekosistem elektrifikasi nasional"
                   fill
                   sizes="(max-width: 1024px) 50vw, 30vw"
-                  className="object-cover group-hover:scale-105 transition-transform duration-500"
+                  className="object-cover object-[center_25%] group-hover:scale-105 transition-transform duration-500"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-navy/90 via-transparent to-transparent" />
                 <div className="absolute bottom-3 left-3 right-3 text-white">

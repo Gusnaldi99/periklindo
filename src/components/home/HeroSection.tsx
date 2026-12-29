@@ -60,9 +60,9 @@ const highlightCards = [
       'Pameran kendaraan listrik, booth industri, dan test drive untuk akselerasi adopsi mobilitas bersih.',
     cta: 'Pelajari Lebih Lanjut',
     href: '/berita?kategori=Kegiatan',
-    image: '/assets/news/pevs-2026-mab-moeldoko.jpg',
+    image: '/assets/home/hero-pevs.webp',
     imageAlt:
-      'Booth pameran PEVS dengan kendaraan listrik komersial dan demonstrasi produk di JIExpo Kemayoran',
+      'Display kendaraan listrik roda dua dan roda empat di arena pameran PERIKLINDO Electric Vehicle Show (PEVS) JIExpo Kemayoran',
     objectPosition: 'object-center',
   },
   {
@@ -72,10 +72,10 @@ const highlightCards = [
       'Forum strategis di panggung konferensi — dialog kebijakan, pembicara, dan audiens industri EV.',
     cta: 'Pelajari Lebih Lanjut',
     href: '/berita?kategori=Kegiatan',
-    image: '/assets/news/pevs-2026-pidato-moeldoko.jpg',
+    image: '/assets/home/hero-pevc.webp',
     imageAlt:
-      'Panggung PERIKLINDO Electric Vehicle Conference (PEVC) — pembicara di podium dengan layar LED',
-    objectPosition: 'object-[center_35%]',
+      'Panggung PERIKLINDO Electric Vehicle Conference (PEVC) — pembicara dan panelis berdialog dengan layar LED lebar',
+    objectPosition: 'object-center',
   },
 ];
 

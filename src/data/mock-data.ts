@@ -77,36 +77,12 @@ export const memberBrands: MemberBrand[] = [
     order: 8,
   },
   {
-    id: 'mb-benelli',
-    name: 'Benelli',
-    logoUrl: '/assets/member/logo_beneli.webp',
-    category: 'Roda 2',
-    isFeatured: true,
-    order: 9,
-  },
-  {
-    id: 'mb-keeway',
-    name: 'Keeway',
-    logoUrl: '/assets/member/logo_keeway.webp',
-    category: 'Roda 2',
-    isFeatured: true,
-    order: 10,
-  },
-  {
     id: 'mb-polygon',
     name: 'Polygon',
     logoUrl: '/assets/member/logo_polygon.webp',
     category: 'Roda 2',
     isFeatured: true,
-    order: 11,
-  },
-  {
-    id: 'mb-molindo',
-    name: 'Molindo',
-    logoUrl: '/assets/member/logo_molindo.webp',
-    category: 'Roda 2',
-    isFeatured: false,
-    order: 12,
+    order: 9,
   },
   {
     id: 'mb-beneebike',
@@ -114,7 +90,7 @@ export const memberBrands: MemberBrand[] = [
     logoUrl: '/assets/member/logo_beneebike.webp',
     category: 'Roda 2',
     isFeatured: false,
-    order: 13,
+    order: 10,
   },
   {
     id: 'mb-ptbene',
@@ -122,7 +98,7 @@ export const memberBrands: MemberBrand[] = [
     logoUrl: '/assets/member/logo_ptbene.webp',
     category: 'Roda 2',
     isFeatured: false,
-    order: 14,
+    order: 11,
   },
 
   // --- Kategori: Komponen & Baterai ---
@@ -132,7 +108,7 @@ export const memberBrands: MemberBrand[] = [
     logoUrl: '/assets/member/logo_Gotion.webp',
     category: 'Komponen & Baterai',
     isFeatured: true,
-    order: 15,
+    order: 12,
   },
   {
     id: 'mb-abc',
@@ -140,7 +116,7 @@ export const memberBrands: MemberBrand[] = [
     logoUrl: '/assets/member/logo_abc.webp',
     category: 'Komponen & Baterai',
     isFeatured: true,
-    order: 16,
+    order: 13,
   },
   {
     id: 'mb-birubatt',
@@ -148,7 +124,7 @@ export const memberBrands: MemberBrand[] = [
     logoUrl: '/assets/member/logo_birubatt.webp',
     category: 'Komponen & Baterai',
     isFeatured: false,
-    order: 17,
+    order: 14,
   },
   {
     id: 'mb-greenway',
@@ -156,7 +132,7 @@ export const memberBrands: MemberBrand[] = [
     logoUrl: '/assets/member/logo_Greenway.webp',
     category: 'Komponen & Baterai',
     isFeatured: false,
-    order: 18,
+    order: 15,
   },
   {
     id: 'mb-tdl',
@@ -164,7 +140,7 @@ export const memberBrands: MemberBrand[] = [
     logoUrl: '/assets/member/logo_TDLiD.webp',
     category: 'Komponen & Baterai',
     isFeatured: false,
-    order: 19,
+    order: 16,
   },
   {
     id: 'mb-acsi',
@@ -172,7 +148,7 @@ export const memberBrands: MemberBrand[] = [
     logoUrl: '/assets/member/logo_ACSI.webp',
     category: 'Komponen & Baterai',
     isFeatured: false,
-    order: 20,
+    order: 17,
   },
   {
     id: 'mb-fast',
@@ -180,7 +156,7 @@ export const memberBrands: MemberBrand[] = [
     logoUrl: '/assets/member/logo_fast.webp',
     category: 'Komponen & Baterai',
     isFeatured: false,
-    order: 21,
+    order: 18,
   },
   {
     id: 'mb-htm',
@@ -188,7 +164,7 @@ export const memberBrands: MemberBrand[] = [
     logoUrl: '/assets/member/logo_htm.webp',
     category: 'Komponen & Baterai',
     isFeatured: false,
-    order: 22,
+    order: 19,
   },
   {
     id: 'mb-wedison',
@@ -196,7 +172,7 @@ export const memberBrands: MemberBrand[] = [
     logoUrl: '/assets/member/logo_Wedison.webp',
     category: 'Komponen & Baterai',
     isFeatured: false,
-    order: 23,
+    order: 20,
   },
 
   // --- Kategori: Infrastruktur ---
@@ -206,15 +182,7 @@ export const memberBrands: MemberBrand[] = [
     logoUrl: '/assets/member/logo_Telkomsel.webp',
     category: 'Infrastruktur',
     isFeatured: true,
-    order: 24,
-  },
-  {
-    id: 'mb-ses',
-    name: 'SES',
-    logoUrl: '/assets/member/logo_SES.webp',
-    category: 'Infrastruktur',
-    isFeatured: false,
-    order: 25,
+    order: 21,
   },
   {
     id: 'mb-evpower',
@@ -222,7 +190,7 @@ export const memberBrands: MemberBrand[] = [
     logoUrl: '/assets/member/logo_evpower.webp',
     category: 'Infrastruktur',
     isFeatured: false,
-    order: 26,
+    order: 22,
   },
 ];
 
@@ -392,7 +360,7 @@ export const socialPosts: SocialMediaPost[] = [
     platform: 'Instagram',
     caption:
       'Dokumentasi hari pertama PEVS 2026 di JIExpo Kemayoran. Antusiasme pengunjung dan pelaku industri otomotif luar biasa!',
-    mediaUrl: '/assets/news/pevs-2026-game-changer.jpg',
+    mediaUrl: '/assets/home/social-pevs-1.webp',
     externalUrl: 'https://www.instagram.com/periklindo',
     postedAt: '2026-10-10',
     isActive: true,
@@ -402,7 +370,7 @@ export const socialPosts: SocialMediaPost[] = [
     platform: 'Instagram',
     caption:
       'Test drive dan sosialisasi kendaraan listrik roda dua serta roda empat di arena outdoor PEVS.',
-    mediaUrl: '/assets/news/pevs-2026-wawancara-moeldoko.jpg',
+    mediaUrl: '/assets/home/social-pevs-2.webp',
     externalUrl: 'https://www.instagram.com/periklindo',
     postedAt: '2026-10-11',
     isActive: true,

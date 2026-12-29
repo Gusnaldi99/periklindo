@@ -9,6 +9,8 @@ interface MemberLogoCardProps {
   compact?: boolean;
 }
 
+const MONOCHROME_DARK_LOGO_RE = /\/logo_(?:MAKA|neta)\.webp$/i;
+
 /**
  * Member logo plate — full-color brand identity, never grayscale.
  * Compact mode is used inside the infinite marquee track.
@@ -17,6 +19,11 @@ export default function MemberLogoCard({
   member,
   compact = false,
 }: MemberLogoCardProps) {
+  const isMonochromeDark =
+    member.id === 'mb-maka' ||
+    member.id === 'mb-neta' ||
+    MONOCHROME_DARK_LOGO_RE.test(member.logoUrl);
+
   const className = cn(
     'group relative block overflow-hidden rounded-xl',
     'aspect-video flex items-center justify-center shrink-0',
@@ -26,8 +33,8 @@ export default function MemberLogoCard({
     'hover:scale-105 hover:border-sky-400/60 hover:shadow-lg hover:shadow-sky-500/20 hover:from-[#102d5c] hover:to-[#091f42]',
     'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/60',
     compact
-      ? 'p-2 w-[160px] sm:w-[190px] md:w-[220px]'
-      : 'p-2.5 sm:p-3'
+      ? 'p-3 w-[176px] sm:w-[205px] md:w-[232px]'
+      : 'p-3.5 sm:p-4'
   );
 
   const inner = (
@@ -42,17 +49,28 @@ export default function MemberLogoCard({
         aria-hidden="true"
       />
       <div
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(8,123,235,0.18),transparent_70%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(191,219,254,0.28),transparent_72%)]"
         aria-hidden="true"
       />
-      <Image
-        src={member.logoUrl}
-        alt={`Logo ${member.name}`}
-        width={220}
-        height={120}
-        className="relative z-10 object-contain max-h-[78%] max-w-[90%] w-auto h-auto transition-transform duration-300 group-hover:scale-105 drop-shadow-[0_2px_8px_rgba(0,0,0,0.4)]"
-        draggable={false}
-      />
+      <div className="relative z-10 w-full h-full">
+        <Image
+          src={member.logoUrl}
+          alt={`Logo ${member.name}`}
+          fill
+          sizes={
+            compact
+              ? '(max-width: 640px) 176px, (max-width: 768px) 205px, 232px'
+              : '(max-width: 640px) 46vw, (max-width: 1024px) 30vw, 22vw'
+          }
+          className={cn(
+            'object-contain transition-transform duration-300 group-hover:scale-105',
+            isMonochromeDark
+              ? 'brightness-0 invert opacity-95 drop-shadow-[0_2px_8px_rgba(0,0,0,0.35)]'
+              : 'drop-shadow-[0_0_10px_rgba(255,255,255,0.22)]'
+          )}
+          draggable={false}
+        />
+      </div>
     </>
   );
 
