@@ -143,20 +143,12 @@ export const memberBrands: MemberBrand[] = [
     order: 16,
   },
   {
-    id: 'mb-acsi',
-    name: 'ACSI',
-    logoUrl: '/assets/member/logo_ACSI.webp',
-    category: 'Komponen & Baterai',
-    isFeatured: false,
-    order: 17,
-  },
-  {
     id: 'mb-fast',
     name: 'FAST',
     logoUrl: '/assets/member/logo_fast.webp',
     category: 'Komponen & Baterai',
     isFeatured: false,
-    order: 18,
+    order: 17,
   },
   {
     id: 'mb-htm',
@@ -164,7 +156,7 @@ export const memberBrands: MemberBrand[] = [
     logoUrl: '/assets/member/logo_htm.webp',
     category: 'Komponen & Baterai',
     isFeatured: false,
-    order: 19,
+    order: 18,
   },
   {
     id: 'mb-wedison',
@@ -172,7 +164,7 @@ export const memberBrands: MemberBrand[] = [
     logoUrl: '/assets/member/logo_Wedison.webp',
     category: 'Komponen & Baterai',
     isFeatured: false,
-    order: 20,
+    order: 19,
   },
 
   // --- Kategori: Infrastruktur ---
@@ -182,7 +174,7 @@ export const memberBrands: MemberBrand[] = [
     logoUrl: '/assets/member/logo_Telkomsel.webp',
     category: 'Infrastruktur',
     isFeatured: true,
-    order: 21,
+    order: 20,
   },
   {
     id: 'mb-evpower',
@@ -190,7 +182,7 @@ export const memberBrands: MemberBrand[] = [
     logoUrl: '/assets/member/logo_evpower.webp',
     category: 'Infrastruktur',
     isFeatured: false,
-    order: 22,
+    order: 21,
   },
 ];
 
