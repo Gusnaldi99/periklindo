@@ -27,7 +27,7 @@ export default function HistoryTimeline() {
       badgeColor: 'text-emerald-800 bg-emerald-50 border-emerald-200',
       icon: Flag,
       description:
-        'Pada April 2021, PERIKLINDO dideklarasikan secara resmi atas prakarsa PT Mobil Anak Bangsa (MAB), PT SGMW Motor Indonesia (Wuling), dan PT Sokonindo Automobile (DFSK) untuk mengawal pelaksanaan Perpres No. 55 Tahun 2019. Perkumpulan memperoleh pengesahan badan hukum melalui SK Kemenkumham RI dan AD/ART notaris.',
+        'Pada 25 April 2021, PERIKLINDO dideklarasikan secara resmi atas prakarsa PT Mobil Anak Bangsa (MAB), PT SGMW Motor Indonesia (Wuling), dan PT Sokonindo Automobile (DFSK) untuk mengawal pelaksanaan Perpres No. 55 Tahun 2019. Perkumpulan memperoleh pengesahan badan hukum melalui SK Kemenkumham RI dan AD/ART notaris.',
       achievements: [
         'Deklarasi konsensus tiga prinsipal EV nasional',
         'Pencatatan legalitas Notaris & SK Kemenkumham RI',
@@ -119,7 +119,7 @@ export default function HistoryTimeline() {
           </div>
           <SectionHeader
             title="Tonggak Perjalanan PERIKLINDO"
-            subtitle="Dari deklarasi pembentukan asosiasi pada April 2021 hingga konsolidasi rantai pasok baterai dan pendampingan target TKDN nasional."
+            subtitle="Dari deklarasi pembentukan asosiasi pada 25 April 2021 hingga konsolidasi rantai pasok baterai dan pendampingan target TKDN nasional."
           />
         </motion.div>
 

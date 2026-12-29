@@ -1141,7 +1141,7 @@ export const faqItems: FaqItem[] = [
     id: 'faq-1',
     question: 'Apa itu PERIKLINDO dan kapan didirikan?',
     answer:
-      'PERIKLINDO (Perkumpulan Industri Kendaraan Listrik Indonesia) didirikan pada April 2021 atas prakarsa prinsipal EV terkemuka, yaitu PT Mobil Anak Bangsa (MAB), PT SGMW Motor Indonesia (Wuling), dan PT Sokonindo Automobile (DFSK), untuk mengawal pelaksanaan Perpres No. 55 Tahun 2019 tentang Percepatan Program Kendaraan Bermotor Listrik Berbasis Baterai (KBLBB). Perkumpulan berbadan hukum resmi berdasarkan SK Kemenkumham RI dan AD/ART notaris.',
+      'PERIKLINDO (Perkumpulan Industri Kendaraan Listrik Indonesia) didirikan pada 25 April 2021 atas prakarsa prinsipal EV terkemuka, yaitu PT Mobil Anak Bangsa (MAB), PT SGMW Motor Indonesia (Wuling Motors), dan PT Sokonindo Automobile (DFSK), untuk mengawal pelaksanaan Perpres No. 55 Tahun 2019 tentang Percepatan Program Kendaraan Bermotor Listrik Berbasis Baterai (KBLBB). Perkumpulan berbadan hukum resmi berdasarkan SK Kemenkumham RI dan AD/ART notaris.',
     category: 'Seputar PERIKLINDO',
     order: 1,
   },

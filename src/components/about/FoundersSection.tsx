@@ -18,7 +18,7 @@ export default function FoundersSection() {
       description:
         'Pionir kendaraan komersial listrik karya anak bangsa yang didirikan oleh Jenderal TNI (Purn.) Dr. Moeldoko. Berfokus pada manufaktur bus listrik perkotaan, truk listrik pertambangan/perkebunan, dan sistem armada cerdas berbasis Command Center.',
       focus: 'Bus Listrik & Kendaraan Niaga',
-      year: 'April 2021',
+      year: '25 April 2021',
       code: 'FND-MAB-01',
       highlights: [
         'Pelopor bus listrik perkotaan pertama di Indonesia',
@@ -35,7 +35,7 @@ export default function FoundersSection() {
       description:
         'Produsen otomotif global dengan fasilitas manufaktur canggih seluas 60 hektar di Cikarang, Jawa Barat. Menjadi katalis akselerasi penetrasi mobil listrik penumpang di Indonesia melalui ekosistem kendaraan kompak berbasis baterai.',
       focus: 'Mobil Penumpang (Roda 4)',
-      year: 'April 2021',
+      year: '25 April 2021',
       code: 'FND-SGMW-02',
       highlights: [
         'Basis manufaktur ekspor kendaraan listrik regional',
@@ -52,7 +52,7 @@ export default function FoundersSection() {
       description:
         'Pabrikan otomotif modern dengan fasilitas manufaktur di Kawasan Industri Modern Cikande, Serang, Banten. Memelopori lini blind van dan pick-up niaga listrik murni untuk efisiensi rantai logistik dan UMKM nasional.',
       focus: 'Armada Niaga Ringan & Logistik',
-      year: 'April 2021',
+      year: '25 April 2021',
       code: 'FND-DFSK-03',
       highlights: [
         'Pabrik otomotif berstandar Industri 4.0 di Banten',
@@ -102,7 +102,7 @@ export default function FoundersSection() {
           </div>
           <SectionHeader
             title="Inisiator Pendiri Asosiasi"
-            subtitle="PERIKLINDO dideklarasikan secara resmi pada April 2021 atas kesamaan visi dan inisiatif dari tiga entitas pabrikan otomotif pionir di Indonesia guna mempercepat implementasi Perpres No. 55 Tahun 2019."
+            subtitle="PERIKLINDO dideklarasikan secara resmi pada 25 April 2021 atas kesamaan visi dan inisiatif dari tiga entitas pabrikan otomotif pionir di Indonesia guna mempercepat implementasi Perpres No. 55 Tahun 2019."
           />
         </motion.div>
 
@@ -212,7 +212,7 @@ export default function FoundersSection() {
                 Berbadan Hukum SK Kemenkumham RI
               </span>
               <span className="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200 inline-block">
-                Didirikan April 2021
+                Didirikan 25 April 2021
               </span>
             </div>
           </div>

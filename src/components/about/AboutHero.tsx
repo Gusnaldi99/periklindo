@@ -91,7 +91,7 @@ export default function AboutHero({ activeMemberCount }: AboutHeroProps) {
           <motion.div variants={itemVariants} className="mb-5">
             <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-electric/15 text-blue-300 border border-electric/35 backdrop-blur-sm">
               <ShieldCheck className="w-3.5 h-3.5 text-teal" />
-              <span>Didirikan April 2021 • Berbadan Hukum Resmi SK Kemenkumham RI</span>
+              <span>Didirikan 25 April 2021 • Berbadan Hukum Resmi</span>
             </div>
           </motion.div>
 
@@ -106,10 +106,11 @@ export default function AboutHero({ activeMemberCount }: AboutHeroProps) {
             variants={itemVariants}
             className="text-base sm:text-lg md:text-xl text-slate-300 leading-relaxed mb-8"
           >
-            <strong className="text-white font-semibold">PERIKLINDO</strong> berdiri pada
-            April 2021 atas prakarsa prinsipal EV nasional, yaitu PT Mobil Anak Bangsa (MAB), PT
-            SGMW Motor Indonesia (Wuling), dan PT Sokonindo Automobile (DFSK), untuk mengawal
-            akselerasi Perpres No. 55 Tahun 2019.
+            <strong className="text-white font-semibold">PERIKLINDO</strong> didirikan pada
+            25 April 2021 atas inisiatif para pelaku industri otomotif nasional, termasuk PT Mobil
+            Anak Bangsa (MAB), PT SGMW Motor Indonesia (Wuling Motors), dan PT Sokonindo Automobile
+            (DFSK), sebagai wadah kolaborasi untuk mendorong pengembangan industri dan percepatan
+            ekosistem kendaraan listrik di Indonesia.
           </motion.p>
 
           <motion.div
@@ -122,14 +123,19 @@ export default function AboutHero({ activeMemberCount }: AboutHeroProps) {
               </div>
               <div>
                 <p className="text-xs uppercase tracking-wider font-bold text-teal mb-1">
-                  Landasan Hukum Pendirian
+                  Landasan Kebijakan Nasional
                 </p>
                 <p className="text-xs sm:text-sm text-slate-200 leading-relaxed">
-                  PERIKLINDO dibentuk sebagai payung industri yang menghubungkan kepentingan
-                  pabrikan, regulator, dan masyarakat dalam pelaksanaan{' '}
-                  <strong className="text-white font-semibold">Perpres No. 55 Tahun 2019</strong>{' '}
-                  jo.{' '}
-                  <strong className="text-white font-semibold">Perpres No. 79 Tahun 2023</strong>{' '}
+                  PERIKLINDO berperan mendukung pengembangan industri kendaraan listrik nasional
+                  melalui sinergi antara pelaku industri, pemerintah, dan pemangku kepentingan
+                  lainnya, sejalan dengan{' '}
+                  <strong className="text-white font-semibold">
+                    Peraturan Presiden Nomor 55 Tahun 2019
+                  </strong>{' '}
+                  sebagaimana telah diubah dengan{' '}
+                  <strong className="text-white font-semibold">
+                    Peraturan Presiden Nomor 79 Tahun 2023
+                  </strong>{' '}
                   tentang Percepatan Program Kendaraan Bermotor Listrik Berbasis Baterai (KBLBB).
                 </p>
               </div>
@@ -175,7 +181,7 @@ export default function AboutHero({ activeMemberCount }: AboutHeroProps) {
             <p className="text-xs sm:text-sm font-semibold text-slate-300 mb-0.5">
               Tahun Didirikan
             </p>
-            <p className="text-[11px] text-slate-400">Deklarasi April 2021</p>
+            <p className="text-[11px] text-slate-400">Deklarasi 25 April 2021</p>
           </div>
           <div className="bg-navy-light/70 border border-slate-800 rounded-xl p-4 sm:p-5">
             {memberCount != null ? (
@@ -206,13 +212,13 @@ export default function AboutHero({ activeMemberCount }: AboutHeroProps) {
             <p className="text-[11px] text-slate-400">Roda 4, Roda 2, Baterai, SPKLU</p>
           </div>
           <div className="bg-navy-light/70 border border-slate-800 rounded-xl p-4 sm:p-5">
-            <p className="font-[family-name:var(--font-heading)] text-2xl sm:text-3xl font-extrabold text-teal mb-1">
-              PEVS
+            <p className="font-[family-name:var(--font-heading)] text-xl sm:text-2xl lg:text-3xl font-extrabold text-teal mb-1 leading-tight">
+              PEVS &amp; PEVC
             </p>
             <p className="text-xs sm:text-sm font-semibold text-slate-300 mb-0.5">
-              Pameran EV Tahunan
+              Pameran &amp; Konferensi EV Tahunan
             </p>
-            <p className="text-[11px] text-slate-400">JIExpo Kemayoran, Jakarta</p>
+            <p className="text-[11px] text-slate-400">JIExpo Kemayoran &amp; Forum Industri EV</p>
           </div>
         </motion.div>
       </div>

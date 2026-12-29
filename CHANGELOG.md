@@ -4,6 +4,31 @@ Seluruh pembaruan konten dan penyesuaian data resmi website PERIKLINDO dicatat p
 
 ---
 
+## [2026-12-30] — Penyelesaian Revisi Klien Round 3 (`CR01`–`CR10`)
+
+### Ditambahkan & Diperbarui
+- **Pembaruan Narasi Verbatim & Sinkronisasi Tanggal Halaman Tentang Kami (`CR10`)**
+  - Menerapkan redaksi verbatim klien pada `src/components/about/AboutHero.tsx`: badge `Didirikan 25 April 2021 • Berbadan Hukum Resmi`, paragraf pembuka resmi (termasuk `Wuling Motors`), serta kotak **Landasan Kebijakan Nasional** yang mengacu pada Peraturan Presiden Nomor 55 Tahun 2019 sebagaimana telah diubah dengan Peraturan Presiden Nomor 79 Tahun 2023 tentang Percepatan Program KBLBB.
+  - Memperbarui kartu statistik ke-4 di `AboutHero.tsx` menjadi **PEVS & PEVC** (`Pameran & Konferensi EV Tahunan` / `JIExpo Kemayoran & Forum Industri EV`) serta sublabel kartu tahun menjadi `Deklarasi 25 April 2021`.
+  - Menyinkronkan tanggal pendirian `25 April 2021` di metadata `src/app/(public)/tentang-kami/page.tsx`, `src/components/about/FoundersSection.tsx`, `src/components/about/HistoryTimeline.tsx`, dan `faq-1` pada `src/data/mock-data.ts` (termasuk penyebutan `Wuling Motors`).
+- **Struktur Organisasi Sesuai Bagan Resmi PDF Periode 2026–2031 (`CR01`)**
+  - Merancang ulang `/struktur-organisasi` mengikuti susunan bagan resmi PDF (Bagian A–D, total 65 pengurus), responsif di desktop dan mobile, dilengkapi tombol lihat/unduh file PDF resmi (`public/assets/documents/struktur-organisasi-periklindo-2026-2031.pdf`), serta mempertahankan bagian Tugas Pokok & Ruang Lingkup Bidang I–VIII di bawah bagan.
+- **Pembaruan Daftar Anggota & Polish Logo (`CR02`–`CR03`)**
+  - Menghapus permanen 4 member (`Benelli`, `Molindo`, `Keeway`, `SES`) dari Firestore `member_brands`, `src/data/mock-data.ts`, CMS Admin (`/admin/anggota`), dan direktori aset `public/assets/member/` sehingga tersisa **22 anggota aktif** (catatan konfirmasi: `Aeon` tidak terdaftar pada 26 member sebelumnya).
+  - Menormalisasi skala/proporsi logo anggota dan membersihkan background putih logo **EV Power** menjadi transparan kontras agar menyatu di atas kartu biru gelap.
+- **Penyesuaian Tema Background Biru Muda Lembut (`CR04`)**
+  - Mengganti area background putih polos di seluruh halaman publik (Beranda, Tentang Kami, Struktur Organisasi, Galeri, Berita, FAQ, dan Kontak) ke nuansa biru muda lembut dengan kartu konten kontras yang selaras dengan biru navy PERIKLINDO.
+- **Arsip Galeri Dokumentasi Resmi 2021–2026 (`CR05`–`CR06`)**
+  - Mengunggah 3.475 foto dokumentasi arsip ke Cloudflare R2 dan menggabungkannya dengan 422 foto lokal menjadi total **3.897 foto dalam 46 album** (`src/data/gallery-archive-manifest.json` 30,02 KB + 46 file JSON di `public/data/gallery/`).
+  - Mengelompokkan event multi-hari dengan sub-tab (PEVS 2022–2026, PEVC 2024–2025), serta melengkapi `/galeri` dengan filter Tahun (2021–2026), filter Kategori, pencarian judul album, grid proporsional, dan tautan langsung per album.
+- **Perapian Navigasi, Foto Beranda, Logo Pendiri & Copywriting (`CR07`–`CR08`)**
+  - Mengganti foto kartu PEVS & PEVC serta kartu dokumentasi media/Instagram di Beranda dengan foto dokumentasi asli beresolusi tinggi yang jernih.
+  - Merapikan menu navigasi atas agar tampil 1 baris utuh di desktop, memperbesar 3 logo Inisiator Pendiri (MAB, Wuling, DFSK), dan membersihkan seluruh tanda em-dash (`—` / `&mdash;`) pada teks publik `src/`, manifest galeri, serta koleksi Firestore `news_articles`.
+- **Visual QA & Final Gate (`CR09`–`CR10`)**
+  - Lulus Visual QA browser Desktop & Mobile (`CR09`), audit konsistensi angka & kebersihan repo, `npm run lint` (0 error), dan `npm run build`.
+
+---
+
 ## [2026-11-30] — Pembaruan Data Resmi Klien (Batch 1)
 
 ### Ditambahkan & Diperbarui
