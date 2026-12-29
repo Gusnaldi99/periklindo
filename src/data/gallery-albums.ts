@@ -1,10 +1,30 @@
+import galleryArchiveManifest from '@/data/gallery-archive-manifest.json';
 import galleryManifest from '@/data/gallery-manifest.json';
-import type { GalleryAlbum, GalleryPhoto, GallerySubGroup } from '@/types';
+import type {
+  GalleryAlbum,
+  GalleryAlbumSummary,
+  GalleryPhoto,
+  GallerySubGroup,
+} from '@/types';
 
 const manifest = galleryManifest as Record<string, GalleryPhoto[]>;
 
+const LOCAL_ALBUM_SLUGS = [
+  'audiensi-menteri-perindustrian',
+  'pelantikan-pengurus-2026-2031',
+  'pevs-2026',
+] as const;
+
+export const galleryAlbumSummaries: GalleryAlbumSummary[] =
+  galleryArchiveManifest as GalleryAlbumSummary[];
+
+export const localGalleryPhotosBySlug: Record<string, GalleryPhoto[]> =
+  Object.fromEntries(
+    LOCAL_ALBUM_SLUGS.map((slug) => [slug, manifest[slug] ?? []])
+  );
+
 function getAlbumPhotos(slug: string): GalleryPhoto[] {
-  return manifest[slug] ?? [];
+  return localGalleryPhotosBySlug[slug] ?? [];
 }
 
 function buildSubGroups(photos: GalleryPhoto[], labels: readonly string[]): GallerySubGroup[] {
@@ -19,6 +39,9 @@ const audiensiPhotos = getAlbumPhotos('audiensi-menteri-perindustrian');
 const pelantikanPhotos = getAlbumPhotos('pelantikan-pengurus-2026-2031');
 const pevsPhotos = getAlbumPhotos('pevs-2026');
 
+/**
+ * Dipertahankan sementara untuk kompatibilitas halaman `/galeri` sebelum CR06.
+ */
 export const galleryAlbums: GalleryAlbum[] = [
   {
     id: 'album-audiensi-menteri-perindustrian',

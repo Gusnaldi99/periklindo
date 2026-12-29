@@ -11,6 +11,7 @@
     "seed:members": "node scripts/seed-members.mjs",
     "smoke:c03": "node scripts/smoke-c03.mjs",
     "gallery:manifest": "node scripts/generate-gallery-manifest.mjs",
+    "gallery:build-split": "node scripts/build-gallery-split-manifest.mjs",
     "gallery:upload-r2": "node scripts/upload-gallery-r2.mjs"
   },
   "dependencies": {

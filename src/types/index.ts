@@ -145,6 +145,23 @@ export interface GalleryPhoto {
   subGroup?: string;
 }
 
+export type GalleryStorage = 'local' | 'r2';
+
+export interface GalleryAlbumSummary {
+  id: string;
+  slug: string;
+  title: string;
+  category: GalleryCategory;
+  year: number;
+  description: string;
+  dateLabel?: string;
+  location?: string;
+  coverImageUrl: string;
+  photoCount: number;
+  storage: GalleryStorage;
+  subGroups?: GallerySubGroup[];
+}
+
 export interface GalleryAlbum {
   id: string;
   slug: string;

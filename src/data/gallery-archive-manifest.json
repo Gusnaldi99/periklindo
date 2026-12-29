@@ -1,0 +1,827 @@
+[
+  {
+    "id": "album-audiensi-menteri-perindustrian",
+    "slug": "audiensi-menteri-perindustrian",
+    "title": "Audiensi Menteri Perindustrian Bersama 3 Asosiasi",
+    "category": "Audiensi Pemerintah",
+    "year": 2026,
+    "description": "Dokumentasi audiensi PERIKLINDO bersama dua asosiasi industri terkait dengan Menteri Perindustrian Republik Indonesia dalam rangka pembahasan pengembangan ekosistem kendaraan listrik nasional.",
+    "dateLabel": "2026",
+    "coverImageUrl": "/assets/gallery/audiensi-menteri-perindustrian/002.webp",
+    "photoCount": 29,
+    "storage": "local"
+  },
+  {
+    "id": "album-pelantikan-pengurus-2026-2031",
+    "slug": "pelantikan-pengurus-2026-2031",
+    "title": "Pelantikan Pengurus PERIKLINDO 2026–2031",
+    "category": "Rapat Organisasi",
+    "year": 2026,
+    "description": "Dokumentasi resmi kegiatan pelantikan jajaran pengurus Perkumpulan Industri Kendaraan Listrik Indonesia (PERIKLINDO) untuk masa bakti periode 2026–2031.",
+    "dateLabel": "Periode 2026–2031",
+    "coverImageUrl": "/assets/gallery/pelantikan-pengurus-2026-2031/001.webp",
+    "photoCount": 88,
+    "storage": "local"
+  },
+  {
+    "id": "album-pevs-2026",
+    "slug": "pevs-2026",
+    "title": "PEVS 2026 (PERIKLINDO Electric Vehicle Show)",
+    "category": "PEVS (Pameran)",
+    "year": 2026,
+    "description": "Dokumentasi lengkap rangkaian penyelenggaraan pameran kendaraan listrik PERIKLINDO Electric Vehicle Show (PEVS) 2026 selama empat hari pelaksanaan di JIExpo Kemayoran, Jakarta.",
+    "dateLabel": "2026",
+    "location": "JIExpo Kemayoran, Jakarta",
+    "coverImageUrl": "/assets/gallery/pevs-2026/day-1/001.webp",
+    "photoCount": 305,
+    "storage": "local",
+    "subGroups": [
+      {
+        "id": "day-1",
+        "label": "Day 1",
+        "count": 79
+      },
+      {
+        "id": "day-2",
+        "label": "Day 2",
+        "count": 41
+      },
+      {
+        "id": "day-3",
+        "label": "Day 3",
+        "count": 91
+      },
+      {
+        "id": "day-4",
+        "label": "Day 4",
+        "count": 94
+      }
+    ]
+  },
+  {
+    "id": "album-deloitte-indonesia-narasumber-2026",
+    "slug": "deloitte-indonesia-narasumber-2026",
+    "title": "PERIKLINDO Sebagai Narasumber Undangan Deloitte Indonesia",
+    "category": "Kegiatan Lainnya",
+    "year": 2026,
+    "description": "Dokumentasi partisipasi PERIKLINDO sebagai narasumber atas undangan Deloitte Indonesia dalam forum pembahasan ekosistem kendaraan listrik.",
+    "dateLabel": "2026",
+    "coverImageUrl": "https://pub-06219a0d277f47a6bfa9390b6b8f350f.r2.dev/gallery/deloitte-indonesia-narasumber-2026/001.webp",
+    "photoCount": 9,
+    "storage": "r2"
+  },
+  {
+    "id": "album-buka-bersama-pengurus-dan-member-2026",
+    "slug": "buka-bersama-pengurus-dan-member-2026",
+    "title": "Buka Bersama Pengurus & Member PERIKLINDO",
+    "category": "Rapat Organisasi",
+    "year": 2026,
+    "description": "Dokumentasi kegiatan silaturahmi dan buka bersama jajaran pengurus serta anggota PERIKLINDO.",
+    "dateLabel": "2026",
+    "coverImageUrl": "https://pub-06219a0d277f47a6bfa9390b6b8f350f.r2.dev/gallery/buka-bersama-pengurus-dan-member-2026/001.webp",
+    "photoCount": 10,
+    "storage": "r2"
+  },
+  {
+    "id": "album-rapat-kerja-tahunan-periklindo-2026",
+    "slug": "rapat-kerja-tahunan-periklindo-2026",
+    "title": "Rapat Kerja Tahunan PERIKLINDO 2026",
+    "category": "Rapat Organisasi",
+    "year": 2026,
+    "description": "Dokumentasi pelaksanaan Rapat Kerja Tahunan PERIKLINDO 2026 bersama jajaran pengurus dan anggota untuk menyelaraskan program kerja organisasi.",
+    "dateLabel": "2026",
+    "coverImageUrl": "https://pub-06219a0d277f47a6bfa9390b6b8f350f.r2.dev/gallery/rapat-kerja-tahunan-periklindo-2026/001.webp",
+    "photoCount": 29,
+    "storage": "r2"
+  },
+  {
+    "id": "album-pevs-2025",
+    "slug": "pevs-2025",
+    "title": "PEVS 2025 (PERIKLINDO Electric Vehicle Show)",
+    "category": "PEVS (Pameran)",
+    "year": 2025,
+    "description": "Dokumentasi rangkaian penyelenggaraan pameran kendaraan listrik PERIKLINDO Electric Vehicle Show (PEVS) 2025 di JIExpo Kemayoran, Jakarta, mulai dari peluncuran, temu media, hingga enam hari pelaksanaan.",
+    "dateLabel": "2025",
+    "location": "JIExpo Kemayoran, Jakarta",
+    "coverImageUrl": "https://pub-06219a0d277f47a6bfa9390b6b8f350f.r2.dev/gallery/pevs-2025/launching/001.webp",
+    "photoCount": 719,
+    "storage": "r2",
+    "subGroups": [
+      {
+        "id": "launching",
+        "label": "Launching",
+        "count": 60
+      },
+      {
+        "id": "b2b-media-gathering",
+        "label": "B2B & Media Gathering",
+        "count": 93
+      },
+      {
+        "id": "press-conference",
+        "label": "Press Conference",
+        "count": 88
+      },
+      {
+        "id": "day-1",
+        "label": "Day 1",
+        "count": 139
+      },
+      {
+        "id": "day-2",
+        "label": "Day 2",
+        "count": 70
+      },
+      {
+        "id": "day-3",
+        "label": "Day 3",
+        "count": 81
+      },
+      {
+        "id": "day-4",
+        "label": "Day 4",
+        "count": 57
+      },
+      {
+        "id": "day-5",
+        "label": "Day 5",
+        "count": 94
+      },
+      {
+        "id": "day-6",
+        "label": "Day 6",
+        "count": 37
+      }
+    ]
+  },
+  {
+    "id": "album-pevc-2025",
+    "slug": "pevc-2025",
+    "title": "PEVC 2025 (PERIKLINDO Electric Vehicle Conference)",
+    "category": "PEVC (Konferensi)",
+    "year": 2025,
+    "description": "Dokumentasi penyelenggaraan PERIKLINDO Electric Vehicle Conference (PEVC) 2025, mencakup acara Welcome Dinner serta rangkaian sesi konferensi hari pertama dan kedua.",
+    "dateLabel": "2025",
+    "coverImageUrl": "https://pub-06219a0d277f47a6bfa9390b6b8f350f.r2.dev/gallery/pevc-2025/welcome-dinner/001.webp",
+    "photoCount": 595,
+    "storage": "r2",
+    "subGroups": [
+      {
+        "id": "welcome-dinner",
+        "label": "Welcome Dinner",
+        "count": 131
+      },
+      {
+        "id": "day-1",
+        "label": "Day 1",
+        "count": 235
+      },
+      {
+        "id": "day-2",
+        "label": "Day 2",
+        "count": 229
+      }
+    ]
+  },
+  {
+    "id": "album-kegiatan-ketua-umum-periklindo-2025",
+    "slug": "kegiatan-ketua-umum-periklindo-2025",
+    "title": "Dokumentasi Kegiatan Ketua Umum PERIKLINDO",
+    "category": "Kegiatan Lainnya",
+    "year": 2025,
+    "description": "Dokumentasi agenda dan kegiatan resmi Ketua Umum PERIKLINDO bersama pemangku kepentingan ekosistem kendaraan listrik.",
+    "dateLabel": "2025",
+    "coverImageUrl": "https://pub-06219a0d277f47a6bfa9390b6b8f350f.r2.dev/gallery/kegiatan-ketua-umum-periklindo-2025/001.webp",
+    "photoCount": 14,
+    "storage": "r2"
+  },
+  {
+    "id": "album-mou-periklindo-guangdong-2025",
+    "slug": "mou-periklindo-guangdong-2025",
+    "title": "Penandatanganan MoU PERIKLINDO Bersama Guangdong",
+    "category": "Kerja Sama Nasional/Internasional",
+    "year": 2025,
+    "description": "Dokumentasi penandatanganan nota kesepahaman (MoU) antara PERIKLINDO dan mitra dari Guangdong guna memperkuat kerja sama industri kendaraan listrik.",
+    "dateLabel": "2025",
+    "coverImageUrl": "https://pub-06219a0d277f47a6bfa9390b6b8f350f.r2.dev/gallery/mou-periklindo-guangdong-2025/002.webp",
+    "photoCount": 8,
+    "storage": "r2"
+  },
+  {
+    "id": "album-kunjungan-kerja-kjri-2025",
+    "slug": "kunjungan-kerja-kjri-2025",
+    "title": "Kunjungan Kerja PERIKLINDO ke Konsulat Jenderal RI",
+    "category": "Audiensi Pemerintah",
+    "year": 2025,
+    "description": "Dokumentasi kunjungan kerja jajaran PERIKLINDO ke Konsulat Jenderal Republik Indonesia dalam rangka penguatan jejaring dan dukungan diplomasi industri.",
+    "dateLabel": "2025",
+    "coverImageUrl": "https://pub-06219a0d277f47a6bfa9390b6b8f350f.r2.dev/gallery/kunjungan-kerja-kjri-2025/002.webp",
+    "photoCount": 9,
+    "storage": "r2"
+  },
+  {
+    "id": "album-kunjungan-grg-metrology-test-2025",
+    "slug": "kunjungan-grg-metrology-test-2025",
+    "title": "Kunjungan Jajaran PERIKLINDO ke GRG Metrology & Test Co.",
+    "category": "Kunjungan Industri",
+    "year": 2025,
+    "description": "Dokumentasi kunjungan industri jajaran PERIKLINDO ke fasilitas GRG Metrology & Test Co. untuk meninjau standar pengujian dan sertifikasi teknologi.",
+    "dateLabel": "2025",
+    "coverImageUrl": "https://pub-06219a0d277f47a6bfa9390b6b8f350f.r2.dev/gallery/kunjungan-grg-metrology-test-2025/001.webp",
+    "photoCount": 17,
+    "storage": "r2"
+  },
+  {
+    "id": "album-narasumber-telkomsel-enterprise-2025",
+    "slug": "narasumber-telkomsel-enterprise-2025",
+    "title": "Narasumber Telkomsel Enterprise Solution Day 2025",
+    "category": "Kegiatan Lainnya",
+    "year": 2025,
+    "description": "Dokumentasi kehadiran PERIKLINDO sebagai narasumber dalam acara Telkomsel Enterprise Solution Day 2025.",
+    "dateLabel": "2025",
+    "coverImageUrl": "https://pub-06219a0d277f47a6bfa9390b6b8f350f.r2.dev/gallery/narasumber-telkomsel-enterprise-2025/007.webp",
+    "photoCount": 16,
+    "storage": "r2"
+  },
+  {
+    "id": "album-hut-periklindo-ke-4-2025",
+    "slug": "hut-periklindo-ke-4-2025",
+    "title": "HUT PERIKLINDO ke-4 Tahun",
+    "category": "Rapat Organisasi",
+    "year": 2025,
+    "description": "Dokumentasi peringatan Hari Ulang Tahun (HUT) PERIKLINDO ke-4 bersama pengurus, anggota, dan mitra industri kendaraan listrik nasional.",
+    "dateLabel": "2025",
+    "coverImageUrl": "https://pub-06219a0d277f47a6bfa9390b6b8f350f.r2.dev/gallery/hut-periklindo-ke-4-2025/008.webp",
+    "photoCount": 18,
+    "storage": "r2"
+  },
+  {
+    "id": "album-kick-off-ceremony-ev-center-indonesia-2025",
+    "slug": "kick-off-ceremony-ev-center-indonesia-2025",
+    "title": "Kick-Off Ceremony EV Center Indonesia",
+    "category": "Kegiatan Lainnya",
+    "year": 2025,
+    "description": "Dokumentasi acara Kick-Off Ceremony EV Center Indonesia sebagai bagian dari penguatan ekosistem kendaraan listrik di Tanah Air.",
+    "dateLabel": "2025",
+    "coverImageUrl": "https://pub-06219a0d277f47a6bfa9390b6b8f350f.r2.dev/gallery/kick-off-ceremony-ev-center-indonesia-2025/002.webp",
+    "photoCount": 19,
+    "storage": "r2"
+  },
+  {
+    "id": "album-audiensi-pejabat-qingyuan-2025",
+    "slug": "audiensi-pejabat-qingyuan-2025",
+    "title": "PERIKLINDO Menerima Audiensi Pejabat Qingyuan",
+    "category": "Kerja Sama Nasional/Internasional",
+    "year": 2025,
+    "description": "Dokumentasi pertemuan audiensi PERIKLINDO bersama delegasi pejabat dari Qingyuan untuk membahas peluang kolaborasi industri kendaraan listrik.",
+    "dateLabel": "2025",
+    "coverImageUrl": "https://pub-06219a0d277f47a6bfa9390b6b8f350f.r2.dev/gallery/audiensi-pejabat-qingyuan-2025/001.webp",
+    "photoCount": 12,
+    "storage": "r2"
+  },
+  {
+    "id": "album-cimp-auto-ecosystem-expo-shenzhen-2025",
+    "slug": "cimp-auto-ecosystem-expo-shenzhen-2025",
+    "title": "The CIMP Auto Ecosystem Expo Shenzhen International",
+    "category": "Kunjungan Industri",
+    "year": 2025,
+    "description": "Dokumentasi partisipasi dan kunjungan industri PERIKLINDO pada ajang The CIMP Auto Ecosystem Expo Shenzhen International.",
+    "dateLabel": "2025",
+    "coverImageUrl": "https://pub-06219a0d277f47a6bfa9390b6b8f350f.r2.dev/gallery/cimp-auto-ecosystem-expo-shenzhen-2025/001.webp",
+    "photoCount": 8,
+    "storage": "r2"
+  },
+  {
+    "id": "album-gathering-periklindo-asosiasi-motor-listrik-2025",
+    "slug": "gathering-periklindo-asosiasi-motor-listrik-2025",
+    "title": "Gathering PERIKLINDO & Asosiasi Sepeda Motor Listrik",
+    "category": "Kerja Sama Nasional/Internasional",
+    "year": 2025,
+    "description": "Dokumentasi kegiatan temu bersama antara PERIKLINDO dan asosiasi sepeda motor listrik guna memperkuat sinergi ekosistem kendaraan listrik roda dua.",
+    "dateLabel": "2025",
+    "coverImageUrl": "https://pub-06219a0d277f47a6bfa9390b6b8f350f.r2.dev/gallery/gathering-periklindo-asosiasi-motor-listrik-2025/001.webp",
+    "photoCount": 12,
+    "storage": "r2"
+  },
+  {
+    "id": "album-pevc-2024",
+    "slug": "pevc-2024",
+    "title": "PEVC 2024 (PERIKLINDO Electric Vehicle Conference)",
+    "category": "PEVC (Konferensi)",
+    "year": 2024,
+    "description": "Dokumentasi penyelenggaraan PERIKLINDO Electric Vehicle Conference (PEVC) 2024, mencakup rangkaian konferensi hari pertama, hari kedua, dan Culture Night.",
+    "dateLabel": "2024",
+    "coverImageUrl": "https://pub-06219a0d277f47a6bfa9390b6b8f350f.r2.dev/gallery/pevc-2024/day-1/001.webp",
+    "photoCount": 116,
+    "storage": "r2",
+    "subGroups": [
+      {
+        "id": "day-1",
+        "label": "Day 1",
+        "count": 63
+      },
+      {
+        "id": "day-2",
+        "label": "Day 2",
+        "count": 24
+      },
+      {
+        "id": "culture-night",
+        "label": "Culture Night",
+        "count": 29
+      }
+    ]
+  },
+  {
+    "id": "album-pevs-2024",
+    "slug": "pevs-2024",
+    "title": "PEVS 2024 (PERIKLINDO Electric Vehicle Show)",
+    "category": "PEVS (Pameran)",
+    "year": 2024,
+    "description": "Dokumentasi lengkap penyelenggaraan PERIKLINDO Electric Vehicle Show (PEVS) 2024 di JIExpo Kemayoran, Jakarta, termasuk rangkaian peluncuran bersama Asia Bike serta kunjungan Presiden RI.",
+    "dateLabel": "2024",
+    "location": "JIExpo Kemayoran, Jakarta",
+    "coverImageUrl": "https://pub-06219a0d277f47a6bfa9390b6b8f350f.r2.dev/gallery/pevs-2024/launching/001.webp",
+    "photoCount": 479,
+    "storage": "r2",
+    "subGroups": [
+      {
+        "id": "launching",
+        "label": "Launching",
+        "count": 59
+      },
+      {
+        "id": "media-gathering",
+        "label": "Media Gathering",
+        "count": 38
+      },
+      {
+        "id": "press-conference",
+        "label": "Press Conference",
+        "count": 20
+      },
+      {
+        "id": "day-1",
+        "label": "Day 1",
+        "count": 76
+      },
+      {
+        "id": "day-2",
+        "label": "Day 2",
+        "count": 75
+      },
+      {
+        "id": "day-3",
+        "label": "Day 3",
+        "count": 33
+      },
+      {
+        "id": "day-4",
+        "label": "Day 4 (Kunjungan Presiden RI)",
+        "count": 50
+      },
+      {
+        "id": "day-5",
+        "label": "Day 5",
+        "count": 79
+      },
+      {
+        "id": "day-6",
+        "label": "Day 6",
+        "count": 49
+      }
+    ]
+  },
+  {
+    "id": "album-gathering-dinner-periklindo-2024",
+    "slug": "gathering-dinner-periklindo-2024",
+    "title": "Gathering Dinner PERIKLINDO",
+    "category": "Rapat Organisasi",
+    "year": 2024,
+    "description": "Dokumentasi acara Gathering Dinner PERIKLINDO bersama jajaran pengurus, anggota, dan mitra strategis organisasi.",
+    "dateLabel": "2024",
+    "coverImageUrl": "https://pub-06219a0d277f47a6bfa9390b6b8f350f.r2.dev/gallery/gathering-dinner-periklindo-2024/001.webp",
+    "photoCount": 49,
+    "storage": "r2"
+  },
+  {
+    "id": "album-periklindo-untar-2024",
+    "slug": "periklindo-untar-2024",
+    "title": "Kolaborasi PERIKLINDO & Universitas Tarumanagara (UNTAR)",
+    "category": "Kerja Sama Nasional/Internasional",
+    "year": 2024,
+    "description": "Dokumentasi kegiatan kolaborasi antara PERIKLINDO dan Universitas Tarumanagara (UNTAR) dalam pengembangan wawasan serta edukasi kendaraan listrik.",
+    "dateLabel": "2024",
+    "coverImageUrl": "https://pub-06219a0d277f47a6bfa9390b6b8f350f.r2.dev/gallery/periklindo-untar-2024/001.webp",
+    "photoCount": 43,
+    "storage": "r2"
+  },
+  {
+    "id": "album-kunjungan-periklindo-ke-china-2024",
+    "slug": "kunjungan-periklindo-ke-china-2024",
+    "title": "Kunjungan Kerja PERIKLINDO ke Tiongkok",
+    "category": "Kunjungan Industri",
+    "year": 2024,
+    "description": "Dokumentasi kunjungan kerja dan peninjauan industri kendaraan listrik oleh jajaran PERIKLINDO di Tiongkok.",
+    "dateLabel": "2024",
+    "coverImageUrl": "https://pub-06219a0d277f47a6bfa9390b6b8f350f.r2.dev/gallery/kunjungan-periklindo-ke-china-2024/001.webp",
+    "photoCount": 11,
+    "storage": "r2"
+  },
+  {
+    "id": "album-pevs-2023",
+    "slug": "pevs-2023",
+    "title": "PEVS 2023 (PERIKLINDO Electric Vehicle Show)",
+    "category": "PEVS (Pameran)",
+    "year": 2023,
+    "description": "Dokumentasi rangkaian pameran kendaraan listrik PERIKLINDO Electric Vehicle Show (PEVS) 2023 di JIExpo Kemayoran, Jakarta, dari tahap peluncuran hingga lima hari pelaksanaan pameran.",
+    "dateLabel": "2023",
+    "location": "JIExpo Kemayoran, Jakarta",
+    "coverImageUrl": "https://pub-06219a0d277f47a6bfa9390b6b8f350f.r2.dev/gallery/pevs-2023/launching/001.webp",
+    "photoCount": 497,
+    "storage": "r2",
+    "subGroups": [
+      {
+        "id": "launching",
+        "label": "Launching",
+        "count": 41
+      },
+      {
+        "id": "media-gathering",
+        "label": "Media Gathering",
+        "count": 27
+      },
+      {
+        "id": "press-conference",
+        "label": "Press Conference",
+        "count": 44
+      },
+      {
+        "id": "day-1",
+        "label": "Day 1",
+        "count": 71
+      },
+      {
+        "id": "day-2",
+        "label": "Day 2",
+        "count": 69
+      },
+      {
+        "id": "day-3",
+        "label": "Day 3",
+        "count": 66
+      },
+      {
+        "id": "day-4",
+        "label": "Day 4",
+        "count": 31
+      },
+      {
+        "id": "day-5",
+        "label": "Day 5",
+        "count": 148
+      }
+    ]
+  },
+  {
+    "id": "album-ev-synergies-asean-bangkok-2023",
+    "slug": "ev-synergies-asean-bangkok-2023",
+    "title": "EV Synergies Within ASEAN — Bangkok, Thailand",
+    "category": "Kerja Sama Nasional/Internasional",
+    "year": 2023,
+    "description": "Dokumentasi partisipasi PERIKLINDO dalam forum EV Synergies Within ASEAN di Bangkok, Thailand.",
+    "dateLabel": "2023",
+    "location": "Bangkok, Thailand",
+    "coverImageUrl": "https://pub-06219a0d277f47a6bfa9390b6b8f350f.r2.dev/gallery/ev-synergies-asean-bangkok-2023/001.webp",
+    "photoCount": 4,
+    "storage": "r2"
+  },
+  {
+    "id": "album-tianneng-global-partner-gathering-2023",
+    "slug": "tianneng-global-partner-gathering-2023",
+    "title": "Tianneng Global Partner Gathering",
+    "category": "Kunjungan Industri",
+    "year": 2023,
+    "description": "Dokumentasi kehadiran PERIKLINDO dalam agenda Tianneng Global Partner Gathering bersama pelaku industri baterai dan kendaraan listrik global.",
+    "dateLabel": "2023",
+    "coverImageUrl": "https://pub-06219a0d277f47a6bfa9390b6b8f350f.r2.dev/gallery/tianneng-global-partner-gathering-2023/001.webp",
+    "photoCount": 8,
+    "storage": "r2"
+  },
+  {
+    "id": "album-core-indonesia-periklindo-2023",
+    "slug": "core-indonesia-periklindo-2023",
+    "title": "Diskusi CORE Indonesia & PERIKLINDO",
+    "category": "Kerja Sama Nasional/Internasional",
+    "year": 2023,
+    "description": "Dokumentasi forum diskusi antara CORE Indonesia dan PERIKLINDO terkait perkembangan kebijakan serta industri kendaraan listrik nasional.",
+    "dateLabel": "2023",
+    "coverImageUrl": "https://pub-06219a0d277f47a6bfa9390b6b8f350f.r2.dev/gallery/core-indonesia-periklindo-2023/001.webp",
+    "photoCount": 11,
+    "storage": "r2"
+  },
+  {
+    "id": "album-rapat-kerja-periklindo-2023",
+    "slug": "rapat-kerja-periklindo-2023",
+    "title": "Rapat Kerja PERIKLINDO 2023",
+    "category": "Rapat Organisasi",
+    "year": 2023,
+    "description": "Dokumentasi pelaksanaan Rapat Kerja PERIKLINDO 2023 guna mengevaluasi capaian serta menyusun agenda strategis organisasi.",
+    "dateLabel": "2023",
+    "coverImageUrl": "https://pub-06219a0d277f47a6bfa9390b6b8f350f.r2.dev/gallery/rapat-kerja-periklindo-2023/001.webp",
+    "photoCount": 19,
+    "storage": "r2"
+  },
+  {
+    "id": "album-mobility-asia-ceo-business-luncheon-2023",
+    "slug": "mobility-asia-ceo-business-luncheon-2023",
+    "title": "Mobility Asia CEO Business Luncheon",
+    "category": "Kerja Sama Nasional/Internasional",
+    "year": 2023,
+    "description": "Dokumentasi partisipasi PERIKLINDO dalam Mobility Asia CEO Business Luncheon bersama para pimpinan industri mobilitas regional.",
+    "dateLabel": "2023",
+    "coverImageUrl": "https://pub-06219a0d277f47a6bfa9390b6b8f350f.r2.dev/gallery/mobility-asia-ceo-business-luncheon-2023/001.webp",
+    "photoCount": 16,
+    "storage": "r2"
+  },
+  {
+    "id": "album-hut-periklindo-ke-2-2023",
+    "slug": "hut-periklindo-ke-2-2023",
+    "title": "HUT PERIKLINDO ke-2 Tahun",
+    "category": "Rapat Organisasi",
+    "year": 2023,
+    "description": "Dokumentasi peringatan Hari Ulang Tahun (HUT) PERIKLINDO ke-2 bersama pengurus, anggota, dan pemangku kepentingan industri.",
+    "dateLabel": "2023",
+    "coverImageUrl": "https://pub-06219a0d277f47a6bfa9390b6b8f350f.r2.dev/gallery/hut-periklindo-ke-2-2023/001.webp",
+    "photoCount": 47,
+    "storage": "r2"
+  },
+  {
+    "id": "album-formula-e-dan-periklindo-2023",
+    "slug": "formula-e-dan-periklindo-2023",
+    "title": "Formula E & PERIKLINDO",
+    "category": "Kegiatan Lainnya",
+    "year": 2023,
+    "description": "Dokumentasi kegiatan dan partisipasi PERIKLINDO bersama rangkaian ajang balap kendaraan listrik Formula E.",
+    "dateLabel": "2023",
+    "coverImageUrl": "https://pub-06219a0d277f47a6bfa9390b6b8f350f.r2.dev/gallery/formula-e-dan-periklindo-2023/001.webp",
+    "photoCount": 14,
+    "storage": "r2"
+  },
+  {
+    "id": "album-afeva-periklindo-2023",
+    "slug": "afeva-periklindo-2023",
+    "title": "Asian Federation of Electric Vehicle Associations (AFEVA)",
+    "category": "Kerja Sama Nasional/Internasional",
+    "year": 2023,
+    "description": "Dokumentasi pertemuan dan kerja sama PERIKLINDO dalam wadah Asian Federation of Electric Vehicle Associations (AFEVA).",
+    "dateLabel": "2023",
+    "coverImageUrl": "https://pub-06219a0d277f47a6bfa9390b6b8f350f.r2.dev/gallery/afeva-periklindo-2023/001.webp",
+    "photoCount": 14,
+    "storage": "r2"
+  },
+  {
+    "id": "album-international-insurance-seminar-2023",
+    "slug": "international-insurance-seminar-2023",
+    "title": "Narasumber 9th International Insurance Seminar",
+    "category": "Kegiatan Lainnya",
+    "year": 2023,
+    "description": "Dokumentasi partisipasi PERIKLINDO sebagai narasumber dalam forum 9th International Insurance Seminar.",
+    "dateLabel": "2023",
+    "coverImageUrl": "https://pub-06219a0d277f47a6bfa9390b6b8f350f.r2.dev/gallery/international-insurance-seminar-2023/001.webp",
+    "photoCount": 4,
+    "storage": "r2"
+  },
+  {
+    "id": "album-panel-diskusi-industri-ev-2023",
+    "slug": "panel-diskusi-industri-ev-2023",
+    "title": "Panel Diskusi Industri Kendaraan Listrik",
+    "category": "Kegiatan Lainnya",
+    "year": 2023,
+    "description": "Dokumentasi panel diskusi mengenai perkembangan dan tantangan industri kendaraan listrik bersama perwakilan PERIKLINDO.",
+    "dateLabel": "2023",
+    "coverImageUrl": "https://pub-06219a0d277f47a6bfa9390b6b8f350f.r2.dev/gallery/panel-diskusi-industri-ev-2023/001.webp",
+    "photoCount": 9,
+    "storage": "r2"
+  },
+  {
+    "id": "album-kunjungan-iims-2023",
+    "slug": "kunjungan-iims-2023",
+    "title": "Kunjungan Indonesia International Motor Show (IIMS) 2023",
+    "category": "Kunjungan Industri",
+    "year": 2023,
+    "description": "Dokumentasi kunjungan jajaran PERIKLINDO pada pameran otomotif Indonesia International Motor Show (IIMS) 2023.",
+    "dateLabel": "2023",
+    "coverImageUrl": "https://pub-06219a0d277f47a6bfa9390b6b8f350f.r2.dev/gallery/kunjungan-iims-2023/001.webp",
+    "photoCount": 70,
+    "storage": "r2"
+  },
+  {
+    "id": "album-casual-gathering-members-2023",
+    "slug": "casual-gathering-members-2023",
+    "title": "Casual Gathering 2023 PERIKLINDO Members",
+    "category": "Rapat Organisasi",
+    "year": 2023,
+    "description": "Dokumentasi kegiatan Casual Gathering 2023 bersama para anggota PERIKLINDO untuk mempererat komunikasi internal asosiasi.",
+    "dateLabel": "2023",
+    "coverImageUrl": "https://pub-06219a0d277f47a6bfa9390b6b8f350f.r2.dev/gallery/casual-gathering-members-2023/007.webp",
+    "photoCount": 21,
+    "storage": "r2"
+  },
+  {
+    "id": "album-pevs-2022",
+    "slug": "pevs-2022",
+    "title": "PEVS 2022 (PERIKLINDO Electric Vehicle Show)",
+    "category": "PEVS (Pameran)",
+    "year": 2022,
+    "description": "Dokumentasi penyelenggaraan perdana PERIKLINDO Electric Vehicle Show (PEVS) 2022 di JIExpo Kemayoran, Jakarta, mulai dari penandatanganan kerja sama, pembukaan resmi, hingga sepuluh hari pameran.",
+    "dateLabel": "2022",
+    "location": "JIExpo Kemayoran, Jakarta",
+    "coverImageUrl": "https://pub-06219a0d277f47a6bfa9390b6b8f350f.r2.dev/gallery/pevs-2022/pks/001.webp",
+    "photoCount": 383,
+    "storage": "r2",
+    "subGroups": [
+      {
+        "id": "pks",
+        "label": "Penandatanganan PKS",
+        "count": 6
+      },
+      {
+        "id": "gathering",
+        "label": "Gathering",
+        "count": 6
+      },
+      {
+        "id": "launching",
+        "label": "Launching",
+        "count": 10
+      },
+      {
+        "id": "press-conference",
+        "label": "Press Conference",
+        "count": 37
+      },
+      {
+        "id": "opening-ceremony",
+        "label": "Opening Ceremony",
+        "count": 17
+      },
+      {
+        "id": "day-2",
+        "label": "Day 2",
+        "count": 35
+      },
+      {
+        "id": "day-3",
+        "label": "Day 3",
+        "count": 62
+      },
+      {
+        "id": "day-4",
+        "label": "Day 4",
+        "count": 36
+      },
+      {
+        "id": "day-5",
+        "label": "Day 5",
+        "count": 25
+      },
+      {
+        "id": "day-6",
+        "label": "Day 6",
+        "count": 17
+      },
+      {
+        "id": "day-7",
+        "label": "Day 7",
+        "count": 34
+      },
+      {
+        "id": "day-8",
+        "label": "Day 8",
+        "count": 24
+      },
+      {
+        "id": "day-9",
+        "label": "Day 9",
+        "count": 47
+      },
+      {
+        "id": "day-10",
+        "label": "Day 10",
+        "count": 27
+      }
+    ]
+  },
+  {
+    "id": "album-ev-fun-day-jakarta-2-2022",
+    "slug": "ev-fun-day-jakarta-2-2022",
+    "title": "Electric Vehicle Fun Day Jakarta 2",
+    "category": "Kegiatan Lainnya",
+    "year": 2022,
+    "description": "Dokumentasi kegiatan sosialisasi dan uji coba kendaraan listrik Electric Vehicle Fun Day Jakarta 2.",
+    "dateLabel": "2022",
+    "location": "Jakarta",
+    "coverImageUrl": "https://pub-06219a0d277f47a6bfa9390b6b8f350f.r2.dev/gallery/ev-fun-day-jakarta-2-2022/001.webp",
+    "photoCount": 22,
+    "storage": "r2"
+  },
+  {
+    "id": "album-ev-fun-day-bandung-2022",
+    "slug": "ev-fun-day-bandung-2022",
+    "title": "Electric Vehicle Fun Day Bandung",
+    "category": "Kegiatan Lainnya",
+    "year": 2022,
+    "description": "Dokumentasi kegiatan sosialisasi dan uji coba kendaraan listrik Electric Vehicle Fun Day di Bandung.",
+    "dateLabel": "2022",
+    "location": "Bandung",
+    "coverImageUrl": "https://pub-06219a0d277f47a6bfa9390b6b8f350f.r2.dev/gallery/ev-fun-day-bandung-2022/001.webp",
+    "photoCount": 18,
+    "storage": "r2"
+  },
+  {
+    "id": "album-ev-fun-day-jakarta-2022",
+    "slug": "ev-fun-day-jakarta-2022",
+    "title": "Electric Vehicle Fun Day Jakarta",
+    "category": "Kegiatan Lainnya",
+    "year": 2022,
+    "description": "Dokumentasi kegiatan sosialisasi dan uji coba kendaraan listrik Electric Vehicle Fun Day di Jakarta.",
+    "dateLabel": "2022",
+    "location": "Jakarta",
+    "coverImageUrl": "https://pub-06219a0d277f47a6bfa9390b6b8f350f.r2.dev/gallery/ev-fun-day-jakarta-2022/001.webp",
+    "photoCount": 24,
+    "storage": "r2"
+  },
+  {
+    "id": "album-pameran-kblbb-ktt-g20-2022",
+    "slug": "pameran-kblbb-ktt-g20-2022",
+    "title": "Pameran KBLBB KTT G20 Indonesia 2022",
+    "category": "PEVS (Pameran)",
+    "year": 2022,
+    "description": "Dokumentasi partisipasi PERIKLINDO pada Pameran Kendaraan Bermotor Listrik Berbasis Baterai (KBLBB) dalam rangkaian KTT G20 Indonesia 2022.",
+    "dateLabel": "2022",
+    "coverImageUrl": "https://pub-06219a0d277f47a6bfa9390b6b8f350f.r2.dev/gallery/pameran-kblbb-ktt-g20-2022/001.webp",
+    "photoCount": 31,
+    "storage": "r2"
+  },
+  {
+    "id": "album-audiensi-kompas-gramedia-2022",
+    "slug": "audiensi-kompas-gramedia-2022",
+    "title": "Audiensi dengan Pimpinan Kompas Gramedia Group",
+    "category": "Kerja Sama Nasional/Internasional",
+    "year": 2022,
+    "description": "Dokumentasi kunjungan audiensi PERIKLINDO bersama pimpinan Kompas Gramedia Group terkait kolaborasi informasi ekosistem kendaraan listrik.",
+    "dateLabel": "2022",
+    "coverImageUrl": "https://pub-06219a0d277f47a6bfa9390b6b8f350f.r2.dev/gallery/audiensi-kompas-gramedia-2022/001.webp",
+    "photoCount": 13,
+    "storage": "r2"
+  },
+  {
+    "id": "album-hut-periklindo-ke-1-2022",
+    "slug": "hut-periklindo-ke-1-2022",
+    "title": "HUT PERIKLINDO ke-1 Tahun",
+    "category": "Rapat Organisasi",
+    "year": 2022,
+    "description": "Dokumentasi peringatan Hari Ulang Tahun (HUT) pertama PERIKLINDO bersama jajaran pengurus dan anggota pendiri.",
+    "dateLabel": "2022",
+    "coverImageUrl": "https://pub-06219a0d277f47a6bfa9390b6b8f350f.r2.dev/gallery/hut-periklindo-ke-1-2022/001.webp",
+    "photoCount": 14,
+    "storage": "r2"
+  },
+  {
+    "id": "album-iims-2022",
+    "slug": "iims-2022",
+    "title": "Partisipasi PERIKLINDO di IIMS 2022",
+    "category": "Kunjungan Industri",
+    "year": 2022,
+    "description": "Dokumentasi partisipasi PERIKLINDO pada penyelenggaraan Indonesia International Motor Show (IIMS) 2022.",
+    "dateLabel": "2022",
+    "coverImageUrl": "https://pub-06219a0d277f47a6bfa9390b6b8f350f.r2.dev/gallery/iims-2022/001.webp",
+    "photoCount": 22,
+    "storage": "r2"
+  },
+  {
+    "id": "album-penghargaan-innovator-muda-2021",
+    "slug": "penghargaan-innovator-muda-2021",
+    "title": "Penyerahan Penghargaan Innovator Muda 2021",
+    "category": "Kegiatan Lainnya",
+    "year": 2021,
+    "description": "Dokumentasi penyerahan penghargaan Innovator Muda 2021 sebagai bentuk apresiasi terhadap inovasi generasi muda di bidang kendaraan listrik.",
+    "dateLabel": "2021",
+    "coverImageUrl": "https://pub-06219a0d277f47a6bfa9390b6b8f350f.r2.dev/gallery/penghargaan-innovator-muda-2021/001.webp",
+    "photoCount": 17,
+    "storage": "r2"
+  },
+  {
+    "id": "album-deklarasi-periklindo-2021",
+    "slug": "deklarasi-periklindo-2021",
+    "title": "Deklarasi Pendirian PERIKLINDO",
+    "category": "Rapat Organisasi",
+    "year": 2021,
+    "description": "Dokumentasi momen deklarasi resmi pendirian Perkumpulan Industri Kendaraan Listrik Indonesia (PERIKLINDO) tahun 2021.",
+    "dateLabel": "2021",
+    "coverImageUrl": "https://pub-06219a0d277f47a6bfa9390b6b8f350f.r2.dev/gallery/deklarasi-periklindo-2021/001.webp",
+    "photoCount": 4,
+    "storage": "r2"
+  }
+]

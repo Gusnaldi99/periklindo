@@ -9,6 +9,11 @@ const GALLERY_DIR = path.join(ROOT_DIR, 'public', 'assets', 'gallery');
 const OUTPUT_FILE = path.join(ROOT_DIR, 'src', 'data', 'gallery-manifest.json');
 
 const FALLBACK_DIMENSIONS = { width: 1200, height: 800 };
+const OFFICIAL_LOCAL_ALBUM_SLUGS = [
+  'audiensi-menteri-perindustrian',
+  'pelantikan-pengurus-2026-2031',
+  'pevs-2026',
+];
 
 function numericCompare(a, b) {
   return a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' });
@@ -104,11 +109,20 @@ function main() {
     throw new Error(`Direktori galeri tidak ditemukan: ${GALLERY_DIR}`);
   }
 
-  const albumDirs = fs
-    .readdirSync(GALLERY_DIR, { withFileTypes: true })
-    .filter((entry) => entry.isDirectory())
-    .map((entry) => entry.name)
-    .sort(numericCompare);
+  const existingDirs = new Set(
+    fs
+      .readdirSync(GALLERY_DIR, { withFileTypes: true })
+      .filter((entry) => entry.isDirectory())
+      .map((entry) => entry.name)
+  );
+
+  const albumDirs = OFFICIAL_LOCAL_ALBUM_SLUGS.filter((slug) => {
+    if (!existingDirs.has(slug)) {
+      console.warn(`[gallery-manifest] Folder album lokal resmi tidak ditemukan: ${slug}`);
+      return false;
+    }
+    return true;
+  });
 
   const manifest = {};
   let totalPhotos = 0;
