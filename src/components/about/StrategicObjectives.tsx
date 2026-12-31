@@ -133,45 +133,45 @@ export default function StrategicObjectives() {
                 key={obj.code}
                 variants={cardVariants}
                 whileHover={shouldReduceMotion ? {} : { y: -5 }}
-                className="group h-full bg-white/95 border border-sky-200/80 shadow-sm shadow-navy/[0.04] rounded-2xl p-6 sm:p-8 hover:border-electric/60 hover:shadow-xl transition-all duration-300 ease-out flex flex-col justify-between relative overflow-hidden"
+                className="group h-full bg-[#4290E2] border border-[#2F7CCE] shadow-lg shadow-[#28639D]/20 rounded-2xl p-6 sm:p-8 hover:border-navy/40 hover:shadow-xl transition-all duration-300 ease-out flex flex-col justify-between relative overflow-hidden"
               >
                 {/* Engineering corner crosshairs */}
-                <span className="absolute top-3 left-3 text-[10px] font-mono text-slate-300 group-hover:text-electric transition-colors">
+                <span className="absolute top-3 left-3 text-[10px] font-mono text-white/50 group-hover:text-white transition-colors">
                   +
                 </span>
-                <span className="absolute top-3 right-3 text-[10px] font-mono text-slate-300 group-hover:text-electric transition-colors">
+                <span className="absolute top-3 right-3 text-[10px] font-mono text-white/50 group-hover:text-white transition-colors">
                   +
                 </span>
 
                 <div>
                   {/* Top Bar with Tag and Code */}
                   <div className="flex items-center justify-between gap-3 mb-4">
-                    <span className="text-xs font-semibold text-electric bg-blue-50 px-3 py-1 rounded-full border border-blue-100">
+                    <span className="text-xs font-semibold text-navy bg-white/95 px-3 py-1 rounded-full border border-white/80 shadow-xs">
                       {obj.tag}
                     </span>
-                    <span className="text-xs font-mono font-bold text-slate-400 group-hover:text-navy transition-colors">
+                    <span className="text-xs font-mono font-bold text-[#06152F]">
                       {obj.code}
                     </span>
                   </div>
 
                   {/* Icon & Title */}
                   <div className="flex items-center gap-3.5 mb-3">
-                    <div className="w-10 h-10 rounded-xl bg-slate-100 text-navy flex items-center justify-center shrink-0 group-hover:bg-electric group-hover:text-white transition-colors duration-200 shadow-sm">
+                    <div className="w-10 h-10 rounded-xl bg-navy text-white flex items-center justify-center shrink-0 group-hover:bg-white group-hover:text-navy transition-colors duration-200 shadow-sm">
                       <Icon className="w-5 h-5" />
                     </div>
-                    <h3 className="text-xl font-bold text-navy group-hover:text-electric transition-colors duration-150 font-[family-name:var(--font-heading)]">
+                    <h3 className="text-xl font-bold text-[#06152F] font-[family-name:var(--font-heading)]">
                       {obj.title}
                     </h3>
                   </div>
 
-                  <p className="text-sm text-slate-600 leading-relaxed mb-6">
+                  <p className="text-sm text-navy leading-relaxed mb-6 font-medium">
                     {obj.description}
                   </p>
 
                   {/* Progress / National Metric Telemetry Box */}
-                  <div className="p-3.5 rounded-xl bg-surface-ice/80 border border-sky-100 mb-6">
+                  <div className="p-3.5 rounded-xl bg-white/95 border border-white/80 shadow-xs mb-6">
                     <div className="flex items-center justify-between text-xs mb-1.5">
-                      <span className="text-slate-500 font-medium flex items-center gap-1.5">
+                      <span className="text-slate-600 font-medium flex items-center gap-1.5">
                         <Activity className="w-3.5 h-3.5 text-electric" />
                         {obj.metricLabel}
                       </span>
@@ -189,22 +189,24 @@ export default function StrategicObjectives() {
                   </div>
 
                   {/* Key Action Initiatives */}
-                  <div className="space-y-2.5 pt-4 border-t border-slate-100">
-                    <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500 font-mono">
+                  <div className="space-y-2.5 pt-4 border-t border-white/25">
+                    <p className="text-[11px] font-bold uppercase tracking-wider text-[#06152F] font-mono">
                       Inisiatif Kunci Strategis:
                     </p>
                     {obj.items.map((item, idx) => (
-                      <div key={idx} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700">
-                        <CheckCircle2 className="w-4 h-4 text-teal shrink-0 mt-0.5" />
+                      <div key={idx} className="flex items-start gap-2.5 text-xs sm:text-sm text-navy font-medium">
+                        <CheckCircle2 className="w-4 h-4 text-white shrink-0 mt-0.5" />
                         <span>{item}</span>
                       </div>
                     ))}
                   </div>
                 </div>
 
-                <div className="mt-6 pt-3 text-[11px] text-slate-400 font-mono border-t border-slate-50 flex items-center justify-between">
+                <div className="mt-6 pt-3 text-[11px] text-[#06152F] font-mono font-semibold border-t border-white/25 flex items-center justify-between gap-2">
                   <span>TELEMETRY: TARGET_AKTIF</span>
-                  <span className="text-emerald-600 font-semibold">&bull; MONITORING BERKALA</span>
+                  <span className="bg-white/95 text-emerald-800 px-2.5 py-0.5 rounded-full font-semibold shadow-2xs">
+                    &bull; MONITORING BERKALA
+                  </span>
                 </div>
               </motion.div>
             );

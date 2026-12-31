@@ -119,52 +119,60 @@ export default function FoundersSection() {
               key={founder.name}
               variants={cardVariants}
               whileHover={shouldReduceMotion ? {} : { y: -6 }}
-              className="group h-full bg-white/95 border border-sky-200/80 rounded-2xl p-6 lg:p-8 flex flex-col justify-between shadow-sm shadow-navy/[0.04] hover:shadow-xl hover:border-electric/50 transition-all duration-300 relative overflow-hidden"
+              className="group h-full bg-gradient-to-b from-[#DCEBFB] to-[#CFE3F8] border border-[#9EC6EE] rounded-2xl p-6 lg:p-8 flex flex-col justify-between shadow-md shadow-navy/10 hover:shadow-xl hover:border-white transition-all duration-300 relative overflow-hidden"
             >
               {/* Subtle top reflective border highlight */}
               <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-electric/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
 
               <div>
-                {/* Logo Container with crisp white padding & subtle inner shadow */}
-                <div className="h-32 sm:h-36 w-full flex items-center justify-center px-5 py-4 mb-6 bg-surface-ice/80 rounded-xl border border-sky-100 group-hover:bg-blue-50/40 group-hover:border-blue-100 transition-colors duration-200">
+                {/* Darker sky-blue showcase box with crisp luminous backlight behind sharp logo */}
+                <div className="relative h-32 sm:h-36 w-full flex items-center justify-center px-5 py-4 mb-6 bg-gradient-to-b from-[#6B9ED6] to-[#4B82C0] rounded-xl border border-[#3F74B1]/50 shadow-inner overflow-hidden transition-colors duration-300 group-hover:border-[#28639D]/70">
+                  <div
+                    className="pointer-events-none absolute inset-0 transition-opacity duration-300 opacity-95 group-hover:opacity-100"
+                    style={{
+                      background:
+                        'radial-gradient(ellipse 68% 72% at 50% 50%, rgba(255, 255, 255, 0.96) 0%, rgba(238, 247, 255, 0.78) 42%, rgba(191, 223, 252, 0.25) 68%, transparent 86%)',
+                    }}
+                    aria-hidden="true"
+                  />
                   <Image
                     src={founder.logoUrl}
                     alt={founder.name}
                     width={260}
                     height={120}
-                    className="max-h-24 sm:max-h-28 max-w-[85%] w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+                    className="relative z-10 max-h-24 sm:max-h-28 max-w-[85%] w-auto object-contain transition-transform duration-300 group-hover:scale-105"
                   />
                 </div>
 
                 {/* Badges: Sector focus & Founding year */}
                 <div className="flex items-center justify-between gap-2 mb-3">
-                  <span className="text-xs font-medium text-emerald-800 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">
+                  <span className="text-xs font-medium text-emerald-900 bg-emerald-50/95 px-2.5 py-1 rounded-full border border-emerald-200">
                     {founder.focus}
                   </span>
-                  <span className="text-[11px] font-mono font-semibold text-slate-500 bg-slate-100 px-2 py-0.5 rounded">
+                  <span className="text-[11px] font-mono font-semibold text-slate-700 bg-white/80 px-2 py-0.5 rounded border border-sky-200/80 whitespace-nowrap">
                     {founder.year}
                   </span>
                 </div>
 
                 {/* Company Name & Role Badge */}
-                <h3 className="text-lg font-bold text-navy mb-1 group-hover:text-electric transition-colors duration-150 font-[family-name:var(--font-heading)]">
+                <h3 className="text-lg font-bold text-navy mb-1 group-hover:text-blue-700 transition-colors duration-150 font-[family-name:var(--font-heading)]">
                   {founder.name}
                 </h3>
-                <div className="inline-flex items-center gap-1.5 text-xs font-bold text-electric mb-3.5">
-                  <Award className="w-3.5 h-3.5 shrink-0 text-amber-500" />
+                <div className="inline-flex items-center gap-1.5 text-xs font-bold text-blue-700 mb-3.5">
+                  <Award className="w-3.5 h-3.5 shrink-0 text-amber-600" />
                   <span>{founder.role}</span>
                 </div>
 
                 {/* Historic Description */}
-                <p className="text-sm text-slate-600 leading-relaxed mb-5">
+                <p className="text-sm text-slate-700 leading-relaxed mb-5">
                   {founder.description}
                 </p>
 
                 {/* Key Historical Contributions */}
-                <div className="space-y-1.5 pt-4 border-t border-slate-100 mb-6">
+                <div className="space-y-1.5 pt-4 border-t border-sky-300/60 mb-6">
                   {founder.highlights.map((item, idx) => (
-                    <div key={idx} className="flex items-start gap-2 text-xs text-slate-600">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
+                    <div key={idx} className="flex items-start gap-2 text-xs text-slate-700">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700 shrink-0 mt-0.5" />
                       <span>{item}</span>
                     </div>
                   ))}
@@ -172,12 +180,12 @@ export default function FoundersSection() {
               </div>
 
               {/* Bottom Card Footer */}
-              <div className="pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+              <div className="pt-4 border-t border-sky-300/60 flex items-center justify-between text-xs text-slate-600">
                 <div className="flex items-center gap-1.5">
-                  <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
-                  <span className="font-semibold text-slate-700">Inisiator Pendiri 2021</span>
+                  <ShieldCheck className="w-4 h-4 text-emerald-700 shrink-0" />
+                  <span className="font-semibold text-navy">Inisiator Pendiri 2021</span>
                 </div>
-                <span className="text-[10px] font-mono text-slate-400">{founder.code}</span>
+                <span className="text-[10px] font-mono font-medium text-slate-600">{founder.code}</span>
               </div>
             </motion.div>
           ))}

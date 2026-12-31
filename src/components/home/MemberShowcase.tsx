@@ -95,7 +95,7 @@ export default function MemberShowcase({ members }: MemberShowcaseProps) {
 
         {/* Infinite LTR marquee — pause on hover */}
         <ScrollReveal delay={120} className="mb-12">
-          <div className="group relative w-full overflow-hidden py-4 rounded-2xl bg-white/[0.03] border border-white/10 backdrop-blur-sm touch-pan-y">
+          <div className="group relative w-full overflow-hidden py-6 rounded-2xl bg-white/[0.03] border border-white/10 backdrop-blur-sm touch-pan-y">
             <div
               className="pointer-events-none absolute inset-y-0 left-0 w-12 sm:w-24 bg-gradient-to-r from-[#06152F] via-[#06152F]/80 to-transparent z-10"
               aria-hidden="true"

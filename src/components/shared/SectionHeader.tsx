@@ -56,7 +56,7 @@ export default function SectionHeader({
       {subtitle && (
         <p
           className={cn(
-            'text-slate-500 text-base md:text-lg max-w-2xl leading-relaxed',
+            'text-slate-600 text-base md:text-lg max-w-2xl leading-relaxed',
             isCenter && 'mx-auto'
           )}
         >

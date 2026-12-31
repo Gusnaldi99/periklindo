@@ -73,11 +73,17 @@ export default function OrgHero() {
           </ScrollReveal>
 
           <ScrollReveal delay={260}>
-            <p className="text-base sm:text-lg md:text-xl text-slate-300 leading-relaxed mb-8 max-w-3xl font-normal">
-              Susunan kepengurusan Dewan Pembina, Ketua Umum, Ketua Dewan Pengawas,
-              Dewan Penasihat, Wakil Ketua Umum, Kesekjenan, Bendahara, Sekretariat, serta
-              delapan bidang kepengurusan (Bidang I–VIII) Perkumpulan Industri Kendaraan
-              Listrik Indonesia.
+            <p className="text-sm sm:text-base md:text-lg text-slate-300 leading-relaxed mb-8 max-w-4xl font-normal">
+              Kepengurusan PERIKLINDO Periode 2026–2031 dipimpin oleh Jenderal TNI
+              (Purn.) Dr. Moeldoko selaku Ketua Umum, dengan Dr. H. Bambang Soesatyo,
+              S.H., S.E., M.B.A. sebagai Ketua Dewan Pengawas, serta didukung oleh
+              jajaran Dewan Pembina, Dewan Penasihat, Wakil Ketua Umum, Kesekjenan,
+              Bendahara, dan Sekretariat. Pelaksanaan program dan pengembangan organisasi
+              diperkuat melalui delapan bidang kepengurusan yang mencakup Bidang Pameran
+              dan Conference, Bidang Hubungan Antarlembaga dan Internasional, Bidang
+              Pengembangan Ekosistem EV, Bidang Teknologi, Penelitian dan Pengembangan
+              EV, Bidang Edukasi dan Vokasi, Bidang Hukum, Standarisasi, Sertifikasi dan
+              Regulasi, Bidang Data Statistik, serta Bidang Komunikasi Publik.
             </p>
           </ScrollReveal>
 
